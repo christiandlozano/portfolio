@@ -140,6 +140,21 @@ body.home {
   height: auto;
 }
 
+/* The way into the directory, for people not ready to install. */
+.places {
+  max-width: 720px;
+  margin: 64px auto 0;
+  text-align: center;
+}
+.places h2 {
+  margin: 0 0 10px;
+  font: 400 clamp(28px, 4vw, 44px) / 1.05 'Bagel Fat One', 'Arial Rounded MT Bold', sans-serif;
+}
+.places p {
+  margin: 0 0 20px;
+  font-size: 19px;
+}
+
 /* The last word, on the grass. */
 .end {
   margin: 56px auto 0;

@@ -1,0 +1,869 @@
+/*
+  Picture animations. Nothing moves unless the picture is live (.is-live), and a
+  still picture is always a complete one: animations only add movement.
+*/
+
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pic-text {
+  font-family: var(--hand);
+  font-weight: 700;
+}
+.pic-display {
+  font-family: var(--display);
+}
+.pic-pixel {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-weight: 700;
+}
+.pic-kana {
+  font-family: 'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', 'Meiryo', sans-serif;
+  font-weight: 800;
+}
+
+/* A second drawing that swaps with the first, two frames of a hand-drawn loop. */
+.pic .pic-frame-b {
+  opacity: 0;
+}
+
+/* Elements that move around their own middle. */
+.pic .pic-pop,
+.pic .pic-note,
+.pic .pic-pulse,
+.pic .pic-twinkle,
+.pic .pic-mouth,
+.pic .pic-eq,
+.pic .pic-fill,
+.pic .pic-timer,
+.pic .pic-puff,
+.pic .pic-press,
+.pic .pic-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.pic .pic-eq,
+.pic .pic-fill {
+  transform-origin: 50% 100%;
+}
+.pic .pic-timer {
+  transform-origin: 0 50%;
+}
+
+.pic.is-live .pic-frame-a {
+  animation: pic-frame-a 0.5s step-end infinite;
+}
+.pic.is-live .pic-frame-b {
+  animation: pic-frame-b 0.5s step-end infinite;
+}
+@keyframes pic-frame-a {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes pic-frame-b {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.pic.is-live .pic-playhead {
+  animation: pic-playhead 2.4s steps(8) infinite;
+}
+@keyframes pic-playhead {
+  to {
+    transform: translateX(184px);
+  }
+}
+.pic.is-live .pic-note {
+  animation: pic-note 2.4s step-end infinite;
+}
+@keyframes pic-note {
+  0% {
+    transform: scale(1.22);
+  }
+  12% {
+    transform: none;
+  }
+}
+
+.pic.is-live .pic-blink {
+  animation: pic-blink 1.2s step-end infinite;
+}
+@keyframes pic-blink {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.pic.is-live .pic-pop {
+  animation: pic-pop 2s step-end infinite;
+}
+@keyframes pic-pop {
+  0% {
+    transform: scale(0.6);
+  }
+  10% {
+    transform: scale(1.12);
+  }
+  20% {
+    transform: none;
+  }
+}
+
+.pic.is-live .pic-pulse {
+  animation: pic-pulse 1.6s ease-in-out infinite;
+}
+@keyframes pic-pulse {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: scale(1.14);
+  }
+}
+
+.pic.is-live .pic-twinkle {
+  animation: pic-twinkle 1.4s step-end infinite;
+}
+@keyframes pic-twinkle {
+  0% {
+    transform: none;
+  }
+  50% {
+    transform: scale(0.45);
+  }
+}
+
+.pic.is-live .pic-press {
+  animation: pic-press 1.2s step-end infinite;
+}
+@keyframes pic-press {
+  0% {
+    transform: none;
+  }
+  70% {
+    transform: translateY(3px);
+  }
+}
+
+.pic.is-live .pic-hop {
+  animation: pic-hop 1.4s step-end infinite;
+}
+@keyframes pic-hop {
+  0% {
+    transform: none;
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.pic .pic-sing,
+.pic .pic-burst,
+.pic .pic-spin,
+.pic .pic-spin-slow,
+.pic .pic-spin-rev,
+.pic .pic-spin-steps,
+.pic .pic-sway,
+.pic .pic-orbit,
+.pic .pic-ripple,
+.pic .pic-flip,
+.pic .pic-ring,
+.pic .pic-grow,
+.pic .pic-sweep,
+.pic .pic-knob,
+.pic .pic-roll {
+  transform-box: view-box;
+}
+
+.pic.is-live .pic-sing {
+  animation: pic-sing 1.6s step-end infinite;
+}
+@keyframes pic-sing {
+  0% {
+    transform: none;
+  }
+  25% {
+    transform: scaleY(1.1);
+  }
+  50% {
+    transform: scaleY(0.94);
+  }
+  75% {
+    transform: scaleY(1.05);
+  }
+}
+.pic.is-live .pic-mouth {
+  animation: pic-mouth 0.8s step-end infinite;
+}
+@keyframes pic-mouth {
+  0% {
+    transform: none;
+  }
+  50% {
+    transform: scaleY(0.45);
+  }
+}
+
+.pic.is-live .pic-burst {
+  animation: pic-burst 0.9s step-end infinite;
+}
+@keyframes pic-burst {
+  0% {
+    transform: none;
+  }
+  33% {
+    transform: scale(1.2) rotate(15deg);
+  }
+  66% {
+    transform: scale(0.85);
+  }
+}
+
+.pic.is-live .pic-float {
+  animation: pic-float 2.8s ease-in-out infinite;
+}
+@keyframes pic-float {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.pic.is-live .pic-eq {
+  animation: pic-eq 0.9s step-end infinite;
+}
+.pic.is-live .pic-eq.slow {
+  animation-duration: 2.4s;
+}
+@keyframes pic-eq {
+  0% {
+    transform: none;
+  }
+  25% {
+    transform: scaleY(0.45);
+  }
+  50% {
+    transform: scaleY(0.8);
+  }
+  75% {
+    transform: scaleY(0.3);
+  }
+}
+
+.pic .pic-draw {
+  stroke-dasharray: 100;
+}
+.pic.is-live .pic-draw {
+  animation: pic-draw 3.2s ease-in-out infinite;
+}
+.pic.is-live .pic-draw.slow {
+  animation-duration: 5s;
+}
+@keyframes pic-draw {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  65%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.pic.is-live .pic-wander {
+  animation: pic-wander 4s ease-in-out infinite;
+}
+@keyframes pic-wander {
+  0%,
+  100% {
+    transform: none;
+  }
+  33% {
+    transform: translate(-10px, -6px);
+  }
+  66% {
+    transform: translate(6px, -10px);
+  }
+}
+
+.pic.is-live .pic-spin {
+  animation: pic-spin 6s linear infinite;
+}
+.pic.is-live .pic-spin-slow {
+  animation: pic-spin 26s linear infinite;
+}
+.pic.is-live .pic-spin-rev {
+  animation: pic-spin 4.5s linear infinite reverse;
+}
+.pic.is-live .pic-spin-steps {
+  animation: pic-spin 4s steps(8) infinite;
+}
+.pic.is-live .pic-orbit {
+  animation: pic-spin 8s linear infinite;
+}
+@keyframes pic-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.pic.is-live .pic-spray {
+  animation: pic-blink 0.6s step-end infinite;
+}
+
+.pic.is-live .pic-slide {
+  animation: pic-slide 2.2s ease-in-out infinite;
+}
+@keyframes pic-slide {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: translateX(34px);
+  }
+}
+
+.pic.is-live .pic-bounce {
+  animation: pic-bounce 1.1s cubic-bezier(0.5, 0, 0.5, 1) infinite alternate;
+}
+.pic.is-live .pic-bounce.small {
+  animation-name: pic-bounce-small;
+}
+@keyframes pic-bounce {
+  to {
+    transform: translateY(58px);
+  }
+}
+@keyframes pic-bounce-small {
+  to {
+    transform: translateY(-8px);
+  }
+}
+
+.pic.is-live .pic-drift {
+  animation: pic-drift 9s ease-in-out infinite alternate;
+}
+@keyframes pic-drift {
+  to {
+    transform: translateX(-18px);
+  }
+}
+
+.pic.is-live .pic-fly {
+  animation: pic-fly 2.4s ease-in-out infinite;
+}
+@keyframes pic-fly {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: translate(-8px, 6px) rotate(-5deg);
+  }
+}
+
+.pic.is-live .pic-bob {
+  animation: pic-fly 3s ease-in-out infinite;
+}
+
+.pic.is-live .pic-fall {
+  animation: pic-fall 4s linear infinite;
+}
+@keyframes pic-fall {
+  0% {
+    transform: translate(0, -10px) rotate(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-14px, 50px) rotate(40deg);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(4px, 110px) rotate(-10deg);
+    opacity: 0;
+  }
+}
+
+.pic.is-live .pic-road {
+  animation: pic-road 0.5s linear infinite;
+}
+@keyframes pic-road {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+.pic.is-live .pic-knight {
+  animation: pic-knight 2.4s step-end infinite;
+}
+@keyframes pic-knight {
+  0% {
+    transform: none;
+  }
+  40% {
+    transform: translate(40px, -40px);
+  }
+  70% {
+    transform: translate(80px, -53px);
+  }
+}
+
+.pic.is-live .pic-timer {
+  animation: pic-timer 6s linear infinite;
+}
+@keyframes pic-timer {
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.pic.is-live .pic-grain {
+  animation: pic-grain 1.3s steps(6) infinite;
+}
+@keyframes pic-grain {
+  to {
+    transform: translateY(90px);
+  }
+}
+
+.pic.is-live .pic-swim {
+  animation: pic-swim 4s ease-in-out infinite alternate;
+}
+@keyframes pic-swim {
+  to {
+    transform: translateX(-30px);
+  }
+}
+
+.pic.is-live .pic-snap {
+  animation: pic-snap 3s ease-in-out infinite;
+}
+@keyframes pic-snap {
+  0%,
+  45%,
+  100% {
+    transform: none;
+  }
+  65%,
+  80% {
+    transform: translate(16px, -14px) rotate(8deg);
+  }
+}
+
+.pic.is-live .pic-turn {
+  animation: pic-turn 14s linear infinite;
+}
+@keyframes pic-turn {
+  to {
+    transform: translateX(-200px);
+  }
+}
+
+.pic.is-live .pic-flow,
+.pic.is-live .pic-dash {
+  animation: pic-flow 1.6s linear infinite;
+}
+@keyframes pic-flow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+.pic.is-live .pic-wave {
+  animation: pic-blink 0.9s step-end infinite;
+}
+
+.pic.is-live .pic-hopnode {
+  animation: pic-hopnode 3.2s step-end infinite;
+}
+@keyframes pic-hopnode {
+  0% {
+    transform: none;
+  }
+  25% {
+    transform: translate(66px, 32px);
+  }
+  50% {
+    transform: translate(132px, 0);
+  }
+  75% {
+    transform: translate(152px, 68px);
+  }
+}
+
+.pic.is-live .pic-across {
+  animation: pic-across 5s linear infinite;
+}
+@keyframes pic-across {
+  from {
+    transform: translateX(-30px);
+  }
+  to {
+    transform: translateX(130px);
+  }
+}
+
+.pic.is-live .pic-sway {
+  animation: pic-sway 3s ease-in-out infinite;
+}
+@keyframes pic-sway {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+.pic.is-live .pic-jump {
+  animation: pic-jump 1s step-end infinite;
+}
+@keyframes pic-jump {
+  0% {
+    transform: none;
+  }
+  40% {
+    transform: translateY(-14px);
+  }
+  70% {
+    transform: translateY(-6px);
+  }
+}
+
+.pic.is-live .pic-knob {
+  animation: pic-knob 2s step-end infinite;
+}
+@keyframes pic-knob {
+  0% {
+    transform: rotate(-40deg);
+  }
+  50% {
+    transform: rotate(50deg);
+  }
+}
+
+.pic.is-live .pic-kern {
+  animation: pic-kern 2s step-end infinite;
+}
+@keyframes pic-kern {
+  0% {
+    transform: translateX(8px);
+  }
+  33% {
+    transform: translateX(-4px);
+  }
+  66% {
+    transform: none;
+  }
+}
+
+.pic.is-live .pic-roll {
+  animation: pic-roll 1.6s step-end infinite;
+}
+@keyframes pic-roll {
+  0% {
+    transform: none;
+  }
+  50% {
+    transform: rotate(90deg);
+  }
+}
+
+.pic.is-live .pic-coin-l {
+  animation: pic-coin-l 2s ease-in infinite;
+}
+.pic.is-live .pic-coin-r {
+  animation: pic-coin-r 2s ease-in infinite;
+  animation-delay: -1s;
+}
+@keyframes pic-coin-l {
+  0% {
+    transform: none;
+    opacity: 1;
+  }
+  60% {
+    transform: translate(30px, 8px);
+    opacity: 1;
+  }
+  61%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes pic-coin-r {
+  0% {
+    transform: none;
+    opacity: 1;
+  }
+  60% {
+    transform: translate(-30px, 8px);
+    opacity: 1;
+  }
+  61%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.pic.is-live .pic-frog {
+  animation: pic-frog 3s step-end infinite;
+}
+@keyframes pic-frog {
+  0% {
+    transform: none;
+  }
+  30% {
+    transform: translate(46px, -16px);
+  }
+  45% {
+    transform: translate(92px, 6px);
+  }
+}
+
+.pic.is-live .pic-flip {
+  animation: pic-flip 3s step-end infinite;
+}
+@keyframes pic-flip {
+  0% {
+    transform: none;
+  }
+  60% {
+    transform: scaleX(0.4);
+  }
+  70% {
+    transform: scaleX(-0.4);
+  }
+  80% {
+    transform: scaleX(-1);
+  }
+}
+
+.pic.is-live .pic-tune {
+  animation: pic-tune 2.4s step-end infinite;
+}
+@keyframes pic-tune {
+  0% {
+    transform: none;
+  }
+  33% {
+    transform: translateX(14px);
+  }
+  66% {
+    transform: translateX(26px);
+  }
+}
+
+.pic.is-live .pic-ripple {
+  animation: pic-ripple 2.2s ease-out infinite;
+}
+@keyframes pic-ripple {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+.pic .pic-ripple {
+  opacity: 0;
+}
+.pic.is-live .pic-ripple {
+  opacity: 1;
+}
+
+.pic.is-live .pic-rain {
+  animation: pic-rain 0.45s steps(3) infinite;
+}
+@keyframes pic-rain {
+  to {
+    transform: translate(-5px, 18px);
+  }
+}
+
+.pic.is-live .pic-beak {
+  animation: pic-blink 0.5s step-end infinite;
+}
+
+.pic.is-live .pic-glow {
+  animation: pic-glow 2s ease-in-out infinite;
+}
+@keyframes pic-glow {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.pic.is-live .pic-rise {
+  animation: pic-rise 2.4s linear infinite;
+}
+@keyframes pic-rise {
+  from {
+    transform: none;
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-70px);
+    opacity: 0;
+  }
+}
+
+.pic.is-live .pic-steam {
+  animation: pic-steam 1.8s step-end infinite;
+}
+@keyframes pic-steam {
+  0% {
+    transform: none;
+    opacity: 1;
+  }
+  33% {
+    transform: translate(3px, -4px);
+    opacity: 0.8;
+  }
+  66% {
+    transform: translate(-2px, -8px);
+    opacity: 0.4;
+  }
+}
+
+.pic.is-live .pic-drop {
+  animation: pic-drop 1.6s ease-in infinite;
+}
+@keyframes pic-drop {
+  0% {
+    transform: none;
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(54px);
+    opacity: 1;
+  }
+  71%,
+  100% {
+    transform: translateY(54px);
+    opacity: 0;
+  }
+}
+
+.pic.is-live .pic-fill {
+  animation: pic-fill 4.8s step-end infinite;
+}
+@keyframes pic-fill {
+  0% {
+    transform: scaleY(0.25);
+  }
+  25% {
+    transform: scaleY(0.5);
+  }
+  50% {
+    transform: scaleY(0.75);
+  }
+  75% {
+    transform: none;
+  }
+}
+
+.pic.is-live .pic-sweep {
+  animation: pic-sweep 0.8s step-end infinite;
+}
+@keyframes pic-sweep {
+  0% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+.pic.is-live .pic-puff {
+  animation: pic-puff 1.2s ease-out infinite;
+}
+@keyframes pic-puff {
+  from {
+    transform: scale(0.5);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.6) translateY(-6px);
+    opacity: 0;
+  }
+}
+
+.pic.is-live .pic-scroll {
+  animation: pic-scroll 9s linear infinite;
+}
+@keyframes pic-scroll {
+  to {
+    transform: translateX(-240px);
+  }
+}
+
+.pic.is-live .pic-ring {
+  animation: pic-ring 0.24s step-end infinite;
+}
+@keyframes pic-ring {
+  0% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+.pic.is-live .pic-grow {
+  animation: pic-grow 2.4s step-end infinite;
+}
+@keyframes pic-grow {
+  0% {
+    transform: scale(0.3);
+  }
+  33% {
+    transform: scale(0.65);
+  }
+  66% {
+    transform: none;
+  }
+}
+
+.pic.is-live .pic-drip {
+  animation: pic-drip 1s linear infinite;
+}
+@keyframes pic-drip {
+  from {
+    transform: none;
+    opacity: 1;
+  }
+  to {
+    transform: translate(-6px, 26px);
+    opacity: 0;
+  }
+}

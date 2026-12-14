@@ -3,3 +3,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://chexperiences.com/sitemap.xml
+Sitemap: https://chexperiences.com/elsewhere/sitemap.xml
