@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to build a museum touchscreen kiosk that runs unattended: BrightSign, Windows, Raspberry Pi or Electron · Christian Lozano</title>
+  <meta name="description" content="Choosing a kiosk platform, locking it down, and designing for the day nobody is watching, from builds for Toyota and Michigan&#x27;s Outdoor Adventure Center." />
+  <link rel="canonical" href="https://chexperiences.com/build/museum-touchscreen-kiosk-brightsign-windows-raspberry-pi.html" />
+  <meta name="author" content="Christian Lozano" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="How to build a museum touchscreen kiosk that runs unattended: BrightSign, Windows, Raspberry Pi or Electron" />
+  <meta property="og:description" content="Choosing a kiosk platform, locking it down, and designing for the day nobody is watching, from builds for Toyota and Michigan&#x27;s Outdoor Adventure Center." />
+  <meta property="og:url" content="https://chexperiences.com/build/museum-touchscreen-kiosk-brightsign-windows-raspberry-pi.html" />
+  <meta property="og:image" content="https://chexperiences.com/images/web/kiosk-ada-sienna-1.jpg" />
+  <meta property="article:published_time" content="2026-12-14" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ffd731'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-weight='900' font-size='30' fill='%231f1c1d' text-anchor='middle'%3ECL%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="build.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to build a museum touchscreen kiosk that runs unattended: BrightSign, Windows, Raspberry Pi or Electron", "description": "Choosing a kiosk platform, locking it down, and designing for the day nobody is watching, from builds for Toyota and Michigan's Outdoor Adventure Center.", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "author": {"@type": "Person", "@id": "https://chexperiences.com/#christian", "name": "Christian Lozano", "url": "https://chexperiences.com/", "jobTitle": "Creative Technologist"}, "publisher": {"@id": "https://chexperiences.com/#christian"}, "mainEntityOfPage": "https://chexperiences.com/build/museum-touchscreen-kiosk-brightsign-windows-raspberry-pi.html", "url": "https://chexperiences.com/build/museum-touchscreen-kiosk-brightsign-windows-raspberry-pi.html", "image": "https://chexperiences.com/images/web/kiosk-ada-sienna-1.jpg", "about": [{"@type": "Thing", "name": "Kiosk"}, {"@type": "Thing", "name": "BrightSign"}, {"@type": "Thing", "name": "Raspberry Pi"}, {"@type": "Thing", "name": "Electron"}, {"@type": "Thing", "name": "Accessibility"}]}</script>
+</head>
+<body>
+  <header class="bar"><div><a class="name" href="/">Christian Lozano</a><a class="back" href="/#kiosks">Back to the portfolio</a></div></header>
+  <article>
+    <h1>How to build a museum touchscreen kiosk that runs unattended: BrightSign, Windows, Raspberry Pi or Electron</h1>
+    <p class="lede">Pick the platform by what the kiosk has to do: BrightSign for content that must never stop, a locked-down Windows PC when it needs a full browser or other software, a Raspberry Pi when budget and remote service matter, Electron when you wrap a web app in rules of your own. Then design for the day nobody is watching.</p>
+    <figure><img src="/images/web/kiosk-ada-sienna-1.jpg" alt="Toyota&#x27;s Sienna Mobility touchscreen kiosk" width="1800" height="1350" /></figure>
+    <h2>The project</h2>
+    <p>I&#x27;ve built kiosks on all four, among them the Sienna Mobility and LEED Platinum kiosks for Toyota, an 80-inch hydrogen story at Toyota&#x27;s headquarters, a digital book that needs no internet, a tower of decades of commercials, an ArcGIS map in locked-down Edge, a Chromium kiosk on a Raspberry Pi, and an Electron shell around a web sign-up form.</p>
+    <h2>The stack</h2>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Platform</th><th scope="col">When I use it</th><th scope="col">Watch for</th></tr></thead><tbody><tr><th scope="row">BrightSign</th><td>Content that must boot straight up and never stop. Used for the Sienna kiosk and a touchscreen game</td><td>An older browser engine: plain scripts are safer than modern modules</td></tr><tr><th scope="row">Windows and Edge kiosk mode</th><td>Full web apps and third-party sites like ArcGIS, locked down by policy</td><td>Updates, sign-in prompts, and links that lead out of the app</td></tr><tr><th scope="row">Raspberry Pi and Chromium</th><td>Low-cost kiosks that can be serviced remotely; X11 and Openbox, a relaunch loop, hourly reload, reset after idle</td><td>Wayland breaking remote-support tools, and SD card wear</td></tr><tr><th scope="row">Electron</th><td>Wrapping a web app you don&#x27;t control in your own rules: validation, on-screen keyboard, a start-over button</td><td>Packaging and updates; ship versioned builds</td></tr></tbody></table></div>
+    <h2>A realistic timeline</h2>
+    <ol class="steps"><li><b>Week 1</b><span>Platform choice and the content flow: one screen per decision, an attract state, where &#x27;start over&#x27; lives.</span></li><li><b>Weeks 2–4</b><span>Design and build the app; for designer files, match them closely (ours landed about 95% true to the original design, in 1080p and 4K).</span></li><li><b>Weeks 4–6</b><span>Lockdown, unattended tests, accessibility check, install.</span></li></ol>
+    <p class="note">Three to eight weeks per kiosk, depending on content.</p>
+    <h2>Who does what</h2>
+    <div class="table-wrap"><table><tbody><tr><th scope="row">Design</th><td>Flow, screens, reading level, accessibility, attract loop</td></tr><tr><th scope="row">Development</th><td>App, kiosk configuration, lockdown, watchdog, remote health</td></tr><tr><th scope="row">Integration</th><td>Enclosure, mounting height, power, network, the touch overlay</td></tr><tr><th scope="row">Client</th><td>Content, approvals, IT access, who restarts it when needed</td></tr></tbody></table></div>
+    <h2>What goes wrong</h2>
+    <ul class="watch"><li>Build to ADA reach ranges: everything someone must touch between 15 and 48 inches from the floor, readable from a wheelchair.</li><li>Reset after inactivity, and have an attract loop that invites the next person.</li><li>Leave no way out: no links, no right-click, no edge gestures, no visible desktop.</li><li>Yank the power mid-use. It must come back to the experience with no keyboard.</li><li>Assume the venue&#x27;s internet will change or vanish. Host content locally.</li></ul>
+    <h2>Questions people ask</h2>
+    <h3>BrightSign or a PC for a museum kiosk?</h3><p>BrightSign when the content is fixed and must be bulletproof; a PC when you need a full browser, other software or more graphics power.</p><h3>Can a Raspberry Pi run a museum kiosk?</h3><p>Yes, with Chromium in kiosk mode, a watchdog that relaunches it, and good SD cards or a read-only system.</p><h3>How do you stop visitors leaving a kiosk browser?</h3><p>Kiosk mode, policies that allow only your addresses, and a small extension that disables outbound links on third-party pages.</p>
+    <p class="refs">Further reading: <a href="https://docs.brightsign.biz/" rel="noopener">BrightSign documentation</a> · <a href="https://www.access-board.gov/ada/#ada-308" rel="noopener">ADA Standards, reach ranges (308)</a></p>
+  </article>
+  <footer class="author">
+    <img src="/images/web/thumbs/christian-face.jpg" alt="" width="64" height="64" />
+    <p><b>Christian Lozano</b> is a creative technologist in Los Angeles. He designs and builds interactive exhibits, simulators and kiosks for museums and brand experience centers, from the first concept to opening day. <a href="/">See the work</a> or write to <a href="mailto:christian@chexperiences.com">christian@chexperiences.com</a>.</p>
+  </footer>
+</body>
+</html>

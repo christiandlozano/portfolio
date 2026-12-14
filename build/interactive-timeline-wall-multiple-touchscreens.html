@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to build an interactive company timeline across several touchscreens · Christian Lozano</title>
+  <meta name="description" content="Four portrait touchscreens that act as one: plain web pages, a relay between them, and content anyone can update by editing one file." />
+  <link rel="canonical" href="https://chexperiences.com/build/interactive-timeline-wall-multiple-touchscreens.html" />
+  <meta name="author" content="Christian Lozano" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="How to build an interactive company timeline across several touchscreens" />
+  <meta property="og:description" content="Four portrait touchscreens that act as one: plain web pages, a relay between them, and content anyone can update by editing one file." />
+  <meta property="og:url" content="https://chexperiences.com/build/interactive-timeline-wall-multiple-touchscreens.html" />
+  <meta property="og:image" content="https://chexperiences.com/images/web/toyotaHQ-timeline-poster.jpg" />
+  <meta property="article:published_time" content="2026-12-14" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ffd731'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-weight='900' font-size='30' fill='%231f1c1d' text-anchor='middle'%3ECL%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="build.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to build an interactive company timeline across several touchscreens", "description": "Four portrait touchscreens that act as one: plain web pages, a relay between them, and content anyone can update by editing one file.", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "author": {"@type": "Person", "@id": "https://chexperiences.com/#christian", "name": "Christian Lozano", "url": "https://chexperiences.com/", "jobTitle": "Creative Technologist"}, "publisher": {"@id": "https://chexperiences.com/#christian"}, "mainEntityOfPage": "https://chexperiences.com/build/interactive-timeline-wall-multiple-touchscreens.html", "url": "https://chexperiences.com/build/interactive-timeline-wall-multiple-touchscreens.html", "image": "https://chexperiences.com/images/web/toyotaHQ-timeline-poster.jpg", "about": [{"@type": "Thing", "name": "Interactive timeline"}, {"@type": "Thing", "name": "Multi-screen"}, {"@type": "Thing", "name": "Web prototype"}]}</script>
+</head>
+<body>
+  <header class="bar"><div><a class="name" href="/">Christian Lozano</a><a class="back" href="/">Back to the portfolio</a></div></header>
+  <article>
+    <h1>How to build an interactive company timeline across several touchscreens</h1>
+    <p class="lede">Give each touchscreen its own simple web page, share what&#x27;s happening through a small relay between them, and keep the history in one data file, so adding next year is a matter of editing that file. That&#x27;s the timeline I developed and prototyped for Toyota North America: four portrait screens, a thread for every year, and a way for visitors to leave their mark.</p>
+    <figure><img src="/images/web/toyotaHQ-timeline-poster.jpg" alt="A timeline prototype across four portrait touchscreens, with a thread for every year" width="1722" height="748" /></figure>
+    <h2>The project</h2>
+    <p>It started as two directions (several coordinated screens, or one), prototyped in the browser so the client could react to something moving. The final prototype runs on four portrait screens that behave as one cloth.</p>
+    <h2>The stack</h2>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Layer</th><th scope="col">What I used</th><th scope="col">Good alternatives</th></tr></thead><tbody><tr><th scope="row">Screens</th><td>One plain HTML page per screen, nothing compiled</td><td>React or Angular for bigger teams; Unity for heavy 3D</td></tr><tr><th scope="row">Shared state</th><td>A relay that passes events between the four screens</td><td>WebSockets through a local Node.js server</td></tr><tr><th scope="row">Content</th><td>A timeline data file and a folder of photos; screens pick up changes within a minute</td><td>A headless CMS when many people edit</td></tr><tr><th scope="row">Client and staff tools</th><td>An options page where the client picks the look on the real code, and a control page that shows each screen&#x27;s health</td><td>The same, always: they save weeks of meetings</td></tr></tbody></table></div>
+    <h2>A realistic timeline</h2>
+    <ol class="steps"><li><b>Weeks 1–3</b><span>Directions and quick browser prototypes. Show movement early.</span></li><li><b>Weeks 3–8</b><span>Build the chosen direction with real content and the client&#x27;s options.</span></li><li><b>Weeks 8–12</b><span>Final prototype, approvals, then hand over to build and install.</span></li></ol>
+    <p class="note">Two to three months to a final prototype.</p>
+    <h2>Who does what</h2>
+    <div class="table-wrap"><table><tbody><tr><th scope="row">Design</th><td>Directions, visual language, the story of each era</td></tr><tr><th scope="row">Development</th><td>Prototypes, screen pages, relay, content format, control page</td></tr><tr><th scope="row">Integration</th><td>Screens, mounting, players, network</td></tr><tr><th scope="row">Client</th><td>History, photos, approvals, the person who adds each new year</td></tr></tbody></table></div>
+    <h2>What goes wrong</h2>
+    <ul class="watch"><li>Static decks hide how something feels moving. Prototype in the browser from week one.</li><li>Make adding a year a content edit, not a code change.</li><li>Give staff a way to see that every screen is alive without opening a laptop.</li></ul>
+    <h2>Questions people ask</h2>
+    <h3>Single screen or multiple screens for a timeline?</h3><p>Several screens let the story travel along the wall with the visitor; one screen is simpler to run and update. The space and the budget decide.</p><h3>How do you let a client choose a design without endless rounds?</h3><p>Build the options into the real thing and let them pick on the actual screens.</p>
+    
+  </article>
+  <footer class="author">
+    <img src="/images/web/thumbs/christian-face.jpg" alt="" width="64" height="64" />
+    <p><b>Christian Lozano</b> is a creative technologist in Los Angeles. He designs and builds interactive exhibits, simulators and kiosks for museums and brand experience centers, from the first concept to opening day. <a href="/">See the work</a> or write to <a href="mailto:christian@chexperiences.com">christian@chexperiences.com</a>.</p>
+  </footer>
+</body>
+</html>

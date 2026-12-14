@@ -1,0 +1,36 @@
+:root{--paper:#f4f1ea;--ink:#1f1c1d;--grey:#5d5955;--line:#d6d1c4;--yellow:#ffd731;--blue:#2a3fd0;--sans:"Archivo","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);font-size:1.0625rem;line-height:1.6;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.2em}
+a:hover{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+img{display:block;max-width:100%;height:auto}
+.bar{background:var(--yellow)}
+.bar div{max-width:1100px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem);height:56px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.bar .name{font-weight:850;font-stretch:112%;text-decoration:none;font-size:1.1rem}
+.bar .back{font-weight:600;font-size:.98rem}
+article{max-width:760px;margin:0 auto;padding:clamp(2rem,6vh,3.5rem) clamp(1rem,4vw,2rem) 3rem}
+h1{font-weight:850;font-stretch:106%;font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.02;text-wrap:balance}
+.lede{font-size:clamp(1.15rem,1.8vw,1.35rem);line-height:1.45;margin:1.25rem 0 1.75rem}
+.meta{color:var(--grey);font-size:.95rem;margin-top:1rem}
+figure{margin:0 0 2rem}
+figure img{width:100%}
+h2{font-weight:800;font-stretch:104%;font-size:1.5rem;line-height:1.15;margin:2.75rem 0 .9rem}
+h3{font-weight:800;font-size:1.1rem;margin:1.5rem 0 .3rem}
+p+p{margin-top:.9rem}
+table{width:100%;border-collapse:collapse;font-size:.98rem;margin:.25rem 0}
+th,td{text-align:left;vertical-align:top;padding:.7rem .8rem .7rem 0;border-bottom:1px solid var(--line)}
+thead th{font-weight:800;border-bottom:2px solid var(--ink)}
+tbody th{font-weight:800;width:22%}
+ol.steps{list-style:none}
+ol.steps li{display:grid;grid-template-columns:8.5rem 1fr;gap:1rem;padding:.6rem 0;border-bottom:1px solid var(--line)}
+ol.steps b{font-weight:800}
+.note{color:var(--grey);margin-top:.8rem}
+ul.watch{padding-left:1.2rem}
+ul.watch li{margin:.45rem 0}
+.refs{margin-top:2.5rem;font-size:.95rem;color:var(--grey)}
+.author{max-width:760px;margin:0 auto 3rem;padding:1.5rem clamp(1rem,4vw,2rem) 0;display:grid;grid-template-columns:64px 1fr;gap:1rem;align-items:start;border-top:2px solid var(--ink)}
+.author img{width:64px;height:64px;border-radius:50%}
+.author p{font-size:.98rem}
+.author b{font-weight:800}
+@media (max-width:640px){ol.steps li{grid-template-columns:1fr;gap:.1rem}tbody th{width:auto}.table-wrap{overflow-x:auto}table{min-width:520px}}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to make a museum exhibit react when visitors pick up an object, with RFID · Christian Lozano</title>
+  <meta name="description" content="Tagging objects with RFID so a screen answers the moment a visitor sets one down: readers, players, content and the mistakes to avoid." />
+  <link rel="canonical" href="https://chexperiences.com/build/rfid-object-triggered-museum-exhibit.html" />
+  <meta name="author" content="Christian Lozano" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="How to make a museum exhibit react when visitors pick up an object, with RFID" />
+  <meta property="og:description" content="Tagging objects with RFID so a screen answers the moment a visitor sets one down: readers, players, content and the mistakes to avoid." />
+  <meta property="og:url" content="https://chexperiences.com/build/rfid-object-triggered-museum-exhibit.html" />
+  <meta property="og:image" content="https://chexperiences.com/images/web/fishing-exhibit.jpg" />
+  <meta property="article:published_time" content="2026-12-14" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ffd731'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-weight='900' font-size='30' fill='%231f1c1d' text-anchor='middle'%3ECL%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="build.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to make a museum exhibit react when visitors pick up an object, with RFID", "description": "Tagging objects with RFID so a screen answers the moment a visitor sets one down: readers, players, content and the mistakes to avoid.", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "author": {"@type": "Person", "@id": "https://chexperiences.com/#christian", "name": "Christian Lozano", "url": "https://chexperiences.com/", "jobTitle": "Creative Technologist"}, "publisher": {"@id": "https://chexperiences.com/#christian"}, "mainEntityOfPage": "https://chexperiences.com/build/rfid-object-triggered-museum-exhibit.html", "url": "https://chexperiences.com/build/rfid-object-triggered-museum-exhibit.html", "image": "https://chexperiences.com/images/web/fishing-exhibit.jpg", "about": [{"@type": "Thing", "name": "RFID"}, {"@type": "Thing", "name": "BrightSign"}, {"@type": "Thing", "name": "Museum interactive"}, {"@type": "Thing", "name": "Tangible interface"}]}</script>
+</head>
+<body>
+  <header class="bar"><div><a class="name" href="/">Christian Lozano</a><a class="back" href="/#fishing">Back to the portfolio</a></div></header>
+  <article>
+    <h1>How to make a museum exhibit react when visitors pick up an object, with RFID</h1>
+    <p class="lede">Put a passive RFID tag inside each object, hide a reader under the spot where visitors set it down, and switch the screen to that object&#x27;s content the moment the tag is read. In the fishing exhibit at Detroit&#x27;s Outdoor Adventure Center, setting a fish on the tray brings up its species card: walleye, bluegill, northern pike or smallmouth bass.</p>
+    <figure><img src="/images/web/fishing-exhibit.jpg" alt="The fishing exhibit dock in front of a Detroit river mural" width="1800" height="1350" /></figure>
+    <h2>The project</h2>
+    <p>Two identical fishing stations on BrightSign players. I illustrated the fish, modeled them in 3D and designed the screens. There&#x27;s no button to explain: you put the fish down and the screen answers.</p>
+    <h2>The stack</h2>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Layer</th><th scope="col">What I used</th><th scope="col">Good alternatives</th></tr></thead><tbody><tr><th scope="row">Tags and reader</th><td>Passive RFID tags inside each fish, a reader hidden under the tray</td><td>NFC tags and a USB reader for very short range; a scale or a camera when tags won&#x27;t fit</td></tr><tr><th scope="row">Player</th><td>BrightSign, listening to the reader over serial and playing that fish&#x27;s card</td><td>A small PC or Raspberry Pi with a browser when content must be live</td></tr><tr><th scope="row">Content</th><td>Illustration and 3D fish, animated in HTML and rendered frame by frame into MP4 cards and an attract loop</td><td>After Effects; Three.js when the content must keep reacting</td></tr><tr><th scope="row">Fabrication</th><td>A tray with the reader underneath, tagged models built to be handled all day</td><td>Magnets or shaped cradles to guide where objects go</td></tr></tbody></table></div>
+    <h2>A realistic timeline</h2>
+    <ol class="steps"><li><b>Weeks 1–2</b><span>Prototype the read: the real tag inside the real material, on the real tray. Range and reliability decide everything else.</span></li><li><b>Weeks 2–5</b><span>Art: illustration, 3D models, screen design for each object and the attract state.</span></li><li><b>Weeks 5–7</b><span>Render the content, program the player&#x27;s triggers, test every object a hundred times.</span></li><li><b>Weeks 7–9</b><span>Fabrication, install, and tuning in place.</span></li></ol>
+    <p class="note">Six to ten weeks for a small set of objects.</p>
+    <h2>Who does what</h2>
+    <div class="table-wrap"><table><tbody><tr><th scope="row">Design</th><td>Which objects, what each screen says, illustration, 3D models, motion</td></tr><tr><th scope="row">Development</th><td>Reader integration, trigger logic, rendering content, the attract loop</td></tr><tr><th scope="row">Integration</th><td>Reader placement, cabling, the player, fabrication of the tray and the tagged objects</td></tr><tr><th scope="row">Client</th><td>Content accuracy, how many spare objects to keep, who replaces missing ones</td></tr></tbody></table></div>
+    <h2>What goes wrong</h2>
+    <ul class="watch"><li>Metal kills read range. Test the tag inside the finished model, on the finished tray, not on a desk.</li><li>A reader reports the same tag over and over. Debounce it, and decide what happens when two objects sit there at once.</li><li>Objects walk away. Make spares, tagged and ready.</li><li>Have a clear &#x27;nothing on the tray&#x27; state, so an empty station still invites someone.</li></ul>
+    <h2>Questions people ask</h2>
+    <h3>RFID or NFC for a museum interactive?</h3><p>NFC (a kind of short-range RFID) is cheap and simple when the object sits right on the reader. Longer-range RFID suits trays and shelves where placement is loose.</p><h3>How do you turn an HTML animation into video?</h3><p>Drive the page in a headless browser, capture every frame at a fixed time step, and encode the frames with ffmpeg. The animation stays easy to edit, and the player only has to play video.</p><h3>Can BrightSign read an RFID reader?</h3><p>Yes. Readers that send the tag over serial or as keyboard input can trigger states in a BrightSign presentation.</p>
+    <p class="refs">Further reading: <a href="https://docs.brightsign.biz/" rel="noopener">BrightSign documentation</a></p>
+  </article>
+  <footer class="author">
+    <img src="/images/web/thumbs/christian-face.jpg" alt="" width="64" height="64" />
+    <p><b>Christian Lozano</b> is a creative technologist in Los Angeles. He designs and builds interactive exhibits, simulators and kiosks for museums and brand experience centers, from the first concept to opening day. <a href="/">See the work</a> or write to <a href="mailto:christian@chexperiences.com">christian@chexperiences.com</a>.</p>
+  </footer>
+</body>
+</html>

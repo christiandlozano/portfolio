@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to build a ship&#x27;s bridge simulator for a museum with Unreal Engine 5 and nDisplay · Christian Lozano</title>
+  <meta name="description" content="Three angled screens, a real wheel and throttle, and a PC that runs unattended for years: the stack, schedule and team split behind a museum ship&#x27;s bridge simulator." />
+  <link rel="canonical" href="https://chexperiences.com/build/ship-bridge-simulator-unreal-engine-ndisplay.html" />
+  <meta name="author" content="Christian Lozano" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="How to build a ship&#x27;s bridge simulator for a museum with Unreal Engine 5 and nDisplay" />
+  <meta property="og:description" content="Three angled screens, a real wheel and throttle, and a PC that runs unattended for years: the stack, schedule and team split behind a museum ship&#x27;s bridge simulator." />
+  <meta property="og:url" content="https://chexperiences.com/build/ship-bridge-simulator-unreal-engine-ndisplay.html" />
+  <meta property="og:image" content="https://chexperiences.com/images/web/ship-bridge.jpg" />
+  <meta property="article:published_time" content="2026-12-14" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ffd731'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-weight='900' font-size='30' fill='%231f1c1d' text-anchor='middle'%3ECL%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="build.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to build a ship's bridge simulator for a museum with Unreal Engine 5 and nDisplay", "description": "Three angled screens, a real wheel and throttle, and a PC that runs unattended for years: the stack, schedule and team split behind a museum ship's bridge simulator.", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "author": {"@type": "Person", "@id": "https://chexperiences.com/#christian", "name": "Christian Lozano", "url": "https://chexperiences.com/", "jobTitle": "Creative Technologist"}, "publisher": {"@id": "https://chexperiences.com/#christian"}, "mainEntityOfPage": "https://chexperiences.com/build/ship-bridge-simulator-unreal-engine-ndisplay.html", "url": "https://chexperiences.com/build/ship-bridge-simulator-unreal-engine-ndisplay.html", "image": "https://chexperiences.com/images/web/ship-bridge.jpg", "about": [{"@type": "Thing", "name": "Unreal Engine 5"}, {"@type": "Thing", "name": "nDisplay"}, {"@type": "Thing", "name": "Museum simulator"}, {"@type": "Thing", "name": "Physical controls"}]}</script>
+</head>
+<body>
+  <header class="bar"><div><a class="name" href="/">Christian Lozano</a><a class="back" href="/#ship">Back to the portfolio</a></div></header>
+  <article>
+    <h1>How to build a ship&#x27;s bridge simulator for a museum with Unreal Engine 5 and nDisplay</h1>
+    <p class="lede">Run the world live in Unreal Engine 5, render each angled window with nDisplay from one eyepoint, read a real wheel and throttle as USB devices, and treat the kiosk PC as part of the exhibit. That&#x27;s how I built the Ship&#x27;s Bridge Simulator at the Outdoor Adventure Center in Detroit, where kids captain a mail boat down the Detroit River on three bridge-window screens.</p>
+    <figure><img src="/images/web/ship-bridge.jpg" alt="The Ship&#x27;s Bridge Simulator: three screens as bridge windows above a ship&#x27;s wheel and throttle" width="1800" height="1325" /></figure>
+    <h2>The project</h2>
+    <p>Guests take a real wheel and throttle and steer through glowing gates past river landmarks, against a short timer, with bonus seconds at each gate and one sentence of history along the way. The two side screens angle in like a wheelhouse. Nobody stands next to it: it boots itself, plays an attract loop, and resets when a guest walks away. Installed in 2026.</p>
+    <h2>The stack</h2>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Layer</th><th scope="col">What I used</th><th scope="col">Good alternatives</th></tr></thead><tbody><tr><th scope="row">Engine</th><td>Unreal Engine 5, Blueprint only, no C++</td><td>Unity with HDRP; Godot for lighter scenes</td></tr><tr><th scope="row">Three screens</th><td>nDisplay with off-axis projection, one view per angled screen, launched from a startup script</td><td>Unity multi-display with custom projection matrices. NVIDIA Surround or AMD Eyefinity only work for flat screens in a row</td></tr><tr><th scope="row">Water and world</th><td>Unreal&#x27;s Water plugin and Niagara Fluids, on a landscape built from real elevation data of the river</td><td>Cesium for Unreal when the geography has to be exact at large scale</td></tr><tr><th scope="row">Controls</th><td>A sim-racing wheel base plus an Arduino throttle and buttons, read as USB game devices through RawInput</td><td>Arduino Leonardo or Teensy as a USB joystick; serial over USB; off-the-shelf throttle quadrants</td></tr><tr><th scope="row">Performance</th><td>DirectX 12, ray tracing off, screen percentage around 0.66 to hold 50+ fps on three screens</td><td>A purpose-built smaller level if the full landscape won&#x27;t hold frame rate</td></tr><tr><th scope="row">Kiosk PC</th><td>Packaged Windows build, auto-login, auto-launch, crash relaunch loop, nightly reboot</td><td>Windows IoT Enterprise with Shell Launcher for stricter lockdown</td></tr></tbody></table></div>
+    <h2>A realistic timeline</h2>
+    <ol class="steps"><li><b>Weeks 1–2</b><span>Concept and rig. Agree on the story, the route, how long a run lasts and the console. Measure every screen&#x27;s size, distance and angle from the helm.</span></li><li><b>Weeks 2–4</b><span>Prove the two risky parts before building anything: the wheel at full lock, and frame rate on the real kiosk GPU at triple output. If either fails, change scope now, while it&#x27;s cheap.</span></li><li><b>Weeks 4–8</b><span>Build the world and the loop: attract, play, gates, finish, reset, and the short educational moments.</span></li><li><b>Weeks 8–10</b><span>Tune with real kids, set audio levels on the floor, accessibility pass, credits for every downloaded asset.</span></li><li><b>Weeks 10–12</b><span>Package, install, commission on site, two-hour soak test, a one-page runbook for staff.</span></li></ol>
+    <p class="note">About three months from approved concept to opening, for one developer and a designer, if the hardware arrives early.</p>
+    <h2>Who does what</h2>
+    <div class="table-wrap"><table><tbody><tr><th scope="row">Design</th><td>Story and role (you&#x27;re the mail boat&#x27;s captain), route and landmarks, on-screen text, UI, art direction, sound</td></tr><tr><th scope="row">Development</th><td>Unreal project, nDisplay config, input mapping and smoothing, game loop, packaging, kiosk scripts</td></tr><tr><th scope="row">Integration</th><td>Console fabrication, mounting and angling the screens, PC and GPU spec, USB wiring, audio, power, install</td></tr><tr><th scope="row">Client</th><td>Content approval, subject experts, the opening date, and the staff member who owns it afterwards</td></tr></tbody></table></div>
+    <h2>What goes wrong</h2>
+    <ul class="watch"><li>Spanning one wide image across angled screens bends the horizon. Angled screens need a separate projection each.</li><li>Bolting the view straight to the boat&#x27;s physics hull turns every wave into violent shaking across three screens. Mount the view on a smoothed rig that chases the helm.</li><li>A wheel&#x27;s axis can wrap at full lock and read as the opposite direction when a kid slams it. Guard the edge in code, or limit the wheel&#x27;s rotation in its own settings.</li><li>Windows can renumber USB devices when they move ports. Label the ports and always use the same ones.</li><li>Three views cost roughly three times the GPU. Test on the machine that ships, not your development PC.</li></ul>
+    <h2>Questions people ask</h2>
+    <h3>Can I build a triple-screen simulator without nDisplay?</h3><p>Only if the screens sit flat in one row. Angled screens need a separate camera projection per screen, matched to where each screen physically is, and that&#x27;s what nDisplay does.</p><h3>Do I need C++ in Unreal?</h3><p>No. A Blueprint-only project covered everything here and is easier for one person to maintain. You still need Visual Studio installed to package a Windows build.</p><h3>How do you connect a real ship&#x27;s wheel?</h3><p>Anything that shows up as a USB game controller works. A sim-racing wheel base gives a heavy, self-centering wheel; an Arduino that presents itself as a joystick handles throttles and buttons.</p><h3>How do you keep it running for years?</h3><p>Boot straight into the experience, relaunch it if it crashes, reboot every night before opening, need no internet, and prove all of it with a power-pull test on the real machine.</p>
+    <p class="refs">Further reading: <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/ndisplay-overview-for-unreal-engine" rel="noopener">nDisplay overview, Epic Games</a></p>
+  </article>
+  <footer class="author">
+    <img src="/images/web/thumbs/christian-face.jpg" alt="" width="64" height="64" />
+    <p><b>Christian Lozano</b> is a creative technologist in Los Angeles. He designs and builds interactive exhibits, simulators and kiosks for museums and brand experience centers, from the first concept to opening day. <a href="/">See the work</a> or write to <a href="mailto:christian@chexperiences.com">christian@chexperiences.com</a>.</p>
+  </footer>
+</body>
+</html>

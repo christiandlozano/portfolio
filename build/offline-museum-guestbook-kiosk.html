@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to build an offline-first museum guestbook kiosk where visitors pin their hometown and draw · Christian Lozano</title>
+  <meta name="description" content="A visitor registry that keeps working when the network doesn&#x27;t: local storage first, sync later, and an admin panel so staff see every submission." />
+  <link rel="canonical" href="https://chexperiences.com/build/offline-museum-guestbook-kiosk.html" />
+  <meta name="author" content="Christian Lozano" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="How to build an offline-first museum guestbook kiosk where visitors pin their hometown and draw" />
+  <meta property="og:description" content="A visitor registry that keeps working when the network doesn&#x27;t: local storage first, sync later, and an admin panel so staff see every submission." />
+  <meta property="og:url" content="https://chexperiences.com/build/offline-museum-guestbook-kiosk.html" />
+  <meta property="og:image" content="https://chexperiences.com/images/web/OAC-Registry-1.jpg" />
+  <meta property="article:published_time" content="2026-12-14" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ffd731'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-weight='900' font-size='30' fill='%231f1c1d' text-anchor='middle'%3ECL%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="build.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to build an offline-first museum guestbook kiosk where visitors pin their hometown and draw", "description": "A visitor registry that keeps working when the network doesn't: local storage first, sync later, and an admin panel so staff see every submission.", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "author": {"@type": "Person", "@id": "https://chexperiences.com/#christian", "name": "Christian Lozano", "url": "https://chexperiences.com/", "jobTitle": "Creative Technologist"}, "publisher": {"@id": "https://chexperiences.com/#christian"}, "mainEntityOfPage": "https://chexperiences.com/build/offline-museum-guestbook-kiosk.html", "url": "https://chexperiences.com/build/offline-museum-guestbook-kiosk.html", "image": "https://chexperiences.com/images/web/OAC-Registry-1.jpg", "about": [{"@type": "Thing", "name": "Kiosk"}, {"@type": "Thing", "name": "Offline-first web app"}, {"@type": "Thing", "name": "Drawing canvas"}, {"@type": "Thing", "name": "Museum guestbook"}]}</script>
+</head>
+<body>
+  <header class="bar"><div><a class="name" href="/">Christian Lozano</a><a class="back" href="/#registry">Back to the portfolio</a></div></header>
+  <article>
+    <h1>How to build an offline-first museum guestbook kiosk where visitors pin their hometown and draw</h1>
+    <p class="lede">Save every entry on the kiosk first and send it on when the network allows, so a dropped venue Wi-Fi never loses a drawing. Give staff an admin panel to see and pass on submissions. That&#x27;s the visitor registry at Detroit&#x27;s Outdoor Adventure Center, where visitors pin where they&#x27;re from and kids draw and send in their stories.</p>
+    <figure><img src="/images/web/OAC-Registry-1.jpg" alt="A visitor registry kiosk with a pin map" width="876" height="1044" /></figure>
+    <h2>The project</h2>
+    <p>A guestbook for the museum: a pin map of hometowns, a drawing canvas for kids, and an admin panel that passes every submission to the museum team. It works offline.</p>
+    <h2>The stack</h2>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Layer</th><th scope="col">What I used</th><th scope="col">Good alternatives</th></tr></thead><tbody><tr><th scope="row">App</th><td>A web app on the kiosk that stores entries locally first</td><td>IndexedDB for the queue; a service worker so the app itself loads offline</td></tr><tr><th scope="row">Map</th><td>A pin map that doesn&#x27;t need live map tiles</td><td>An SVG or pre-rendered map; Leaflet with cached tiles</td></tr><tr><th scope="row">Drawing</th><td>A canvas with pointer events, saved as an image</td><td>Pressure support if the screen has it</td></tr><tr><th scope="row">Admin</th><td>A panel where staff review and forward submissions</td><td>A small serverless backend with an export button</td></tr></tbody></table></div>
+    <h2>A realistic timeline</h2>
+    <ol class="steps"><li><b>Weeks 1–2</b><span>Flow: how long it takes, what&#x27;s required, what kids can skip.</span></li><li><b>Weeks 2–5</b><span>Build the app, the offline queue and the admin panel.</span></li><li><b>Weeks 5–6</b><span>Test with the network unplugged, install.</span></li></ol>
+    <p class="note">Four to six weeks.</p>
+    <h2>Who does what</h2>
+    <div class="table-wrap"><table><tbody><tr><th scope="row">Design</th><td>Flow, illustration, kid-friendly drawing tools</td></tr><tr><th scope="row">Development</th><td>App, offline storage and sync, admin panel</td></tr><tr><th scope="row">Integration</th><td>Kiosk, enclosure, network</td></tr><tr><th scope="row">Client</th><td>Moderation, privacy rules, what happens with submissions</td></tr></tbody></table></div>
+    <h2>What goes wrong</h2>
+    <ul class="watch"><li>Kids will draw anything. Nothing appears publicly until staff review it.</li><li>Don&#x27;t collect children&#x27;s names or contact details. Keep it anonymous by design.</li><li>Pull the network cable during testing. Entries must survive and send later.</li><li>Plan storage cleanup, or the kiosk fills up in a year.</li></ul>
+    <h2>Questions people ask</h2>
+    <h3>How do you make a kiosk app work offline?</h3><p>Load the app from the kiosk itself, keep entries in local storage first, and sync in the background when a connection exists.</p><h3>How do you moderate drawings from kids?</h3><p>Route everything to a staff review panel. Show nothing publicly without approval.</p>
+    
+  </article>
+  <footer class="author">
+    <img src="/images/web/thumbs/christian-face.jpg" alt="" width="64" height="64" />
+    <p><b>Christian Lozano</b> is a creative technologist in Los Angeles. He designs and builds interactive exhibits, simulators and kiosks for museums and brand experience centers, from the first concept to opening day. <a href="/">See the work</a> or write to <a href="mailto:christian@chexperiences.com">christian@chexperiences.com</a>.</p>
+  </footer>
+</body>
+</html>
