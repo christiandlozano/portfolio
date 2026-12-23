@@ -31,7 +31,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&family=Young+Serif&display=swap" rel="stylesheet" />
 
   <script type="application/ld+json">
   {
@@ -154,6 +154,7 @@
       --print: #fbf9f3;
 
       --serif: "Instrument Serif", "Times New Roman", Times, serif;
+      --headline: "Young Serif", Georgia, serif;   /* the hero's own face */
       --sans: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
 
       --pad: clamp(1rem, 4vw, 3.5rem);
@@ -245,12 +246,11 @@
     .hero-copy { position: relative; z-index: 20; text-align: center; pointer-events: none; }
     .hero-copy a, .hero-copy em { pointer-events: auto; }
     .hero-title {
-      font-family: var(--serif);
+      font-family: var(--headline);
       font-weight: 400;
-      font-size: clamp(2.3rem, 4.6vw, 4.1rem);
-      line-height: 0.98;
-      letter-spacing: -0.01em;
-      max-width: 21ch;
+      font-size: clamp(2rem, 3.5vw, 3.15rem);
+      line-height: 1.04;
+      max-width: 13.5em;
       text-wrap: balance;
       margin: 0 auto 0.9rem;
       will-change: transform;
@@ -260,7 +260,7 @@
     .hero-title, .hero-sub {
       text-shadow: 0 0 2px var(--paper), 0 0 10px var(--paper), 0 0 22px var(--paper), 0 0 36px var(--paper);
     }
-    .hero-sub em { font-family: var(--serif); font-size: 1.2em; }
+    .hero-sub em { font-style: normal; font-weight: 800; }
 
     .pile {
       position: relative;
@@ -296,7 +296,7 @@
 
     .pile-wrap { position: relative; flex: none; }
 
-    /* a guest's drawing, stuck beside the pile like a post-it */
+    /* guests' drawings, stuck either side of the pile like post-its */
     .note {
       position: absolute;
       z-index: 60;
@@ -336,29 +336,74 @@
       position: absolute;
       left: 0; right: 0; bottom: 7%;
       text-align: center;
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: clamp(0.85rem, 1.1vw, 1.05rem);
+      font-weight: 700;
+      font-stretch: 92%;
+      font-size: clamp(0.78rem, 0.95vw, 0.9rem);
       line-height: 1;
       color: var(--ink);
+    }
+    /* the left one: two drawings of the ship game take turns, each one drawing itself in */
+    .note-ships {
+      left: auto; right: 100%;
+      top: 2%;
+      margin-left: 0; margin-right: clamp(1.25rem, 3.5vw, 3.5rem);
+      width: clamp(160px, 14vw, 205px);
+      aspect-ratio: auto;
+      rotate: -4deg;
+      --side: -1;
+    }
+    .note-ships .note-paper { position: relative; padding: 5% 5% 7%; }
+    .note-art { position: relative; display: block; aspect-ratio: 1; }
+    .note-art img {
+      position: absolute; inset: 0;
+      opacity: 0;
+      clip-path: inset(0 100% 0 0);
+      transition: opacity 300ms, clip-path 0s 300ms;
+    }
+    .note-art img.on {
+      opacity: 1;
+      clip-path: inset(0);
+      transition: opacity 0s, clip-path 1000ms cubic-bezier(0.45, 0, 0.35, 1) 250ms;
+    }
+    .note-cap {
+      display: block;
+      margin-top: 0.5rem;
+      font-weight: 600;
+      font-stretch: 90%;
+      font-size: clamp(0.78rem, 0.95vw, 0.88rem);
+      line-height: 1.22;
+      text-wrap: balance;
+      text-align: center;
     }
     .note:hover .note-paper, .note:focus-visible .note-paper { transform: rotate(-3deg) translateY(-3px); }
     .note:hover::before { box-shadow: 0 18px 20px rgba(35, 31, 32, 0.42); bottom: 4%; }
     @media (prefers-reduced-motion: no-preference) {
       .note { animation: stick 900ms var(--ease) 900ms backwards; }
+      .note-ships { animation-delay: 1250ms; }
     }
     /* comes in from the side, gets pressed down, settles with a little wobble */
     @keyframes stick {
-      0%   { opacity: 0; transform: translate(90px, -50px) rotate(18deg) scale(1.2); }
+      0%   { opacity: 0; transform: translate(calc(90px * var(--side, 1)), -50px) rotate(calc(18deg * var(--side, 1))) scale(1.2); }
       50%  { opacity: 1; transform: translate(-3px, 2px) rotate(-1deg) scale(0.97); }
       72%  { transform: translate(1px, 0) rotate(2deg) scale(1.01); }
       100% { opacity: 1; transform: none; }
     }
     /* once the desk starts scattering the note peels away, and comes back at the top */
-    .hero.moving .note { opacity: 0; translate: 30px -16px; pointer-events: none; }
+    .hero.moving .note { opacity: 0; translate: calc(30px * var(--side, 1)) -16px; pointer-events: none; }
     @media (max-width: 1100px) {
       .note { left: auto; right: -0.5rem; top: auto; bottom: -1.5rem; margin-left: 0; width: clamp(96px, 22vw, 140px); }
-      .note-label { font-size: 0.68rem; }
+      .note-label { font-size: 0.66rem; font-stretch: 78%; }
+      .note-ships { left: -0.5rem; right: auto; margin-right: 0; width: clamp(124px, 32vw, 165px); }
+      .note-cap { font-size: 0.72rem; margin-top: 0.35rem; }
+    }
+    @media (min-width: 701px) and (max-width: 1100px) {
+      .note { right: -2.75rem; bottom: -3.5rem; }
+      .note-ships { left: -2.75rem; right: auto; }
+    }
+    @media (max-width: 700px) {
+      .note { bottom: -6.75rem; }
+      .note-ships { bottom: -8.5rem; left: 0.5rem; }
+      .hero-stage { padding-bottom: 9.5rem; }
     }
 
     /* the name tag: hides while you shuffle, pops back on half a second later */
@@ -386,8 +431,9 @@
       60%  { opacity: 1; }
       100% { opacity: 1; scale: 1; rotate: -3deg; }
     }
-    .sticker b { font-family: var(--serif); font-weight: 400; font-size: clamp(1.15rem, 2.2vw, 1.6rem); line-height: 1; }
+    .sticker b { font-family: var(--headline); font-weight: 400; font-size: clamp(1rem, 1.7vw, 1.3rem); line-height: 1.1; }
     .sticker span { font-size: 0.78rem; color: rgba(255, 215, 49, 0.75); }
+    @media (max-width: 1100px) { .sticker { bottom: auto; top: 7%; } }   /* the ship post-it has the lower corner */
     @media (max-width: 520px) { .sticker { left: -0.5rem; } .sticker span { display: none; } }
 
     /* ---- section heads ---- */
@@ -960,13 +1006,22 @@
     <section class="hero" id="hero" aria-label="Introduction">
       <div class="hero-stage">
         <div class="hero-copy">
-          <h1 class="hero-title" id="heroTitle">I make the screens, games and stories inside museums and brand homes.</h1>
+          <h1 class="hero-title" id="heroTitle">I make the screens, games and stories inside museums and brand homes</h1>
           <p class="hero-sub" id="heroSub">Creative technologist in Los Angeles. <em>Wiggle your mouse,</em> every picture is a real install.</p>
         </div>
         <div class="pile-wrap" id="pileWrap">
           <div class="pile" id="pile" aria-hidden="true">
             <span class="sticker" id="sticker"><b>How We Know the Weather</b><span>Huntsville, AL</span></span>
           </div>
+          <a class="note note-ships" id="noteShips" href="#registry" aria-label="Two visitors' drawings of my Ship's Bridge game, made on my Visitor Registry in the same museum">
+            <span class="note-paper">
+              <span class="note-art">
+                <img class="on" src="images/web/pile/note-ship-1.jpg" alt="" width="480" height="480" decoding="async" data-slide="shipDrawing1" />
+                <img src="images/web/pile/note-ship-2.jpg" alt="" width="480" height="480" decoding="async" data-slide="shipDrawing2" />
+              </span>
+              <span class="note-cap">Visitors drew my Ship's Bridge game, on my Visitor Registry, in the same museum</span>
+            </span>
+          </a>
           <a class="note" id="note" href="#registry" aria-label="Review by our client: a visitor's thank-you drawing from the Visitor Registry">
             <span class="note-paper">
               <img src="images/web/visitor-drawing-review.jpg" alt="" width="948" height="948" decoding="async" />
@@ -1066,6 +1121,7 @@
           <div class="p-media">
             <div class="p-frame">
             <img class="slide zoomable on" src="images/web/fishing-exhibit.jpg" alt="Fishing exhibit dock in front of a Detroit river and bridge mural" width="1800" height="1350" loading="lazy" decoding="async" />
+            <img class="slide zoomable tall" src="images/web/fishing-walleye-in-hand.jpg" alt="A soft walleye, about the length of a forearm, held up over the dock" width="1350" height="1800" loading="lazy" decoding="async" />
             <img class="slide zoomable tall" src="images/web/fishing-screen1.jpg" alt="Walleye model on the tray with its species screen above" width="1350" height="1800" loading="lazy" decoding="async" />
             <img class="slide zoomable tall" src="images/web/fishing-screen2.jpg" alt="Bluegill model on the tray with its species screen above" width="1350" height="1800" loading="lazy" decoding="async" />
             <img class="slide zoomable tall" src="images/web/fishing-screen4.jpg" alt="Northern pike model on the tray with its species screen above" width="1350" height="1800" loading="lazy" decoding="async" />
@@ -1076,12 +1132,13 @@
             <button class="p-arrow p-next" type="button" aria-label="Next photo"><svg viewBox="0 0 48 16" aria-hidden="true"><path d="M1 8h45M39 1l7 7-7 7"/></svg></button>
             </div>
             <div class="p-thumbs">
-              <button class="p-thumb on" type="button" aria-label="Photo 1 of 6" aria-current="true"><img src="images/web/thumbs/fishing-exhibit.jpg" alt="" loading="lazy" decoding="async" /></button>
-              <button class="p-thumb" type="button" aria-label="Photo 2 of 6"><img src="images/web/thumbs/fishing-screen1.jpg" alt="" loading="lazy" decoding="async" /></button>
-              <button class="p-thumb" type="button" aria-label="Photo 3 of 6"><img src="images/web/thumbs/fishing-screen2.jpg" alt="" loading="lazy" decoding="async" /></button>
-              <button class="p-thumb" type="button" aria-label="Photo 4 of 6"><img src="images/web/thumbs/fishing-screen4.jpg" alt="" loading="lazy" decoding="async" /></button>
-              <button class="p-thumb" type="button" aria-label="Photo 5 of 6"><img src="images/web/thumbs/fishing-screen5.jpg" alt="" loading="lazy" decoding="async" /></button>
-              <button class="p-thumb" type="button" aria-label="Photo 6 of 6"><img src="images/web/thumbs/fishing-screen3.jpg" alt="" loading="lazy" decoding="async" /></button>
+              <button class="p-thumb on" type="button" aria-label="Photo 1 of 7" aria-current="true"><img src="images/web/thumbs/fishing-exhibit.jpg" alt="" loading="lazy" decoding="async" /></button>
+              <button class="p-thumb" type="button" aria-label="Photo 2 of 7"><img src="images/web/thumbs/fishing-walleye-in-hand.jpg" alt="" loading="lazy" decoding="async" /></button>
+              <button class="p-thumb" type="button" aria-label="Photo 3 of 7"><img src="images/web/thumbs/fishing-screen1.jpg" alt="" loading="lazy" decoding="async" /></button>
+              <button class="p-thumb" type="button" aria-label="Photo 4 of 7"><img src="images/web/thumbs/fishing-screen2.jpg" alt="" loading="lazy" decoding="async" /></button>
+              <button class="p-thumb" type="button" aria-label="Photo 5 of 7"><img src="images/web/thumbs/fishing-screen4.jpg" alt="" loading="lazy" decoding="async" /></button>
+              <button class="p-thumb" type="button" aria-label="Photo 6 of 7"><img src="images/web/thumbs/fishing-screen5.jpg" alt="" loading="lazy" decoding="async" /></button>
+              <button class="p-thumb" type="button" aria-label="Photo 7 of 7"><img src="images/web/thumbs/fishing-screen3.jpg" alt="" loading="lazy" decoding="async" /></button>
             </div>
           </div>
           <dl class="p-qa">
@@ -1377,15 +1434,19 @@
             <img class="slide zoomable tall" src="images/web/OAC-Registry-2.jpg" alt="Visitor registry drawing submissions" width="1350" height="1800" loading="lazy" decoding="async" />
             <img class="slide zoomable tall" src="images/web/OAC-Registry-3.jpg" alt="Visitor registry drawing" width="1007" height="1800" loading="lazy" decoding="async" />
             <img class="slide zoomable tall" id="guestReview" src="images/web/visitor-drawing-review.jpg" alt="A guest's drawing sent through the registry: a smiling face in a hat and the words Hi Christian, thank you for the cool exhibit" width="948" height="948" loading="lazy" decoding="async" />
+            <img class="slide zoomable tall" id="shipDrawing1" src="images/web/visitor-drawing-ship-1.jpg" alt="A visitor's drawing of a black, yellow and red ship with a flag and smoke, on blue water under a yellow sun" width="948" height="948" loading="lazy" decoding="async" />
+            <img class="slide zoomable tall" id="shipDrawing2" src="images/web/visitor-drawing-ship-2.jpg" alt="A visitor's drawing of a striped blue boat with two smiling people on deck and a big pink sail between them" width="948" height="948" loading="lazy" decoding="async" />
             <button class="p-zoom" type="button" aria-label="Enlarge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg></button>
             <button class="p-arrow p-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 48 16" aria-hidden="true"><path d="M47 8H2M9 1 2 8l7 7"/></svg></button>
             <button class="p-arrow p-next" type="button" aria-label="Next photo"><svg viewBox="0 0 48 16" aria-hidden="true"><path d="M1 8h45M39 1l7 7-7 7"/></svg></button>
             </div>
             <div class="p-thumbs">
-              <button class="p-thumb on" type="button" aria-label="Photo 1 of 4" aria-current="true"><img src="images/web/thumbs/OAC-Registry-1.jpg" alt="" loading="lazy" decoding="async" /></button>
-              <button class="p-thumb" type="button" aria-label="Photo 2 of 4"><img src="images/web/thumbs/OAC-Registry-2.jpg" alt="" loading="lazy" decoding="async" /></button>
-              <button class="p-thumb" type="button" aria-label="Photo 3 of 4"><img src="images/web/thumbs/OAC-Registry-3.jpg" alt="" loading="lazy" decoding="async" /></button>
-              <button class="p-thumb" type="button" aria-label="Photo 4 of 4"><img src="images/web/thumbs/visitor-drawing-review.jpg" alt="" loading="lazy" decoding="async" /></button>
+              <button class="p-thumb on" type="button" aria-label="Photo 1 of 6" aria-current="true"><img src="images/web/thumbs/OAC-Registry-1.jpg" alt="" loading="lazy" decoding="async" /></button>
+              <button class="p-thumb" type="button" aria-label="Photo 2 of 6"><img src="images/web/thumbs/OAC-Registry-2.jpg" alt="" loading="lazy" decoding="async" /></button>
+              <button class="p-thumb" type="button" aria-label="Photo 3 of 6"><img src="images/web/thumbs/OAC-Registry-3.jpg" alt="" loading="lazy" decoding="async" /></button>
+              <button class="p-thumb" type="button" aria-label="Photo 4 of 6"><img src="images/web/thumbs/visitor-drawing-review.jpg" alt="" loading="lazy" decoding="async" /></button>
+              <button class="p-thumb" type="button" aria-label="Photo 5 of 6"><img src="images/web/thumbs/visitor-drawing-ship-1.jpg" alt="" loading="lazy" decoding="async" /></button>
+              <button class="p-thumb" type="button" aria-label="Photo 6 of 6"><img src="images/web/thumbs/visitor-drawing-ship-2.jpg" alt="" loading="lazy" decoding="async" /></button>
             </div>
           </div>
           <dl class="p-qa">
@@ -1393,6 +1454,37 @@
             <div class="qa"><dt>Where do they go?</dt><dd>An admin panel passes every submission to the museum team.</dd></div>
             <div class="qa"><dt>Wifi drops?</dt><dd>It works offline, so a dropped venue network doesn't stop it.</dd></div>
             <div class="qa"><dt>Made with</dt><dd>Pin map, drawing canvas, admin panel.</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li class="project" id="registration" data-gallery>
+        <h3 class="p-head">
+          <button class="p-toggle" type="button" aria-expanded="false" aria-controls="registration-body">
+            <span class="p-where">Detroit, MI</span>
+            <span class="p-title">Visitor Registration Form</span>
+            <span class="p-x" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="p-body" id="registration-body">
+          <div class="p-media">
+            <div class="p-frame">
+            <img class="slide zoomable on tall" src="images/web/oac-registration-kiosk-1.jpg" alt="The registration kiosk by the entrance: a pine stand with a touchscreen reading Welcome and a keyboard set into the desk" width="1014" height="1800" loading="lazy" decoding="async" />
+            <img class="slide zoomable tall" src="images/web/oac-registration-kiosk-2.jpg" alt="The welcome screen up close, with a steel keyboard and trackpad built into the wood below it" width="1014" height="1800" loading="lazy" decoding="async" />
+            <button class="p-zoom" type="button" aria-label="Enlarge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg></button>
+            <button class="p-arrow p-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 48 16" aria-hidden="true"><path d="M47 8H2M9 1 2 8l7 7"/></svg></button>
+            <button class="p-arrow p-next" type="button" aria-label="Next photo"><svg viewBox="0 0 48 16" aria-hidden="true"><path d="M1 8h45M39 1l7 7-7 7"/></svg></button>
+            </div>
+            <div class="p-thumbs">
+              <button class="p-thumb on" type="button" aria-label="Photo 1 of 2" aria-current="true"><img src="images/web/thumbs/oac-registration-kiosk-1.jpg" alt="" loading="lazy" decoding="async" /></button>
+              <button class="p-thumb" type="button" aria-label="Photo 2 of 2"><img src="images/web/thumbs/oac-registration-kiosk-2.jpg" alt="" loading="lazy" decoding="async" /></button>
+            </div>
+          </div>
+          <dl class="p-qa">
+            <div class="qa"><dt>What's this?</dt><dd class="lead">A sign-up station for the front desk at the Outdoor Adventure Center in Detroit, for visitors who arrive without an account.</dd></div>
+            <div class="qa"><dt>Why build it?</dt><dd>Registration was a bottleneck at the front desk. Now anyone who didn't make an account before visiting can do it here on their own.</dd></div>
+            <div class="qa"><dt>What did I do?</dt><dd>I built it on the online form the center already uses, so every sign-up lands in the same system. Then I made it work on a touchscreen and added a real keyboard, so it's easy to type.</dd></div>
+            <div class="qa"><dt>Is it private?</dt><dd>Each visitor gets a fresh session, and it's wiped when they finish.</dd></div>
+            <div class="qa"><dt>Made with</dt><dd>Electron on Windows, a touchscreen, a steel keyboard.</dd></div>
           </dl>
         </div>
       </li>
@@ -1781,21 +1873,21 @@
     var stills = [
       ['how-we-know-the-weather-1.jpg', 'How We Know the Weather', 'Huntsville, AL', 'weather'],
       ['ship-bridge.jpg', "Ship's Bridge Simulator", 'Detroit, MI', 'ship'],
-      ['fishing-exhibit.jpg', 'Fishing Exhibit', 'Detroit, MI', 'fishing'],
+      ['fishing-dock-and-screen.jpg', 'Fishing Exhibit', 'Detroit, MI', 'fishing'],
       ['toyota-north-america.jpg', 'Toyota North America', 'San Antonio, TX', 'toyota-na'],
       ['satx-projection-table.jpg', 'San Antonio Projection Table', 'San Antonio, TX', 'projection'],
       ['toyota-patents.jpg', 'Patents Interactive', 'Plano, TX', 'patents'],
-      ['fishing-screen2.jpg', 'Fishing Exhibit', 'Detroit, MI', 'fishing'],
+      ['how-we-know-the-weather-5.jpg', 'How We Know the Weather', 'Huntsville, AL', 'weather'],
       ['oac-recycling-game-1.jpg', 'Recycling Game', 'Detroit, MI', 'recycling'],
       ['hydrogen-society-kiosk-1.jpg', 'Hydrogen Society Screen', 'Plano, TX', 'hydrogen'],
       ['kentucky-marquee.jpg', 'Kentucky Marquee', 'Georgetown, KY', 'kentucky'],
-      ['how-we-know-the-weather-5.jpg', 'How We Know the Weather', 'Huntsville, AL', 'weather'],
+      ['toyota-stx-projection-table.jpg', 'San Antonio Projection Table', 'San Antonio, TX', 'projection'],
       ['OAC-Registry-1.jpg', 'Visitor Registry', 'Detroit, MI', 'registry'],
-      ['oac-solar-game.jpg', 'Solar Game', 'Detroit, MI', 'solar'],
+      ['hydrogen-society-kiosk-2.jpg', 'Hydrogen Society Screen', 'Plano, TX', 'hydrogen'],
       ['commercials-tower.jpg', 'Commercials Tower', 'Blue Springs, MS', 'commercials'],
       ['satx-toyota-community-wall.jpg', 'Kiosks & Wayfinding', 'San Antonio, TX', 'kiosks'],
       ['how-we-know-the-weather-2.jpg', 'How We Know the Weather', 'Huntsville, AL', 'weather'],
-      ['vestaboard-environmental.jpg', 'Environmental Dashboards', 'Plano, TX', 'vestaboard']
+      ['toyota-patents-screens.jpg', 'Patents Interactive', 'Plano, TX', 'patents']
     ];
     /* on tall, narrow screens there's no room beside the title, so sheets land above and below it */
     var SPOTS_TALL = [
@@ -1880,8 +1972,8 @@
       var textW = range.getBoundingClientRect().width / (1 + G.grow * titleS);
       var halfW = textW * (1 + G.grow) / 2;
       var halfH = copy.offsetHeight / 2;
-      G.rx = Math.min(halfW + G.base * 0.5 + 34, G.w / 2 - G.base * 0.3);
-      G.ry = Math.min(halfH + G.base * 0.375 + 34, G.h / 2 - G.base * 0.3);
+      G.rx = Math.min(halfW + G.base * 0.5 + 62, G.w / 2 - G.base * 0.3);
+      G.ry = Math.min(halfH + G.base * 0.375 + 44, G.h / 2 - G.base * 0.3);
       G.start = hero.getBoundingClientRect().top + window.scrollY - 56;
       G.len = Math.max(1, hero.offsetHeight - stage.offsetHeight);
     }
@@ -1940,7 +2032,8 @@
       subS += (ct - subS) * (1 - Math.pow(1 - 0.055, f));
       if (Math.abs(ct - titleS) > 0.0004 || Math.abs(ct - subS) > 0.0004) busy = true;
       heroTitle.style.transform = 'translate3d(0,' + (G.dy * titleS).toFixed(1) + 'px,0) scale(' + (1 + G.grow * titleS).toFixed(4) + ')';
-      heroSub.style.transform = 'translate3d(0,' + (G.dy * subS).toFixed(1) + 'px,0)';
+      /* the title grows from its middle, so the line under it steps down by half of that */
+      heroSub.style.transform = 'translate3d(0,' + (G.dy * subS + G.grow * titleS * heroTitle.offsetHeight / 2).toFixed(1) + 'px,0)';
 
       if (progress > 0.01) {
         clearTimeout(tagTimer); tagTimer = null;
@@ -2022,11 +2115,25 @@
       li.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
     }
 
+    /* a post-it opens the Visitor Registry at the drawing it's showing */
+    function openDrawing(id) {
+      var slides = document.getElementById('registry').querySelectorAll('.slide');
+      openProject('registry', Array.prototype.indexOf.call(slides, document.getElementById(id)));
+    }
     document.getElementById('note').addEventListener('click', function (e) {
       e.preventDefault();
-      var reg = document.getElementById('registry');
-      openProject('registry', Array.prototype.indexOf.call(reg.querySelectorAll('.slide'), document.getElementById('guestReview')));
+      openDrawing('guestReview');
     });
+    var noteShips = document.getElementById('noteShips');
+    var ships = noteShips.querySelectorAll('.note-art img');
+    noteShips.addEventListener('click', function (e) {
+      e.preventDefault();
+      openDrawing(noteShips.querySelector('img.on').dataset.slide);
+    });
+    if (!RM) setInterval(function () {
+      if (document.hidden || progress > 0.03 || noteShips.matches(':hover, :focus-visible')) return;
+      ships.forEach(function (im) { im.classList.toggle('on'); });
+    }, 4500);
 
     /* ---- projects: open / close, and flip through photos ---- */
     document.querySelectorAll('.project').forEach(function (p) {
