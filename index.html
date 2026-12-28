@@ -289,6 +289,24 @@
       box-shadow: 0 0 0 1px rgba(35, 31, 32, 0.07);
     }
     .paper img { width: 100%; height: 100%; object-fit: cover; background: #dcd9d1; }
+    /* the one that isn't a photo: Siren's eye, half asleep in the pile, watching the mouse */
+    .print.eye .paper { container-type: inline-size; }
+    .print.eye svg { display: block; width: 100%; height: 100%; background: #ff5fa2; }
+    .eye-cap {
+      position: absolute; left: 50%; bottom: 6%;
+      translate: -50% 0;
+      width: max-content;
+      padding: 0.35em 0.7em 0.45em;
+      text-align: center;
+      background: #fff3d6; color: #160b1e;
+      border: 0.14em solid #160b1e; border-radius: 0.6em;
+      font: 700 4.5cqw/1.15 "Shantell Sans", "Chalkboard SE", sans-serif;
+      rotate: -1.4deg;
+      opacity: 0; transition: opacity 260ms;
+    }
+    .eye-cap b { display: block; font: 400 1.6em/1.05 "Bagel Fat One", var(--sans); }
+    .hero.scattered .eye-cap { opacity: 1; }
+    @media (max-width: 520px) { .eye-cap { font-size: 8cqw; } .eye-cap span { display: none; } }
     .print.new { animation: appear 140ms ease-out both; }
     @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
     .hero.scattered .pile { cursor: default; }
@@ -434,7 +452,7 @@
     .sticker b { font-family: var(--headline); font-weight: 400; font-size: clamp(1rem, 1.7vw, 1.3rem); line-height: 1.1; }
     .sticker span { font-size: 0.78rem; color: rgba(255, 215, 49, 0.75); }
     @media (max-width: 1100px) { .sticker { bottom: auto; top: 7%; } }   /* the ship post-it has the lower corner */
-    @media (max-width: 520px) { .sticker { left: -0.5rem; } .sticker span { display: none; } }
+    @media (max-width: 520px) { .sticker { left: -0.5rem; } .sticker:not(.siren-tag) span { display: none; } }
 
     /* ---- section heads ---- */
     .section { padding: clamp(3.5rem, 9vh, 6.5rem) 0; }
@@ -1074,7 +1092,7 @@
       <div class="hero-stage">
         <div class="hero-copy">
           <h1 class="hero-title" id="heroTitle">I make the screens, games and stories inside museums and brand homes</h1>
-          <p class="hero-sub" id="heroSub">Creative technologist in Los Angeles. <em>Wiggle your mouse,</em> every picture is a real install.</p>
+          <p class="hero-sub" id="heroSub">Creative technologist in Los Angeles. <em>Wiggle your mouse,</em> they're all real installs but one.</p>
         </div>
         <div class="pile-wrap" id="pileWrap">
           <div class="pile" id="pile" aria-hidden="true">
@@ -2013,6 +2031,9 @@
       ['how-we-know-the-weather-2.jpg', 'How We Know the Weather', 'Huntsville, AL', 'weather'],
       ['toyota-patents-screens.jpg', 'Patents Interactive', 'Plano, TX', 'patents']
     ];
+    /* one print isn't a photo. There's always exactly one of him in the pile */
+    var EYE = ['', 'Siren', 'My app that screams until you get up', 'siren'];
+    var eye = null, dealt = 0;
     /* on tall, narrow screens there's no room beside the title, so sheets land above and below it */
     var SPOTS_TALL = [
       [-0.36, -0.36, -12], [0.03, -0.40, 7], [0.37, -0.34, 15], [-0.20, -0.25, 10],
@@ -2021,7 +2042,7 @@
     ];
     var MAX = SPOTS_TALL.length;
     var DESK = !RM;
-    var prints = [], made = 0, nextStill = 0;
+    var prints = [], nextStill = 0;
     var progress = 0, titleS = 0, subS = 0;
     var G = { w: 1, h: 1, pw: 1, ph: 1, pcx: 0, pcy: 0, dy: 0, base: 200, start: 0, len: 1, tall: false, grow: 0, rx: 300, ry: 200 };
     var deskRaf = null, deskLast = 0, hovered = null, tagTimer = null;
@@ -2032,6 +2053,7 @@
     function setTag(s) {
       sticker.firstChild.textContent = s[1];
       sticker.lastChild.textContent = s[2];
+      sticker.classList.toggle('siren-tag', s === EYE);     /* on phones the tag drops the city, but he needs explaining */
     }
     function hideTagThenPop() {
       sticker.classList.remove('pop');
@@ -2046,26 +2068,36 @@
     }
 
     function addPrint(still, tossed, deferImage) {
-      var el = document.createElement('span');
-      el.className = 'print' + (tossed ? ' new' : '');
-      el.innerHTML = '<span class="shade"></span><span class="paper"><img alt="" decoding="async" /></span>';
-      var img = el.querySelector('img');
-      var src = 'images/web/pile/' + still[0];
-      if (deferImage) img.dataset.src = src; else img.src = src;
+      var el = document.createElement('span'), isEye = still === EYE;
+      el.className = 'print' + (isEye ? ' eye' : '') + (tossed ? ' new' : '');
+      if (isEye) {
+        /* until the live drawing loads, borrow the still one from his own section */
+        el.innerHTML = '<span class="shade"></span><span class="paper"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><g transform="translate(0 -50)">' +
+          document.getElementById('sirenEye').innerHTML + '</g></svg><span class="eye-cap"><b>Siren</b><span>' + EYE[2] + '</span></span></span>';
+      } else {
+        el.innerHTML = '<span class="shade"></span><span class="paper"><img alt="" decoding="async" /></span>';
+        var img = el.querySelector('img');
+        var src = 'images/web/pile/' + still[0];
+        if (deferImage) img.dataset.src = src; else img.src = src;
+      }
+      /* he moves to the top instead of appearing twice, and never falls off the bottom */
+      if (isEye && eye) prints.splice(prints.indexOf(eye), 1)[0].el.remove();
+      else if (prints.length >= MAX) prints.splice(prints[0] === eye ? 1 : 0, 1)[0].el.remove();
+      var spot = 0;
+      while (prints.some(function (q) { return q.spot === spot; })) spot++;
       var p = {
         el: el, shade: el.firstChild, still: still,
         x0: rnd(-0.015, 0.015), y0: rnd(-0.015, 0.015), r0: rnd(-4, 4),
-        spot: made % MAX, jx: rnd(-0.025, 0.025), jy: rnd(-0.025, 0.025), jr: rnd(-5, 5),
+        spot: spot, jx: rnd(-0.025, 0.025), jy: rnd(-0.025, 0.025), jr: rnd(-5, 5),
         jrad: rnd(0.96, 1.07), ringRot: rnd(-18, 18),
         size: rnd(0.85, 1.12), spin: rnd(-12, 12), curve: rnd(-45, 45), jit: rnd(0, 0.04),
         k: rnd(0.07, 0.13), s: 0, hover: 0, hoverT: 0,
         drop: tossed ? 1 : 0, tossX: rnd(-70, 70), tossY: rnd(-60, -15)
       };
       el._print = p;
-      made++;
+      if (isEye) eye = p;
       pile.insertBefore(el, sticker);
       prints.push(p);
-      if (prints.length > MAX) prints.shift().el.remove();
       restack();
       setTag(still);
       return p;
@@ -2075,7 +2107,8 @@
     }
     function toss() {
       if (progress > 0.01) return;
-      addPrint(stills[nextStill++ % stills.length], !RM, false);
+      dealt++;
+      addPrint(dealt % 10 === 3 ? EYE : stills[nextStill++ % stills.length], !RM, false);
       if (!RM) hideTagThenPop();
       kick();
     }
@@ -2142,6 +2175,7 @@
         var y = p.y0 * G.ph * (1 - s) + ty * s - p.curve * 0.4 * air + p.tossY * p.drop;
         var scale = (1 + (G.base * p.size / G.pw - 1) * s) * (1 + 0.05 * lift);
         var rot = p.r0 + (tr - p.r0) * s + p.spin * air - p.hover * tr * 0.45;
+        p.rot = rot;
         p.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' +
           rot.toFixed(2) + 'deg) scale(' + scale.toFixed(4) + ')';
         p.shade.style.transform = 'translate3d(0,' + ((3 + 26 * lift) / scale).toFixed(1) + 'px,0) scale(' +
@@ -2179,12 +2213,12 @@
     }
 
     /* build the starting pile, top sheet last. Only the top few load right away. */
-    for (var pi = MAX - 1; pi >= 0; pi--) addPrint(stills[pi], false, pi >= 3);
-    nextStill = MAX;
+    for (var pi = MAX - 1; pi >= 0; pi--) addPrint(pi === 8 ? EYE : stills[pi > 8 ? pi - 1 : pi], false, pi >= 3);
+    nextStill = MAX - 1;
     window.addEventListener('load', function () {
       setTimeout(function () {
         pile.querySelectorAll('img[data-src]').forEach(function (im) { im.src = im.dataset.src; im.removeAttribute('data-src'); });
-        stills.slice(MAX).forEach(function (s) { var im = new Image(); im.src = 'images/web/pile/' + s[0]; });
+        stills.slice(MAX - 1).forEach(function (s) { var im = new Image(); im.src = 'images/web/pile/' + s[0]; });
       }, 400);
     });
 
@@ -2203,11 +2237,14 @@
       stage.addEventListener('pointermove', function (e) {
         if (lx !== null) travelled += Math.hypot(e.clientX - lx, e.clientY - ly);
         lx = e.clientX; ly = e.clientY;
-        if (travelled > 120) { travelled = 0; toss(); }
+        /* he gets a long look at you before the next photo covers him */
+        if (travelled > (prints[prints.length - 1] === eye ? 1200 : 120)) { travelled = 0; toss(); }
       });
       stage.addEventListener('pointerleave', function () { lx = ly = null; });
     } else if (DESK) {
+      var stare = 0;
       setInterval(function () {
+        if (prints[prints.length - 1] === eye && ++stare % 3) return;
         if (!document.hidden && progress < 0.01 && window.scrollY < window.innerHeight * 0.5) toss();
       }, 2800);
     }
@@ -2215,7 +2252,11 @@
     /* once scattered, a sheet lifts when you point at it, and opens its project when clicked */
     pile.addEventListener('click', function (e) {
       var el = e.target.closest('.print');
-      if (progress > 0.9 && el) { openProject(el._print.still[3]); return; }
+      if (progress > 0.9 && el) {
+        if (el._print === eye) document.getElementById('siren').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        else openProject(el._print.still[3]);
+        return;
+      }
       toss();
     });
     pile.addEventListener('pointerover', function (e) {
@@ -2229,6 +2270,38 @@
     });
     pile.addEventListener('pointerleave', function () {
       if (hovered) { hovered.hoverT = 0; hovered = null; restack(); kick(); }
+    });
+
+    /* Siren's eye: half shut until the mouse comes near, then wide open and following it */
+    if (!RM) window.addEventListener('load', function () {
+      import('/siren/art.js').then(function (art) {
+        var C = art.C, mouse = null, look = [0, 0], open = 0.5;
+        function point(e) { mouse = [e.clientX, e.clientY]; }
+        window.addEventListener('pointermove', point, { passive: true });
+        window.addEventListener('pointerdown', point, { passive: true });
+        setInterval(function () {
+          if (document.hidden || window.scrollY > G.start + hero.offsetHeight) return;
+          if (progress < 0.02 && prints[prints.length - 1] !== eye) return;      /* buried in the pile */
+          var t = performance.now() / 1000, to = art.darting(t * 0.4), near = false;
+          if (mouse) {
+            var r = eye.el.getBoundingClientRect();
+            var dx = mouse[0] - (r.left + r.width / 2), dy = mouse[1] - (r.top + r.height / 2);
+            var d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / (r.width * 0.45));
+            var a = Math.atan2(dy, dx) - eye.rot * Math.PI / 180;                 /* the print is tilted, his gaze isn't */
+            to = [Math.cos(a) * k, Math.sin(a) * k];
+            near = d < Math.max(320, r.width * 0.75);
+          }
+          look[0] += (to[0] - look[0]) * 0.3; look[1] += (to[1] - look[1]) * 0.3;
+          open += ((t % 5.3 < 0.16 ? 0 : near ? 1 : 0.52) - open) * (t % 5.3 < 0.16 ? 0.7 : 0.28);
+          /* the eye moves up and shrinks a little to make room for his label */
+          var up = progress, cy = 150 - 32 * up, R = 124 - 20 * up;
+          var seed = Math.floor(t * 6) + 1, lid = cy - R - 44 + (1 - open) * (R * 2.15 + 58);
+          eye.el.querySelector('svg').innerHTML = art.blob(200, cy, R * 1.55, R * 1.36, seed, 0.07, C.sun) +
+            art.eyeball(200, cy, R, t * 0.5, seed, look, C.slime) +
+            '<clipPath id="pileLid"><circle cx="200" cy="' + cy.toFixed(1) + '" r="' + (R + 5).toFixed(1) + '"/></clipPath><path clip-path="url(#pileLid)" d="M50 -20H350V' + lid.toFixed(1) +
+            'Q200 ' + (lid + 34).toFixed(1) + ' 50 ' + lid.toFixed(1) + 'Z" fill="' + C.pink + '" stroke="' + art.INK + '" stroke-width="9"/>';
+        }, 60);
+      }).catch(function () {});
     });
 
     function openProject(id, slide) {
