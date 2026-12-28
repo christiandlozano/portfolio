@@ -1,0 +1,29 @@
+/* Siren out of his box: the monster at the edge of the window, and the break he opens. */
+.him { position: fixed; z-index: 400; padding: 0; border: 0; background: none; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline: none; transition: transform 500ms cubic-bezier(0.3, 1.5, 0.6, 1), width 500ms, height 500ms, left 500ms, top 500ms; }
+.him.from-right { transform: translateX(108%); } .him.from-left { transform: translateX(-108%); }
+.him.from-top { transform: translateY(-108%); } .him.from-bottom { transform: translateY(108%); }
+.him.here { transform: none; }
+.him > span { position: absolute; inset: 0; pointer-events: none; transition: transform 150ms; }
+.him.from-right > span { transform: translateX(calc(var(--sulk, 0) * 50%)) scale(calc(1 - var(--sulk, 0) * 0.35)); }
+.him.from-left > span { transform: translateX(calc(var(--sulk, 0) * -50%)) scale(calc(1 - var(--sulk, 0) * 0.35)); }
+.him.from-top > span { transform: translateY(calc(var(--sulk, 0) * -50%)) scale(calc(1 - var(--sulk, 0) * 0.35)); }
+.him.from-bottom > span { transform: translateY(calc(var(--sulk, 0) * 50%)) scale(calc(1 - var(--sulk, 0) * 0.35)); }
+.him svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.him-tag, .melt-dare { background: #fff3d6; color: #160b1e; border: 4px solid #160b1e; border-radius: 18px; box-shadow: 6px 6px 0 #160b1e; font-family: "Shantell Sans", "Chalkboard SE", sans-serif; font-weight: 800; }
+.him-tag { position: fixed; z-index: 401; left: 50%; bottom: 26px; width: max-content; max-width: min(88vw, 34rem); padding: 0.55em 0.85em; font-size: clamp(1.05rem, 1.7vw, 1.4rem); line-height: 1.2; text-align: center; transform: translateX(-50%) rotate(-1.4deg); pointer-events: none; }
+.him-tag.up { bottom: auto; top: 78px; }
+
+.melting { overflow: hidden; }
+.melt { position: fixed; inset: 0; z-index: 420; background: #160b1e; overflow: hidden; }
+.melt-page { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 9vh 8vw 17vh; background: var(--bg); color: #160b1e; }
+.melt-page svg { position: absolute; width: min(38vw, 62vh); right: -5vw; bottom: -9vh; }
+.melt-line { position: relative; max-width: 17ch; font: 400 clamp(2.2rem, 5.6vw, 5.6rem) / 1.06 "Bagel Fat One", sans-serif; text-wrap: balance; }
+.melt-who { position: relative; margin-top: 1.4rem; font: 600 clamp(1rem, 1.5vw, 1.4rem) / 1.35 "Shantell Sans", sans-serif; }
+.melt-dare { position: relative; margin-top: 2.4rem; padding: 0.5em 0.85em; font-size: clamp(1.15rem, 2.1vw, 1.9rem); line-height: 1.15; transform: rotate(-1.4deg); }
+.melt canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.melt-dark { position: absolute; inset: 0; display: grid; place-content: center; padding: 8vw; color: #fff3d6; font: 600 clamp(1.2rem, 2vw, 1.7rem) / 1.4 "Shantell Sans", sans-serif; text-align: center; text-wrap: balance; opacity: 0; transition: opacity 1.4s; pointer-events: none; }
+.melt-dark.on { opacity: 1; }
+.melt-close { position: absolute; top: 20px; right: 24px; padding: 0.6rem 0.95rem; background: #160b1e; color: #fff3d6; border: 3px solid #fff3d6; border-radius: 14px; font: 700 1rem/1 "Shantell Sans", sans-serif; cursor: pointer; }
+.melt-close:focus-visible, .melt-close:hover { background: #fff3d6; color: #160b1e; outline: none; }
+@media (max-width: 700px) { .melt-page { justify-content: flex-start; padding-top: 16vh; } .melt-page svg { width: 62vw; right: -14vw; bottom: -6vh; } }
+@media (prefers-reduced-motion: reduce) { .him, .him > span, .melt-dark { transition: none; } }

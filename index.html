@@ -764,6 +764,73 @@
       .else-story { grid-template-columns: 1fr; }
     }
 
+    /* ---- siren: Bea's loud cousin, in his own colors. The rest of him lives in /siren/ ---- */
+    @font-face {
+      font-family: "Shantell Sans";
+      src: url("/elsewhere/fonts/shantell-sans.woff2") format("woff2");
+      font-weight: 300 800;
+      font-display: swap;
+    }
+    .siren { --s-ink: #160b1e; --s-bone: #fff3d6; position: relative; overflow: clip; background: #ff5fa2; color: var(--s-ink); font-family: "Shantell Sans", "Chalkboard SE", var(--sans); font-stretch: 100%; }
+    .siren-drip { position: absolute; top: -2px; left: 0; width: 100%; height: 150px; pointer-events: none; }   /* Bea's sky melts into him */
+    .siren .container { position: relative; padding-top: clamp(8.5rem, 14vw, 11rem); padding-bottom: clamp(4rem, 10vh, 6rem); }
+    .siren h2, .siren h3, .siren-lead, .siren-count b { font-family: "Bagel Fat One", "Arial Rounded MT Bold", var(--sans); font-weight: 400; }
+    .siren h3 { font-size: clamp(1.7rem, 2.8vw, 2.5rem); line-height: 1.02; margin-bottom: 0.7rem; text-wrap: balance; }
+    .siren a { text-decoration-thickness: 3px; text-underline-offset: 0.2em; text-decoration-color: #ffc917; }
+    .siren a:hover { text-decoration-color: var(--s-ink); }
+    .siren :focus-visible { outline: 4px solid var(--s-ink); outline-offset: 4px; }
+    .siren-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); column-gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+    .siren h2 { font-size: clamp(5rem, 13vw, 11.5rem); line-height: 0.82; }
+    .siren h2 small { display: block; font-size: 0.24em; line-height: 1; margin-top: 0.55em; }
+    .siren-lead { margin-top: 2rem; font-size: clamp(1.7rem, 3.1vw, 2.8rem); line-height: 1.05; text-wrap: balance; }
+    .siren-what { margin-top: 1rem; max-width: 34ch; font-size: clamp(1.15rem, 1.5vw, 1.35rem); font-weight: 600; line-height: 1.4; }
+    .siren-btn, .siren-pick button {
+      background: var(--s-bone); color: var(--s-ink);
+      border: 4px solid var(--s-ink); border-radius: 18px;
+      font-weight: 800; line-height: 1;
+      transition: transform 120ms, box-shadow 120ms, background 120ms;
+    }
+    .siren-btn { margin-top: 1.75rem; padding: 1.05rem 1.6rem; background: #ffc917; box-shadow: 7px 7px 0 var(--s-ink); font-size: 1.3rem; rotate: -1.4deg; }
+    .siren-btn:hover { transform: translate(-2px, -2px); box-shadow: 9px 9px 0 var(--s-ink); }
+    .siren-btn:active { transform: translate(6px, 6px); box-shadow: 1px 1px 0 var(--s-ink); }
+    .siren-eye svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .siren-story { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem clamp(2rem, 5vw, 5rem); margin-top: clamp(3.5rem, 9vh, 6rem); }
+    .siren-story p { max-width: 48ch; font-size: 1.15rem; font-weight: 500; line-height: 1.5; }
+    .siren-day { margin-top: clamp(3.5rem, 9vh, 6rem); }
+    .siren-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; font-size: 1.15rem; font-weight: 700; }
+    .siren-mins { display: inline-flex; align-items: center; gap: 0.6rem; }
+    .siren-pick button { padding: 0.5rem 0.85rem; font-size: 1.1rem; border-width: 3px; border-radius: 13px; }
+    .siren-pick button[aria-pressed="true"] { background: var(--s-ink); color: #ffc917; }
+    .siren-line { position: relative; height: clamp(24px, 3.7vw, 50px); margin: 2rem 0 0.6rem; }
+    .siren-line::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 7px; margin-top: -3.5px; border-radius: 4px; background: var(--s-ink); }
+    .siren-line svg { position: absolute; top: 0; height: 100%; aspect-ratio: 1; translate: -50% 0; overflow: visible; }
+    .siren-hours { display: flex; justify-content: space-between; font-weight: 700; }
+    .siren-count { text-wrap: balance; margin-top: 1rem; font-size: clamp(1.25rem, 2vw, 1.6rem); font-weight: 700; }
+    .siren-count b { font-size: 1.9em; line-height: 1; }
+    .siren-kin { margin-top: clamp(3.5rem, 9vh, 6rem); }
+    .siren-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 5px solid var(--s-ink); border-radius: 30px; overflow: hidden; }
+    .siren-pair > div { display: grid; grid-template-columns: minmax(0, 1fr) clamp(120px, 15vw, 210px); gap: 1.25rem; align-items: end; min-height: clamp(210px, 21vw, 290px); padding: clamp(1.25rem, 2.4vw, 2rem) clamp(1.25rem, 2.4vw, 2rem) 0; }
+    .siren-pair > div > div { align-self: center; padding-bottom: clamp(1.25rem, 2.4vw, 2rem); }
+    .siren-pair .kin-bea { background: #9fdcff; }
+    .siren-pair .kin-siren { background: #ff3b1f; border-left: 5px solid var(--s-ink); }
+    .siren-pair h4 { font: 400 clamp(1.4rem, 2vw, 1.85rem) / 1.05 "Bagel Fat One", var(--sans); margin-bottom: 0.5rem; text-wrap: balance; }
+    .siren-pair p { font-size: 1.08rem; font-weight: 600; line-height: 1.4; }
+    .siren-pair img, .siren-pair svg { display: block; width: 100%; height: auto; }
+    .siren-pair .kin-bea img { padding-bottom: 1rem; }
+    .siren-pair .kin-siren svg { overflow: visible; }
+    .siren-note { margin-top: 1.75rem; font-weight: 600; }
+    @media (prefers-reduced-motion: no-preference) {
+      .siren-line svg { animation: peek 380ms cubic-bezier(0.3, 1.6, 0.6, 1) backwards; }
+    }
+    @keyframes peek { from { scale: 0; } }
+    @media (max-width: 860px) {
+      .siren-top, .siren-story { grid-template-columns: 1fr; }
+      .siren-eye { max-width: 420px; margin: 2.5rem auto 0; }
+      .siren-pair { grid-template-columns: 1fr; }
+      .siren-pair > div { grid-template-columns: minmax(0, 1fr) 118px; }
+      .siren-pair .kin-siren { border-left: 0; border-top: 5px solid var(--s-ink); }
+    }
+
     /* ---- courtyards: the house plan sketches itself while you read ---- */
     .yard { padding: clamp(4rem, 11vh, 7.5rem) 0 clamp(2rem, 6vh, 4rem); }
     .yard .container {
@@ -1718,6 +1785,63 @@
       </div>
     </section>
 
+    <section id="siren" class="siren" aria-labelledby="siren-title">
+      <svg class="siren-drip" id="sirenDrip" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 -20L-20.0 8.0C-17.0 67.9 18.3 67.9 21.3 8.0L30.3 8.0C33.3 111.0 61.1 111.0 64.1 8.0L73.1 8.0C76.1 53.8 96.8 53.8 99.8 8.0L108.8 8.0C111.8 89.6 135.0 89.6 138.0 8.0L147.0 8.0C150.0 64.2 186.2 64.2 189.2 8.0L198.2 8.0C201.2 78.2 237.1 78.2 240.1 8.0L249.1 8.0C252.1 49.1 272.7 49.1 275.7 8.0L284.7 8.0C287.7 116.2 325.0 116.2 328.0 8.0L337.0 8.0C340.0 59.6 368.0 59.6 371.0 8.0L380.0 8.0C383.0 88.8 416.3 88.8 419.3 8.0L428.3 8.0C431.3 86.4 473.0 86.4 476.0 8.0L485.0 8.0C488.0 63.7 517.4 63.7 520.4 8.0L529.4 8.0C532.4 57.1 552.4 57.1 555.4 8.0L564.4 8.0C567.4 69.1 589.9 69.1 592.9 8.0L601.9 8.0C604.9 55.9 636.7 55.9 639.7 8.0L648.7 8.0C651.7 44.2 691.7 44.2 694.7 8.0L703.7 8.0C706.7 76.8 738.2 76.8 741.2 8.0L750.2 8.0C753.2 68.2 784.8 68.2 787.8 8.0L796.8 8.0C799.8 49.6 832.1 49.6 835.1 8.0L844.1 8.0C847.1 53.7 869.8 53.7 872.8 8.0L881.8 8.0C884.8 46.3 921.3 46.3 924.3 8.0L933.3 8.0C936.3 68.4 967.2 68.4 970.2 8.0L979.2 8.0C982.2 70.7 1015.5 70.7 1018.5 8.0L1027.5 8.0C1030.5 38.8 1062.9 38.8 1065.9 8.0L1074.9 8.0C1077.9 83.0 1102.6 83.0 1105.6 8.0L1114.6 8.0C1117.6 63.4 1149.7 63.4 1152.7 8.0L1161.7 8.0C1164.7 73.3 1204.6 73.3 1207.6 8.0L1216.6 8.0C1219.6 132.3 1252.5 132.3 1255.5 8.0L1264.5 8.0C1267.5 60.6 1298.7 60.6 1301.7 8.0L1310.7 8.0C1313.7 83.3 1351.2 83.3 1354.2 8.0L1363.2 8.0C1366.2 91.5 1392.4 91.5 1395.4 8.0L1404.4 8.0C1407.4 66.9 1447.3 66.9 1450.3 8.0L1459.3 8.0C1462.3 97.4 1498.3 97.4 1501.3 8.0L1460 -20Z" fill="#9fdcff" stroke="#160b1e" stroke-width="6" stroke-linejoin="round"/></svg>
+      <div class="container">
+        <div class="siren-top">
+          <div>
+            <h2 id="siren-title">Siren <small>from Elsewhere</small></h2>
+            <p class="siren-lead">Bea asks nicely. Siren doesn't</p>
+            <p class="siren-what">Sit too long and he leans into your screen and screams until you get up. There are six of him, so you never get used to it.</p>
+            <button class="siren-btn" id="sirenGo" type="button">Set him off</button>
+          </div>
+          <div class="siren-eye"><svg id="sirenEye" viewBox="0 0 400 400" aria-hidden="true"><path d="M381.5 162.3Q390.5 200.0 386.6 239.9Q382.6 279.8 352.7 309.8Q322.8 339.7 283.8 358.8Q244.8 377.9 200.3 376.6Q155.9 375.3 119.8 353.8Q83.7 332.3 52.7 305.1Q21.6 277.9 13.3 239.0Q4.9 200.0 15.8 162.1Q26.7 124.3 52.0 92.3Q77.3 60.4 116.6 42.5Q155.9 24.6 199.8 25.5Q243.7 26.3 284.6 41.8Q325.5 57.2 349.0 91.0Q372.4 124.7 381.5 162.3Z" fill="#ffc917" stroke="#160b1e" stroke-width="7"/><path d="M331.9 169.9Q338.6 200.0 333.9 231.1Q329.3 262.3 308.7 286.3Q288.0 310.4 259.9 324.8Q231.8 339.3 200.1 338.7Q168.5 338.1 141.5 322.6Q114.6 307.1 93.5 284.3Q72.4 261.4 66.0 230.7Q59.5 200.0 67.0 169.8Q74.4 139.5 93.2 114.6Q112.0 89.7 140.2 75.7Q168.5 61.8 199.9 62.2Q231.4 62.6 260.2 75.4Q289.1 88.3 307.2 114.0Q325.2 139.7 331.9 169.9Z" fill="#fff3d6" stroke="#160b1e" stroke-width="7"/><path d="M327.1 239.3L301.3 247.7L288.4 227.4M272.1 311.8L247.0 301.7L251.1 279.2M183.5 332.0L170.7 308.1L188.5 292.1M102.5 290.5L108.1 264.0L126.4 268.4M67.2 206.7L88.4 190.0L108.7 204.6M93.9 119.8L121.0 120.7L125.4 143.6M170.2 70.4L190.4 88.4L178.4 105.8M260.5 81.5L264.3 108.3L240.1 121.4M322.5 148.1L308.2 171.1L291.6 161.2" fill="none" stroke="#ff3b1f" stroke-width="6.3" stroke-linecap="round"/><path d="M243.2 189.9Q245.5 204.5 243.3 219.1Q241.1 233.7 231.4 245.0Q221.7 256.3 208.3 262.1Q194.9 267.9 180.2 269.0Q165.4 270.0 152.3 263.0Q139.2 256.1 130.1 244.6Q121.0 233.1 117.1 218.8Q113.1 204.5 116.8 190.0Q120.4 175.6 130.1 164.5Q139.7 153.5 152.8 147.1Q165.8 140.7 180.5 140.3Q195.1 139.9 207.7 147.2Q220.2 154.5 230.6 164.9Q240.9 175.3 243.2 189.9Z" fill="#8fe01e" stroke="#160b1e" stroke-width="7"/><circle cx="180.4" cy="204.5" r="35.8" fill="#160b1e"/><circle cx="160.8" cy="182.1" r="14.0" fill="#fff"/></svg></div>
+        </div>
+
+        <div class="siren-story">
+          <div>
+            <h3>Why he exists</h3>
+            <p>Most desk jobs are eight hours in a chair. When researchers followed <a href="https://pubmed.ncbi.nlm.nih.gov/27475271/" rel="noopener">a million people</a>, the ones who sat longer than that and barely moved were the likeliest to die early. What helps is small: <a href="https://pubmed.ncbi.nlm.nih.gov/42336621/" rel="noopener">five minutes of walking</a> every half hour, or every hour, left people less tired and in a better mood.</p>
+          </div>
+          <div>
+            <h3>How he works</h3>
+            <p>Get up, and you fall in through his eye. Behind it is one real sentence about how strange it is to be alive, and one small dare, like finding something older than you. Then the screen melts to black for five minutes. He wants you out of the chair, and out of your own head. You can say you're busy and he'll leave. He just comes back bigger.</p>
+          </div>
+        </div>
+
+        <div class="siren-day">
+          <h3>Eight hours with him around</h3>
+          <div class="siren-pick" id="sirenPick" role="group" aria-label="How often he shows up">
+            <span>He shows up every</span>
+            <span class="siren-mins">
+            <button type="button" data-min="30" aria-pressed="true">30</button>
+            <button type="button" data-min="45" aria-pressed="false">45</button>
+            <button type="button" data-min="60" aria-pressed="false">60</button>
+            minutes
+            </span>
+          </div>
+          <div class="siren-line" id="sirenDay" aria-hidden="true"></div>
+          <div class="siren-hours" aria-hidden="true"><span>9 am</span><span>5 pm</span></div>
+          <p class="siren-count" aria-live="polite"><b id="sirenCount">13</b> walks you wouldn't have taken</p>
+        </div>
+
+        <div class="siren-kin">
+          <h3>Two ways to a better life</h3>
+          <div class="siren-pair">
+            <div class="kin-bea">
+              <div><h4>Bea guards your mind</h4><p>She waits at the sites you open out of habit and holds up three better places to go. Patient, polite, always lets you in.</p></div>
+              <img src="/siren/bea.svg" alt="Bea the bee, waving" width="160" height="168" loading="lazy" decoding="async" />
+            </div>
+            <div class="kin-siren">
+              <div><h4>Siren comes for your body</h4><p>He doesn't wait for you to slip. He pushes you out of the chair and out of your comfort zone. Loud, rude, and on your side.</p></div>
+              <svg id="sirenPet" viewBox="0 0 340 270" role="img" aria-label="One of Siren's monsters, a blue lump covered in eyes"><path d="M318.3 157.2Q327.6 190.0 318.2 222.8Q308.8 255.6 287.6 282.1Q266.4 308.5 235.3 322.7Q204.2 336.8 169.2 340.4Q134.2 344.0 100.7 330.2Q67.3 316.4 50.4 285.4Q33.5 254.5 26.5 222.2Q19.4 190.0 21.3 155.3Q23.3 120.7 48.8 96.5Q74.3 72.3 103.8 52.1Q133.2 32.0 168.9 36.5Q204.7 41.1 237.7 53.6Q270.7 66.1 289.8 95.2Q308.9 124.4 318.3 157.2Z" fill="#28b8ff" stroke="#160b1e" stroke-width="7"/><path d="M217.9 85.3Q220.6 96.0 217.9 106.7Q215.1 117.4 208.3 126.0Q201.5 134.7 191.5 139.4Q181.6 144.1 170.5 144.6Q159.4 145.2 149.1 140.6Q138.8 135.9 132.7 126.6Q126.5 117.2 124.2 106.6Q121.8 96.0 123.4 85.0Q124.9 74.0 132.4 65.7Q139.9 57.5 149.6 51.8Q159.3 46.1 170.5 46.9Q181.7 47.6 191.9 52.0Q202.2 56.5 208.7 65.5Q215.2 74.6 217.9 85.3Z" fill="#fff3d6" stroke="#160b1e" stroke-width="7"/><path d="M216.0 110.0L206.8 113.0L203.1 106.0M196.4 135.9L187.4 132.3L189.6 125.3M164.7 143.1L160.2 134.6L166.8 126.9M135.8 128.3L137.8 118.9L146.9 118.1M123.2 98.4L130.8 92.4L138.3 97.6M132.8 67.4L142.4 67.7L144.6 76.3M160.0 49.7L167.2 56.1L163.6 65.5M192.2 53.7L193.6 63.3L186.0 65.8M214.4 77.5L209.3 85.7L200.6 83.3" fill="none" stroke="#ff3b1f" stroke-width="2.3" stroke-linecap="round"/><path d="M193.9 76.9Q194.9 82.0 193.6 87.0Q192.2 92.0 189.0 96.1Q185.9 100.1 181.3 102.6Q176.7 105.1 171.4 105.2Q166.1 105.4 161.5 102.8Q156.9 100.3 153.3 96.4Q149.8 92.5 149.0 87.2Q148.2 82.0 149.5 77.1Q150.8 72.1 153.6 67.6Q156.4 63.2 161.3 61.1Q166.2 59.0 171.4 59.2Q176.6 59.4 181.5 61.3Q186.4 63.3 189.7 67.5Q192.9 71.7 193.9 76.9Z" fill="#ff3b1f" stroke="#160b1e" stroke-width="7"/><circle cx="171.4" cy="82.0" r="12.8" fill="#160b1e"/><circle cx="164.4" cy="74.0" r="5.0" fill="#fff"/><path d="M113.5 120.0Q114.9 126.5 113.6 133.1Q112.2 139.7 107.7 144.6Q103.1 149.4 97.3 152.5Q91.4 155.5 84.8 155.5Q78.2 155.5 72.2 152.6Q66.3 149.8 62.3 144.5Q58.4 139.3 56.5 132.9Q54.7 126.5 56.4 120.1Q58.0 113.6 62.0 108.3Q65.9 102.9 72.1 100.3Q78.2 97.7 84.8 97.7Q91.4 97.7 97.3 100.6Q103.3 103.4 107.7 108.4Q112.1 113.4 113.5 120.0Z" fill="#fff3d6" stroke="#160b1e" stroke-width="7"/><path d="M112.0 135.0L106.5 136.8L104.6 132.6M100.3 150.5L94.9 148.3L95.4 143.0M81.3 154.8L78.5 149.7L82.2 147.4M63.9 145.9L65.1 140.2L70.4 139.9M56.4 128.0L60.9 124.4L63.6 127.6M62.1 109.3L67.9 109.5L68.2 114.0M78.4 98.8L82.8 102.6L80.6 108.3M97.8 101.2L98.6 106.9L93.4 109.7M111.1 115.4L108.0 120.3L104.2 118.3" fill="none" stroke="#ff3b1f" stroke-width="1.3" stroke-linecap="round"/><path d="M99.1 132.6Q100.0 135.6 99.3 138.7Q98.7 141.7 96.8 144.3Q94.9 146.9 91.9 148.2Q89.0 149.5 85.8 149.3Q82.7 149.2 79.8 148.0Q76.9 146.8 74.8 144.3Q72.8 141.8 72.1 138.7Q71.4 135.6 72.2 132.5Q73.0 129.4 75.1 127.0Q77.1 124.6 79.8 123.1Q82.6 121.5 85.7 121.8Q88.9 122.1 91.7 123.4Q94.5 124.6 96.4 127.1Q98.3 129.6 99.1 132.6Z" fill="#8fe01e" stroke="#160b1e" stroke-width="7"/><circle cx="85.8" cy="135.6" r="6.6" fill="#160b1e"/><circle cx="81.6" cy="130.8" r="3.0" fill="#fff"/><path d="M296.6 112.0Q298.7 119.2 296.7 126.5Q294.7 133.8 290.3 140.0Q285.9 146.2 278.9 149.2Q271.9 152.1 264.3 152.6Q256.7 153.0 249.8 149.6Q242.9 146.1 238.7 139.9Q234.5 133.6 232.8 126.4Q231.1 119.2 232.2 111.7Q233.3 104.2 238.4 98.7Q243.6 93.1 250.2 89.6Q256.8 86.1 264.3 86.5Q271.8 86.9 278.8 89.6Q285.8 92.3 290.2 98.5Q294.5 104.7 296.6 112.0Z" fill="#fff3d6" stroke="#160b1e" stroke-width="7"/><path d="M295.3 128.8L289.0 130.8L287.1 126.3M281.9 146.4L275.8 143.9L277.4 139.4M260.4 151.3L257.3 145.5L261.5 142.0M240.7 141.2L242.1 134.8L247.9 134.5M232.1 120.9L237.3 116.8L241.8 120.4M238.6 99.7L245.2 100.0L247.1 106.2M257.2 87.7L262.1 92.1L259.7 98.7M279.1 90.5L280.0 97.0L275.0 98.5M294.1 106.6L290.7 112.2L284.8 110.6" fill="none" stroke="#ff3b1f" stroke-width="1.5" stroke-linecap="round"/><path d="M281.5 123.9Q282.3 127.4 281.3 130.8Q280.3 134.2 278.3 137.2Q276.2 140.1 273.0 141.7Q269.7 143.3 266.1 143.4Q262.5 143.5 259.4 141.6Q256.3 139.7 253.9 137.1Q251.4 134.5 250.8 131.0Q250.2 127.4 251.1 124.0Q252.1 120.7 254.0 117.7Q256.0 114.7 259.3 113.4Q262.6 112.2 266.2 111.8Q269.8 111.4 273.0 113.0Q276.3 114.7 278.5 117.6Q280.6 120.4 281.5 123.9Z" fill="#ff5fa2" stroke="#160b1e" stroke-width="7"/><circle cx="266.1" cy="127.4" r="6.6" fill="#160b1e"/><circle cx="261.4" cy="122.0" r="3.4" fill="#fff"/><path d="M68.9 195.0Q70.1 199.8 69.0 204.6Q67.9 209.5 64.7 213.3Q61.5 217.0 57.1 219.1Q52.7 221.1 47.8 221.2Q42.9 221.2 38.6 218.9Q34.3 216.7 31.4 212.9Q28.4 209.1 27.0 204.4Q25.6 199.8 26.9 195.0Q28.1 190.3 31.1 186.4Q34.0 182.5 38.4 180.3Q42.8 178.1 47.8 178.0Q52.8 178.0 57.0 180.4Q61.3 182.8 64.5 186.5Q67.7 190.2 68.9 195.0Z" fill="#fff3d6" stroke="#160b1e" stroke-width="7"/><path d="M67.7 206.0L63.7 207.3L62.7 204.4M59.1 217.3L55.2 215.8L55.6 211.9M45.2 220.5L43.2 216.8L46.0 214.0M32.5 214.0L33.3 209.8L37.0 209.8M26.9 200.8L30.2 198.2L34.0 200.5M31.1 187.2L35.4 187.3L35.9 190.8M43.1 179.4L46.3 182.2L44.2 184.4M57.3 181.2L57.9 185.4L54.2 187.3M67.0 191.6L64.8 195.2L62.0 193.8" fill="none" stroke="#ff3b1f" stroke-width="1.0" stroke-linecap="round"/><path d="M58.7 202.9Q59.4 205.1 58.9 207.4Q58.4 209.6 56.8 211.4Q55.3 213.2 53.3 214.3Q51.2 215.4 48.9 215.3Q46.6 215.2 44.5 214.2Q42.4 213.2 40.9 211.4Q39.4 209.6 38.8 207.4Q38.3 205.1 38.9 202.8Q39.5 200.6 41.0 198.8Q42.5 197.1 44.6 196.1Q46.6 195.1 48.9 194.9Q51.2 194.8 53.3 195.9Q55.3 197.1 56.6 198.9Q58.0 200.7 58.7 202.9Z" fill="#ffc917" stroke="#160b1e" stroke-width="7"/><circle cx="48.9" cy="205.1" r="4.2" fill="#160b1e"/><circle cx="45.8" cy="201.6" r="2.2" fill="#fff"/><path d="M318.2 186.5Q319.9 191.6 318.4 196.8Q316.9 202.0 313.5 206.1Q310.2 210.2 305.4 212.6Q300.7 215.0 295.4 214.8Q290.1 214.5 285.2 212.5Q280.3 210.5 276.8 206.4Q273.2 202.3 272.5 197.0Q271.7 191.6 272.6 186.3Q273.4 181.1 277.1 177.2Q280.7 173.3 285.3 170.5Q289.9 167.7 295.3 167.9Q300.7 168.0 305.6 170.3Q310.5 172.6 313.5 177.1Q316.5 181.5 318.2 186.5Z" fill="#fff3d6" stroke="#160b1e" stroke-width="7"/><path d="M317.1 198.4L312.7 199.8L309.6 196.0M307.7 210.8L303.4 209.1L304.6 206.0M292.5 214.3L290.3 210.2L293.5 206.5M278.7 207.1L279.6 202.6L283.5 202.7M272.6 192.8L276.2 189.9L278.9 192.5M277.2 177.9L281.8 178.0L281.6 181.2M290.3 169.4L293.7 172.5L291.5 174.9M305.7 171.3L306.4 175.9L302.9 176.8M316.4 182.7L313.9 186.7L309.7 185.5" fill="none" stroke="#ff3b1f" stroke-width="1.1" stroke-linecap="round"/><path d="M307.9 193.5Q308.6 196.0 307.8 198.4Q307.0 200.8 305.5 202.7Q303.9 204.7 301.8 206.0Q299.6 207.2 297.1 207.0Q294.5 206.8 292.3 205.7Q290.2 204.6 288.4 202.8Q286.7 201.0 286.2 198.5Q285.7 196.0 286.4 193.6Q287.1 191.2 288.5 189.1Q289.8 187.0 292.2 186.0Q294.5 184.9 297.0 184.9Q299.5 184.9 301.9 185.9Q304.2 187.0 305.7 189.0Q307.2 191.1 307.9 193.5Z" fill="#6a2bd9" stroke="#160b1e" stroke-width="7"/><circle cx="297.0" cy="196.0" r="5.1" fill="#160b1e"/><circle cx="293.6" cy="192.1" r="2.4" fill="#fff"/><path d="M123.3 56.8Q124.0 60.5 123.5 64.3Q123.0 68.1 120.4 70.8Q117.7 73.5 114.5 75.3Q111.2 77.2 107.4 77.2Q103.6 77.2 100.0 75.7Q96.5 74.1 94.1 71.1Q91.7 68.1 90.9 64.3Q90.2 60.5 91.2 56.9Q92.2 53.2 94.5 50.2Q96.7 47.2 100.2 45.7Q103.6 44.2 107.4 44.1Q111.2 44.0 114.5 45.7Q117.8 47.4 120.3 50.3Q122.7 53.2 123.3 56.8Z" fill="#fff3d6" stroke="#160b1e" stroke-width="7"/><path d="M122.8 65.3L119.7 66.3L117.7 63.7M116.1 74.1L113.1 72.9L113.5 70.0M105.4 76.6L103.8 73.7L105.9 72.4M95.5 71.5L96.2 68.3L98.9 68.4M91.2 61.3L93.8 59.3L96.4 61.1M94.5 50.8L97.8 50.9L98.4 53.8M103.8 44.8L106.2 47.0L104.7 48.7M114.7 46.1L115.2 49.4L112.4 50.7M122.2 54.2L120.5 57.0L118.3 55.9" fill="none" stroke="#ff3b1f" stroke-width="0.8" stroke-linecap="round"/><path d="M116.4 60.8Q116.6 62.6 116.4 64.4Q116.2 66.1 114.9 67.4Q113.7 68.7 112.2 69.6Q110.7 70.6 108.8 70.6Q107.0 70.5 105.4 69.7Q103.9 68.8 102.7 67.5Q101.5 66.1 101.3 64.4Q101.1 62.6 101.3 60.9Q101.6 59.1 102.8 57.8Q103.9 56.4 105.5 55.5Q107.0 54.6 108.8 54.7Q110.6 54.8 112.2 55.6Q113.8 56.4 115.0 57.7Q116.2 59.0 116.4 60.8Z" fill="#8fe01e" stroke="#160b1e" stroke-width="7"/><circle cx="108.8" cy="62.6" r="4.2" fill="#160b1e"/><circle cx="106.5" cy="59.9" r="1.7" fill="#fff"/><path d="M89.0 60.5C90.4 35.9 124.4 35.9 125.7 60.5Q107.4 66.5 89.0 60.5Z" fill="#28b8ff" stroke="#160b1e" stroke-width="4.0" stroke-linejoin="round"/><path d="M246.1 61.9Q246.5 65.3 245.9 68.5Q245.3 71.7 243.3 74.5Q241.3 77.2 238.2 78.6Q235.2 80.0 231.8 79.8Q228.5 79.7 225.5 78.3Q222.5 76.9 220.2 74.4Q218.0 71.9 217.5 68.6Q217.0 65.3 217.5 61.9Q218.1 58.6 220.4 56.2Q222.7 53.8 225.6 52.2Q228.5 50.6 231.8 50.7Q235.1 50.8 238.2 52.1Q241.3 53.4 243.4 56.0Q245.6 58.6 246.1 61.9Z" fill="#fff3d6" stroke="#160b1e" stroke-width="7"/><path d="M245.4 69.5L242.7 70.4L241.0 68.1M239.5 77.2L236.8 76.1L237.6 74.3M230.0 79.4L228.7 76.8L230.5 75.3M221.4 74.9L222.0 72.1L224.2 72.3M217.6 66.0L219.8 64.2L221.3 65.8M220.4 56.7L223.3 56.8L223.4 58.9M228.6 51.4L230.8 53.3L229.4 54.9M238.3 52.6L238.7 55.4L236.6 55.9M244.9 59.7L243.4 62.2L240.8 61.4" fill="none" stroke="#ff3b1f" stroke-width="0.7" stroke-linecap="round"/><path d="M239.7 65.6Q240.0 67.1 239.7 68.6Q239.4 70.1 238.5 71.4Q237.6 72.7 236.1 73.2Q234.6 73.8 233.1 73.8Q231.5 73.9 230.1 73.3Q228.6 72.7 227.6 71.4Q226.7 70.2 226.3 68.6Q226.0 67.1 226.4 65.6Q226.9 64.1 227.8 62.8Q228.6 61.5 230.1 60.9Q231.6 60.4 233.1 60.3Q234.6 60.3 236.1 60.9Q237.6 61.4 238.5 62.7Q239.4 64.0 239.7 65.6Z" fill="#ff5fa2" stroke="#160b1e" stroke-width="7"/><circle cx="233.1" cy="67.1" r="4.2" fill="#160b1e"/><circle cx="231.0" cy="64.7" r="1.5" fill="#fff"/><path d="M254.2 190.8Q258.0 200.0 252.8 208.9Q247.7 217.8 235.8 225.0Q224.0 232.2 206.9 236.7Q189.7 241.2 169.9 241.4Q150.1 241.6 132.7 237.1Q115.4 232.6 102.2 225.6Q88.9 218.6 85.9 209.3Q82.9 200.0 87.7 191.1Q92.6 182.2 103.2 174.3Q113.8 166.4 132.0 162.7Q150.3 158.9 169.8 159.2Q189.4 159.6 207.7 163.1Q225.9 166.6 238.2 174.1Q250.5 181.5 254.2 190.8Z" fill="#160b1e" stroke="#ff3b1f" stroke-width="9"/><path d="M114.8 177.0L124.8 175.5L130.2 183.4L131.5 217.6L126.6 223.8L115.9 223.7L107.7 217.0L108.7 184.2L113.7 174.5M142.2 175.4L141.2 215.9L147.5 223.2L158.3 224.6L166.1 216.6L163.8 175.8M175.1 176.2L198.2 175.3M187.4 176.8L186.7 223.1M221.1 174.9L220.1 206.0M220.8 221.6L219.2 224.9" transform="translate(1.9646090534979421 1.9646090534979421)" fill="none" stroke="#160b1e" stroke-width="14.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M114.8 177.0L124.8 175.5L130.2 183.4L131.5 217.6L126.6 223.8L115.9 223.7L107.7 217.0L108.7 184.2L113.7 174.5M142.2 175.4L141.2 215.9L147.5 223.2L158.3 224.6L166.1 216.6L163.8 175.8M175.1 176.2L198.2 175.3M187.4 176.8L186.7 223.1M221.1 174.9L220.1 206.0M220.8 221.6L219.2 224.9" transform="translate(0 0)" fill="none" stroke="#ffc917" stroke-width="8.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+          <p class="siren-note">Drawn entirely in code, built in Swift and JavaScript for Mac and Stream Deck. I'm testing him on myself first.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="about" class="yard" aria-labelledby="yard-title">
       <div class="container">
         <div class="yard-plan">
@@ -2418,6 +2542,18 @@
       clearTimeout(rt);
       rt = setTimeout(function () { road.classList.remove('go'); place(); }, 120);
     });
+  })();
+
+  /* ---- siren: loaded only when you're getting close ---- */
+  (function () {
+    var section = document.getElementById('siren');
+    if (!section || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      import('/siren/siren.js').then(function (m) { m.start(section); });
+    }, { rootMargin: '900px 0px' });
+    io.observe(section);
   })();
 
   /* ---- courtyards: a sketched house plan draws itself, then people gather ---- */
