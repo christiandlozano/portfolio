@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <title>Christian Lozano, Creative Technologist</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Christian Lozano makes the screens, games and stories inside museums and brand homes: web applications, interactive exhibits, real-time 3D, illustration and video." />
+  <meta name="description" content="Christian Lozano makes complicated things easy to play with: museum exhibits, games, simulators and apps, from the first idea to opening day. Creative technologist in Los Angeles." />
   <meta name="theme-color" content="#ffd731" />
 
   <link rel="canonical" href="https://chexperiences.com/" />
@@ -16,22 +16,22 @@
   <meta property="og:site_name" content="Christian Lozano" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:title" content="Christian Lozano, Creative Technologist" />
-  <meta property="og:description" content="The screens, games and stories inside museums and brand homes." />
+  <meta property="og:description" content="I make complicated things easy to play with. Exhibits, games, simulators and apps." />
   <meta property="og:url" content="https://chexperiences.com/" />
-  <meta property="og:image" content="https://chexperiences.com/images/web/og-card.jpg" />
+  <meta property="og:image" content="https://chexperiences.com/images/web/share-card.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Christian Lozano, Creative Technologist: a live weather exhibit with LED wall and interactive stations" />
+  <meta property="og:image:alt" content="I make complicated things easy to play with. Photos of a ship simulator, a weather exhibit and a fishing exhibit." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Christian Lozano, Creative Technologist" />
-  <meta name="twitter:description" content="The screens, games and stories inside museums and brand homes." />
-  <meta name="twitter:image" content="https://chexperiences.com/images/web/og-card.jpg" />
+  <meta name="twitter:description" content="I make complicated things easy to play with. Exhibits, games, simulators and apps." />
+  <meta name="twitter:image" content="https://chexperiences.com/images/web/share-card.jpg" />
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ffd731'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-style='italic' font-size='36' fill='%23231f20' text-anchor='middle'%3ECL%3C/text%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&family=Young+Serif&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Young+Serif&display=swap" rel="stylesheet" />
 
   <script type="application/ld+json">
   {
@@ -42,7 +42,7 @@
         "@id": "https://chexperiences.com/#christian",
         "name": "Christian Lozano",
         "jobTitle": "Creative Technologist",
-        "description": "Creative technologist making web applications, games and interactive content for museums and brand homes.",
+        "description": "Creative technologist who makes complicated things easy to play with: museum exhibits, games, simulators and apps, from the first idea to opening day.",
         "email": "mailto:christian@chexperiences.com",
         "url": "https://chexperiences.com",
         "image": "https://chexperiences.com/images/web/Christian_Lozano.jpg",
@@ -87,7 +87,7 @@
         "description": "A one-person studio making the software side of exhibits: interactive web applications, games, real-time simulation, interactive maps, illustration and video for museums and brand experience centers.",
         "url": "https://chexperiences.com",
         "email": "mailto:christian@chexperiences.com",
-        "image": "https://chexperiences.com/images/web/og-card.jpg",
+        "image": "https://chexperiences.com/images/web/share-card.jpg",
         "founder": {
           "@id": "https://chexperiences.com/#christian"
         },
@@ -146,15 +146,16 @@
 
   <style>
     :root {
-      --paper: #c9cbcc;          /* newsprint grey */
-      --paper-2: #bcbfc1;
+      --paper: #fffdf6;          /* warm paper, same as Elsewhere */
+      --paper-2: #efe8d6;
+      --sky: #9fdcff;
+      --grass: #2fb35a;
       --ink: #231f20;
       --ink-soft: rgba(35, 31, 32, 0.62);
       --yellow: #ffd731;
       --print: #fbf9f3;
 
-      --serif: "Instrument Serif", "Times New Roman", Times, serif;
-      --headline: "Young Serif", Georgia, serif;   /* the hero's own face */
+      --headline: "Young Serif", Georgia, serif;
       --sans: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
 
       --pad: clamp(1rem, 4vw, 3.5rem);
@@ -192,7 +193,6 @@
     .skip-link:focus { top: 0.75rem; }
 
     .container { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--pad); }
-    .serif { font-family: var(--serif); font-weight: 400; }
 
     /* ---- header: a yellow bar, Le Puzz style cells ---- */
     .site-header {
@@ -205,8 +205,8 @@
       height: 56px;
     }
     .brand {
-      font-family: var(--serif);
-      font-size: 1.75rem;
+      font-family: var(--headline);
+      font-size: 1.35rem;
       line-height: 1;
       align-self: center;
       text-decoration: none;
@@ -224,13 +224,23 @@
     .nav a:last-child { border-right: 1px solid var(--ink); }
     .nav a:hover { background: var(--ink); color: var(--yellow); }
     @media (max-width: 560px) {
-      .brand { font-size: 1.4rem; }
-      .nav a { font-size: 0.85rem; padding: 0 0.7rem; }
+      .brand { font-size: 1rem; }
+      .nav a { font-size: 0.85rem; padding: 0 0.65rem; }
+      .nav .wide { display: none; }
       .nav a:last-child { border-right: none; }
     }
 
     /* ---- hero: a desk of prints. The mouse shuffles them, scrolling scatters them ---- */
-    .hero { position: relative; }
+    .hero { position: relative; background: var(--sky); }
+    /* the lawn the pile sits on, borrowed from Bea's side of town */
+    .hero-stage::before {
+      content: "";
+      position: absolute; left: 50%; bottom: 0;
+      width: max(190vw, 1500px); height: clamp(120px, 23vh, 230px);
+      translate: -50% 0;
+      background: var(--grass);
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    }
     .hero-stage {
       position: relative;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -255,10 +265,10 @@
       margin: 0 auto 0.9rem;
       will-change: transform;
     }
-    .hero-sub { font-size: 1rem; will-change: transform; }
-    /* a soft halo of the page grey, only noticeable when a sheet slides under the words */
+    .hero-sub { font-size: 1.05rem; line-height: 1.5; will-change: transform; }
+    /* a soft halo of the sky, only noticeable when a sheet slides under the words */
     .hero-title, .hero-sub {
-      text-shadow: 0 0 2px var(--paper), 0 0 10px var(--paper), 0 0 22px var(--paper), 0 0 36px var(--paper);
+      text-shadow: 0 0 2px var(--sky), 0 0 10px var(--sky), 0 0 22px var(--sky), 0 0 36px var(--sky);
     }
     .hero-sub em { font-style: normal; font-weight: 800; }
 
@@ -457,14 +467,30 @@
     /* ---- section heads ---- */
     .section { padding: clamp(3.5rem, 9vh, 6.5rem) 0; }
     .section-title {
-      font-family: var(--serif);
+      font-family: var(--headline);
       font-weight: 400;
-      font-size: clamp(2.6rem, 6.5vw, 5.5rem);
-      line-height: 0.95;
-      letter-spacing: -0.01em;
+      font-size: clamp(2.3rem, 5.2vw, 4.4rem);
+      line-height: 1;
       margin-bottom: clamp(1.25rem, 3vh, 2rem);
     }
-    .section-title em { font-style: italic; }
+
+    /* ---- I need someone who can: whatever you're hiring for, start there ---- */
+    .need { margin: 0 0 clamp(2.5rem, 6vh, 4rem); }
+    .need-ask { font-family: var(--headline); font-size: clamp(1.7rem, 3.6vw, 3.1rem); line-height: 1.34; max-width: 24em; }
+    .need-ask button { font: inherit; line-height: 1.15; white-space: nowrap; padding: 0; box-shadow: inset 0 -0.14em 0 var(--yellow); transition: box-shadow 220ms var(--ease); }
+    .need-ask button:hover { box-shadow: inset 0 -0.4em 0 var(--yellow); }
+    .need-ask button[aria-pressed="true"] { box-shadow: inset 0 -1.3em 0 var(--yellow); }
+    .need-say { margin-top: 1rem; max-width: 60ch; min-height: 4.2em; font-size: 1.15rem; line-height: 1.45; }
+    .project.off, .projects:not(.all) .project.more { display: none; }
+    .projects.picking .project.more:not(.off) { display: block; }
+    .projects.picking .project.more.open:not(.off) { display: grid; }
+    .p-more { margin-top: 1.5rem; background: var(--ink); color: var(--yellow); padding: 0.9rem 1.4rem; font-weight: 700; }
+    .p-more:hover { background: var(--yellow); color: var(--ink); }
+    .links { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; margin-top: 1.6rem; font-weight: 700; }
+    .links a { text-decoration-thickness: 3px; text-underline-offset: 0.25em; text-decoration-color: var(--yellow); }
+    .links a:hover { text-decoration-color: var(--ink); }
+    .links .btn { background: var(--ink); color: var(--yellow); padding: 0.85rem 1.3rem; text-decoration: none; }
+    .links .btn:hover { background: var(--yellow); color: var(--ink); }
 
     /* ---- projects ---- */
     .projects { list-style: none; border-top: 1px solid var(--ink); }
@@ -474,22 +500,29 @@
     .p-toggle {
       width: calc(100% + 1.5rem);
       margin: 0 -0.75rem;
-      padding: 1rem 0.75rem;
+      padding: 0.7rem 0.75rem;
       display: grid;
-      grid-template-columns: 1fr auto 1.25rem;
-      grid-template-areas: "title where x";
-      align-items: baseline;
+      grid-template-columns: 92px minmax(0, 1fr) minmax(0, 1.05fr) 8.5rem 1.25rem;
+      grid-template-areas: "pic title line where x";
+      align-items: center;
       gap: 1.5rem;
       text-align: left;
       transition: background 160ms;
     }
     .p-title {
       grid-area: title;
-      font-family: var(--serif);
-      font-size: clamp(1.6rem, 3vw, 2.4rem);
-      line-height: 1;
+      font-family: var(--headline);
+      font-size: clamp(1.2rem, 1.9vw, 1.6rem);
+      line-height: 1.12;
     }
-    .p-where { grid-area: where; font-size: 0.9rem; }
+    .p-where { grid-area: where; font-size: 0.95rem; }
+    .p-line { grid-area: line; font-size: 1.05rem; line-height: 1.3; text-wrap: balance; }
+    .p-pic { grid-area: pic; width: 92px; background: #fff; padding: 4px; border-radius: 2px; rotate: var(--tilt, -1.5deg); box-shadow: 0 5px 10px -4px rgba(35, 31, 32, 0.55); transition: opacity 160ms, scale 200ms var(--ease); }
+    .p-pic img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+    .project:nth-child(3n) { --tilt: 1.8deg; }
+    .project:nth-child(4n) { --tilt: -2.4deg; }
+    .p-toggle.lifted .p-pic { opacity: 0; scale: 0.8; }      /* the cursor picked it up */
+    .project.open .p-pic, .project.open .p-line { display: none; }
     .p-x { grid-area: x; position: relative; width: 1.1rem; height: 1.1rem; align-self: center; }
     .p-x::before, .p-x::after {
       content: ""; position: absolute; inset: 0; margin: auto; background: var(--ink);
@@ -505,8 +538,8 @@
     .project.open {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      grid-template-rows: auto 1fr;
-      grid-template-areas: "media head" "media qa";
+      grid-template-rows: auto auto 1fr;
+      grid-template-areas: "media head" "media qa" "media go";
       column-gap: clamp(2rem, 5vw, 5rem);
       padding: clamp(1.75rem, 4vh, 2.75rem) 0 clamp(2.5rem, 6vh, 4rem);
     }
@@ -518,7 +551,7 @@
     .project.open .p-card {
       display: block;
       grid-column: 2;
-      grid-row: 1 / span 2;
+      grid-row: 1 / span 3;
       background: var(--yellow);
       border-radius: var(--radius);
       cursor: pointer;
@@ -526,6 +559,10 @@
     }
     .project.open .p-qa { position: relative; z-index: 1; padding: 0 var(--card-pad) var(--card-pad); cursor: pointer; }
     .project.open .qa:last-child { border-bottom: none; }
+    /* the way into the full story */
+    .p-go { grid-area: go; justify-self: start; align-self: start; position: relative; z-index: 1; margin: 0 0 var(--card-pad) var(--card-pad); background: var(--ink); color: var(--yellow); padding: 0.85rem 1.3rem; font-weight: 700; text-decoration: none; }
+    .p-go:hover { background: var(--print); color: var(--ink); }
+    .project:not(.open) .p-go { display: none; }
     /* anywhere in an open project except the photos closes it */
     .project.open { cursor: pointer; }
     .project.open .p-media { cursor: auto; }
@@ -541,15 +578,14 @@
       align-items: start;
     }
     .project.open .p-title {
-      font-size: clamp(2.8rem, 5vw, 5rem);
-      line-height: 0.88;
-      letter-spacing: -0.015em;
+      font-size: clamp(2.1rem, 3.5vw, 3.4rem);
+      line-height: 1;
     }
     .project.open .p-where {
-      font-family: var(--serif);
-      font-size: clamp(1.3rem, 2vw, 1.75rem);
-      line-height: 1;
-      padding-top: 0.5rem;
+      font-family: var(--headline);
+      font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+      line-height: 1.15;
+      padding-top: 0.45rem;
     }
     .project.open .p-x { align-self: start; margin-top: 0.6rem; }
     .project.open .p-x::after { transform: rotate(90deg); }
@@ -641,23 +677,23 @@
     }
     .qa:last-child { border-bottom: 1px solid var(--ink); }
     .qa dt {
-      font-family: var(--serif);
-      font-size: clamp(1.3rem, 2vw, 1.75rem);
-      line-height: 1.02;
+      font-family: var(--headline);
+      font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+      line-height: 1.2;
     }
     .qa dd {
-      font-weight: 600;
-      font-stretch: 85%;
-      font-size: 0.98rem;
-      line-height: 1.28;
-      padding-top: 0.2rem;
+      font-weight: 500;
+      font-size: 1.02rem;
+      line-height: 1.38;
+      padding-top: 0.1rem;
       max-width: 36rem;
     }
     .qa dd.lead {
-      font-family: var(--serif);
+      font-family: var(--headline);
       font-weight: 400;
-      font-size: clamp(1.3rem, 2vw, 1.75rem);
-      line-height: 1.06;
+      font-stretch: 100%;
+      font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+      line-height: 1.28;
       padding-top: 0;
     }
 
@@ -665,12 +701,17 @@
       .project.open {
         grid-template-columns: 1fr;
         grid-template-rows: auto;
-        grid-template-areas: "media" "head" "qa";
+        grid-template-areas: "media" "head" "qa" "go";
       }
       .project.open .p-toggle { grid-template-columns: 1fr 1.25rem; grid-template-areas: "where x" "title x"; row-gap: 0.4rem; }
-      .project.open .p-where { padding-top: 0; font-size: 1.2rem; }
+      .project.open .p-where { padding-top: 0; }
       .p-media { position: static; margin-bottom: 1rem; }
-      .project.open .p-card { grid-column: 1; grid-row: 2 / span 2; }
+      .project.open .p-card { grid-column: 1; grid-row: 2 / span 3; }
+      .p-toggle { grid-template-columns: 74px minmax(0, 1fr) 1.25rem; grid-template-areas: "pic title x" "pic line x"; gap: 0.15rem 1rem; }
+      .p-pic { width: 74px; }
+      .p-line { font-size: 0.98rem; align-self: start; }
+      .p-title { align-self: end; }
+      .project:not(.open) .p-where { display: none; }
       .p-frame { aspect-ratio: 4 / 3; }
       .p-zoom { width: 2.6rem; height: 2.6rem; }
     }
@@ -708,10 +749,10 @@
     }
     .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
     .about-title {
-      font-family: var(--serif);
+      font-family: var(--headline);
       font-weight: 400;
-      font-size: clamp(3rem, 6vw, 6rem);
-      line-height: 0.88;
+      font-size: clamp(2.5rem, 4.8vw, 4.4rem);
+      line-height: 1;
       margin-bottom: 1.1rem;
     }
     @media (max-width: 860px) {
@@ -903,34 +944,33 @@
     }
     .build-step { padding: 1.4rem 1.25rem 0.5rem 0; }
     .build-step + .build-step { padding-left: 1.25rem; border-left: 1px solid var(--ink); }
-    .build-num { display: block; font-size: 0.85rem; margin-bottom: 1rem; }
     .build-glyph { width: 70px; height: 70px; display: block; margin-bottom: 1.1rem; }
     .build-glyph .ln { stroke: var(--ink); stroke-width: 1.5; fill: none; }
     .build-glyph .lnf { stroke: rgba(35, 31, 32, 0.4); stroke-width: 1; fill: none; }
     .build-glyph .dot, .build-glyph .acc { fill: var(--ink); }
     .build-glyph .accln { stroke: var(--ink); stroke-width: 2.5; fill: none; }
     .build-step h3 {
-      font-family: var(--serif);
+      font-family: var(--headline);
       font-weight: 400;
-      font-size: clamp(1.4rem, 2vw, 1.8rem);
-      line-height: 1;
+      font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+      line-height: 1.12;
       margin-bottom: 0.5rem;
     }
-    .build-step p { font-weight: 600; font-stretch: 85%; font-size: 0.95rem; line-height: 1.3; }
+    .build-step p { font-weight: 500; font-size: 1rem; line-height: 1.38; }
     @media (max-width: 960px) {
       .build-steps { grid-template-columns: 1fr; }
       .build-step, .build-step + .build-step {
         display: grid; grid-template-columns: 70px 1fr; column-gap: 1.25rem;
         padding: 1.1rem 0; border-left: none; border-bottom: 1px solid var(--ink);
       }
-      .build-glyph { grid-row: 1 / span 3; width: 56px; height: 56px; margin: 0; }
-      .build-num { margin-bottom: 0.3rem; }
+      .build-glyph { grid-row: 1 / span 2; width: 56px; height: 56px; margin: 0; }
     }
 
     /* ---- contact: the word gets squeezed on the way down, then bursts ---- */
     .contact {
       --blue: #2a3fd0;
       position: relative; isolation: isolate; overflow: hidden;
+      background: var(--sky);
       min-height: calc(100svh - 56px);
       display: flex; align-items: center;
       text-align: center;
@@ -952,10 +992,9 @@
     .contact-title { font-weight: 400; margin: 0 auto 2.25rem; }
     .contact-lead {
       display: block;
-      font-family: var(--serif);
-      font-size: clamp(1.9rem, 4.6vw, 3.8rem);
-      line-height: 1;
-      letter-spacing: -0.01em;
+      font-family: var(--headline);
+      font-size: clamp(1.6rem, 3.7vw, 3.1rem);
+      line-height: 1.05;
     }
     .holds {
       display: block;
@@ -979,7 +1018,7 @@
       display: inline-block;
       background: var(--yellow);
       border: 1px solid var(--ink);
-      border-radius: 999px;
+      border-radius: 0;
       padding: 0.95rem 2.2rem;
       font-weight: 600;
       font-size: clamp(0.95rem, 1.6vw, 1.1rem);
@@ -995,12 +1034,14 @@
     .save p { font-size: 0.98rem; font-weight: 500; }
     .save-btn {
       display: inline-flex; align-items: center; gap: 0.6rem;
-      border: 1px solid currentColor; border-radius: 999px;
+      border: 1px solid currentColor; border-radius: 0;
       padding: 0.4rem 1.1rem 0.4rem 0.4rem;
       font-weight: 600; font-size: 0.92rem;
       text-decoration: none;
       transition: background 160ms, color 160ms, border-color 160ms;
     }
+    .save-more { margin-top: 0.6rem; display: flex; gap: 1.5rem; }
+    .save .save-more a { font-weight: 700; text-decoration-thickness: 3px; text-underline-offset: 0.25em; text-decoration-color: var(--yellow); }
     .save-btn img { width: 30px; height: 30px; border-radius: 50%; }
     .save-btn b { font-weight: 800; font-size: 1.1em; line-height: 1; margin-left: 0.1rem; }
     .save-btn:hover { background: var(--ink); border-color: var(--ink); color: var(--yellow); }
@@ -1025,7 +1066,7 @@
     }
 
     /* ---- footer ---- */
-    footer { border-top: 1px solid var(--ink); padding: 1.25rem 0 1.5rem; font-size: 0.85rem; }
+    footer { background: var(--ink); color: var(--print); padding: 1.25rem 0 1.5rem; font-size: 0.95rem; }
     footer .container { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; justify-content: space-between; }
 
     /* ---- modal ---- */
@@ -1080,7 +1121,8 @@
       <a class="brand" href="#top">Christian Lozano</a>
       <nav class="nav" aria-label="Main">
         <a href="#work">Work</a>
-        <a href="#about">About</a>
+        <a class="wide" href="#hi">About</a>
+        <a href="/resume">Résumé</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -1091,8 +1133,8 @@
     <section class="hero" id="hero" aria-label="Introduction">
       <div class="hero-stage">
         <div class="hero-copy">
-          <h1 class="hero-title" id="heroTitle">I make the screens, games and stories inside museums and brand homes</h1>
-          <p class="hero-sub" id="heroSub">Creative technologist in Los Angeles. <em>Wiggle your mouse,</em> they're all real installs but one.</p>
+          <h1 class="hero-title" id="heroTitle">I make complicated things easy to play with</h1>
+          <p class="hero-sub" id="heroSub">Creative technologist in Los Angeles. Exhibits, games, simulators and apps.<br /><em>Wiggle your mouse,</em> they're all real installs but one.</p>
         </div>
         <div class="pile-wrap" id="pileWrap">
           <div class="pile" id="pile" aria-hidden="true">
@@ -1120,13 +1162,19 @@
     <section id="work" class="section" aria-label="Work">
       <div class="container">
         <h2 class="section-title">Things I've made</h2>
-        <ul class="projects">
+        <div class="need" id="need">
+          <p class="need-ask" role="group" aria-label="I need someone who can">I need someone who can <button type="button" aria-pressed="false" data-can="dream">dream it up</button>, <button type="button" aria-pressed="false" data-can="design">design it</button>, <button type="button" aria-pressed="false" data-can="build">build it</button> or <button type="button" aria-pressed="false" data-can="open">get it open</button></p>
+          <p class="need-say" id="needSay" aria-live="polite">I do all four, usually on the same project. Pick the one you're missing.</p>
+        </div>
+        <ul class="projects" id="projects">
 
-      <li class="project open" id="ship" data-gallery>
+      <li class="project open" data-can="dream design build open" id="ship" data-gallery>
         <h3 class="p-head">
           <button class="p-toggle" type="button" aria-expanded="true" aria-controls="ship-body">
             <span class="p-where">Detroit, MI</span>
             <span class="p-title">Ship's Bridge Simulator</span>
+            <span class="p-pic" aria-hidden="true"><img src="images/web/rows/ship.jpg" alt="" width="240" height="180" loading="lazy" decoding="async" /></span>
+            <span class="p-line">A real wheel, three windows and a river to steer</span>
             <span class="p-x" aria-hidden="true"></span>
           </button>
         </h3>
@@ -1153,14 +1201,17 @@
             <div class="qa"><dt>Kid-proof?</dt><dd>A kid will slam the throttle. The sensor input is smoothed inside the engine, so even that reads as a real command.</dd></div>
             <div class="qa"><dt>Made with</dt><dd>Unreal Engine, nDisplay, custom wheel and throttle sensors. Installed 2026.</dd></div>
           </dl>
+          <a class="p-go" href="/work/ships-bridge">See the decisions behind it</a>
         </div>
       </li>
 
-      <li class="project open" id="weather" data-gallery>
+      <li class="project open" data-can="dream build open" id="weather" data-gallery>
         <h3 class="p-head">
           <button class="p-toggle" type="button" aria-expanded="true" aria-controls="weather-body">
             <span class="p-where">Huntsville, AL</span>
             <span class="p-title">How We Know the Weather</span>
+            <span class="p-pic" aria-hidden="true"><img src="images/web/rows/weather.jpg" alt="" width="240" height="180" loading="lazy" decoding="async" /></span>
+            <span class="p-line">The sky, explained by the machines that watch it</span>
             <span class="p-x" aria-hidden="true"></span>
           </button>
         </h3>
@@ -1191,14 +1242,71 @@
             <div class="qa"><dt>Who sees it?</dt><dd>About 800,000 visitors a year. It's been open since 2025.</dd></div>
             <div class="qa"><dt>Made with</dt><dd>Live NASA, NOAA and Baron data, HTML, a 24' &times; 14' LED wall, 54 screens.</dd></div>
           </dl>
+          <a class="p-go" href="/work/weather">See the decisions behind it</a>
         </div>
       </li>
 
-      <li class="project" id="fishing" data-gallery>
+      <li class="project" data-can="build open" id="toyota-na" data-gallery>
+        <h3 class="p-head">
+          <button class="p-toggle" type="button" aria-expanded="false" aria-controls="toyota-na-body">
+            <span class="p-where">San Antonio, TX</span>
+            <span class="p-title">Toyota North America</span>
+            <span class="p-pic" aria-hidden="true"><img src="images/web/rows/toyota-na.jpg" alt="" width="240" height="180" loading="lazy" decoding="async" /></span>
+            <span class="p-line">Twelve things on one wall, moving as one</span>
+            <span class="p-x" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="p-body" id="toyota-na-body">
+          <div class="p-media">
+            <div class="p-frame">
+            <img class="slide zoomable on" src="images/web/toyota-north-america.jpeg" alt="Toyota North America exhibit, a synchronized interactive map installation in San Antonio, Texas" width="1800" height="1308" loading="lazy" decoding="async" />
+            <button class="p-zoom" type="button" aria-label="Enlarge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg></button>
+            </div>
+          </div>
+          <dl class="p-qa">
+            <div class="qa"><dt>What's this?</dt><dd class="lead">A wall about Toyota's people, places and cars across North America, at the Toyota experience center in San Antonio.</dd></div>
+            <div class="qa"><dt>What did I do?</dt><dd>Six applications and six video channels that run as one piece, built inside Toyota's design system.</dd></div>
+            <div class="qa"><dt>The tricky part?</dt><dd>Twelve things have to move together. The apps talk over WebSockets, a live connection that lets every screen react at the same moment. It was the most complex build in the center, and the goal was for nobody to notice.</dd></div>
+            <div class="qa"><dt>Made with</dt><dd>Six synced apps, WebSockets, six video channels.</dd></div>
+          </dl>
+          <a class="p-go" href="/work/toyota">See the decisions behind it</a>
+        </div>
+      </li>
+
+      <li class="project" data-can="dream design build" id="timeline" data-gallery>
+        <h3 class="p-head">
+          <button class="p-toggle" type="button" aria-expanded="false" aria-controls="timeline-body">
+            <span class="p-where">Plano, TX</span>
+            <span class="p-title">Toyota Timeline</span>
+            <span class="p-pic" aria-hidden="true"><img src="images/web/rows/timeline.jpg" alt="" width="240" height="180" loading="lazy" decoding="async" /></span>
+            <span class="p-line">A company's history, woven across four touchscreens</span>
+            <span class="p-x" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="p-body" id="timeline-body">
+          <div class="p-media">
+            <div class="p-frame">
+            <video class="slide zoomable tall" muted loop playsinline preload="none" poster="images/web/toyotaHQ-timeline-poster.jpg" src="images/web/toyotaHQ-timeline.mp4" aria-label="Screen recording of the timeline prototype across four screens" width="1722" height="748"></video>
+            <button class="p-zoom" type="button" aria-label="Enlarge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg></button>
+            </div>
+          </div>
+          <dl class="p-qa">
+            <div class="qa"><dt>What's this?</dt><dd class="lead">Toyota began by making looms, so its history became cloth: four touchscreens, and one thread for every year.</dd></div>
+            <div class="qa"><dt>What did I do?</dt><dd>The idea, the directions, and the working prototypes, revised with the client.</dd></div>
+            <div class="qa"><dt>Is it real?</dt><dd>This is the prototype, from before the build.</dd></div>
+            <div class="qa"><dt>Made with</dt><dd>JavaScript, in the browser.</dd></div>
+          </dl>
+          <a class="p-go" href="/work/timeline">See the decisions behind it</a>
+        </div>
+      </li>
+
+      <li class="project" data-can="dream design" id="fishing" data-gallery>
         <h3 class="p-head">
           <button class="p-toggle" type="button" aria-expanded="false" aria-controls="fishing-body">
             <span class="p-where">Detroit, MI</span>
             <span class="p-title">Fishing Exhibit</span>
+            <span class="p-pic" aria-hidden="true"><img src="images/web/rows/fishing.jpg" alt="" width="240" height="180" loading="lazy" decoding="async" /></span>
+            <span class="p-line">Put a fish down and the screen knows which one</span>
             <span class="p-x" aria-hidden="true"></span>
           </button>
         </h3>
@@ -1232,38 +1340,52 @@
             <div class="qa"><dt>How does it know?</dt><dd>Each fish has an RFID tag inside, and the reader picks it up. There's no button to explain. You put the fish down and the screen answers.</dd></div>
             <div class="qa"><dt>Made with</dt><dd>RFID, illustration, 3D modeling, screen design.</dd></div>
           </dl>
+          <a class="p-go" href="/work/fishing">See the decisions behind it</a>
         </div>
       </li>
 
-      <li class="project" id="toyota-na" data-gallery>
+      <li class="project" data-can="dream design build" id="registration" data-gallery>
         <h3 class="p-head">
-          <button class="p-toggle" type="button" aria-expanded="false" aria-controls="toyota-na-body">
-            <span class="p-where">San Antonio, TX</span>
-            <span class="p-title">Toyota North America</span>
+          <button class="p-toggle" type="button" aria-expanded="false" aria-controls="registration-body">
+            <span class="p-where">Detroit, MI</span>
+            <span class="p-title">Visitor Registration Form</span>
+            <span class="p-pic" aria-hidden="true"><img src="images/web/rows/registration.jpg" alt="" width="240" height="180" loading="lazy" decoding="async" /></span>
+            <span class="p-line">Sign up by the door and skip the front desk line</span>
             <span class="p-x" aria-hidden="true"></span>
           </button>
         </h3>
-        <div class="p-body" id="toyota-na-body">
+        <div class="p-body" id="registration-body">
           <div class="p-media">
             <div class="p-frame">
-            <img class="slide zoomable on" src="images/web/toyota-north-america.jpeg" alt="Toyota North America exhibit, a synchronized interactive map installation in San Antonio, Texas" width="1800" height="1308" loading="lazy" decoding="async" />
+            <img class="slide zoomable on tall" src="images/web/oac-registration-kiosk-1.jpg" alt="The registration kiosk by the entrance: a pine stand with a touchscreen reading Welcome and a keyboard set into the desk" width="1014" height="1800" loading="lazy" decoding="async" />
+            <img class="slide zoomable tall" src="images/web/oac-registration-kiosk-2.jpg" alt="The welcome screen up close, with a steel keyboard and trackpad built into the wood below it" width="1014" height="1800" loading="lazy" decoding="async" />
             <button class="p-zoom" type="button" aria-label="Enlarge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg></button>
+            <button class="p-arrow p-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 48 16" aria-hidden="true"><path d="M47 8H2M9 1 2 8l7 7"/></svg></button>
+            <button class="p-arrow p-next" type="button" aria-label="Next photo"><svg viewBox="0 0 48 16" aria-hidden="true"><path d="M1 8h45M39 1l7 7-7 7"/></svg></button>
+            </div>
+            <div class="p-thumbs">
+              <button class="p-thumb on" type="button" aria-label="Photo 1 of 2" aria-current="true"><img src="images/web/thumbs/oac-registration-kiosk-1.jpg" alt="" loading="lazy" decoding="async" /></button>
+              <button class="p-thumb" type="button" aria-label="Photo 2 of 2"><img src="images/web/thumbs/oac-registration-kiosk-2.jpg" alt="" loading="lazy" decoding="async" /></button>
             </div>
           </div>
           <dl class="p-qa">
-            <div class="qa"><dt>What's this?</dt><dd class="lead">A wall about Toyota's people, places and cars across North America, at the Toyota experience center in San Antonio.</dd></div>
-            <div class="qa"><dt>What did I do?</dt><dd>Six applications and six video channels that run as one piece, built inside Toyota's design system.</dd></div>
-            <div class="qa"><dt>The tricky part?</dt><dd>Twelve things have to move together. The apps talk over WebSockets, a live connection that lets every screen react at the same moment. It was the most complex build in the center, and the goal was for nobody to notice.</dd></div>
-            <div class="qa"><dt>Made with</dt><dd>Six synced apps, WebSockets, six video channels.</dd></div>
+            <div class="qa"><dt>What's this?</dt><dd class="lead">A sign-up station for the front desk at the Outdoor Adventure Center in Detroit, for visitors who arrive without an account.</dd></div>
+            <div class="qa"><dt>Why build it?</dt><dd>Registration was a bottleneck at the front desk. Now anyone who didn't make an account before visiting can do it here on their own.</dd></div>
+            <div class="qa"><dt>What did I do?</dt><dd>I built it on the online form the center already uses, so every sign-up lands in the same system. Then I made it work on a touchscreen and added a real keyboard, so it's easy to type.</dd></div>
+            <div class="qa"><dt>Is it private?</dt><dd>Each visitor gets a fresh session, and it's wiped when they finish.</dd></div>
+            <div class="qa"><dt>Made with</dt><dd>Electron on Windows, a touchscreen, a steel keyboard.</dd></div>
           </dl>
+          <a class="p-go" href="/work/front-desk">See the decisions behind it</a>
         </div>
       </li>
 
-      <li class="project" id="patents" data-gallery>
+      <li class="project" data-can="build" id="patents" data-gallery>
         <h3 class="p-head">
           <button class="p-toggle" type="button" aria-expanded="false" aria-controls="patents-body">
             <span class="p-where">Plano, TX</span>
             <span class="p-title">Patents Interactive</span>
+            <span class="p-pic" aria-hidden="true"><img src="images/web/rows/patents.jpg" alt="" width="240" height="180" loading="lazy" decoding="async" /></span>
+            <span class="p-line">Swipe through inventions and the room changes color</span>
             <span class="p-x" aria-hidden="true"></span>
           </button>
         </h3>
@@ -1276,18 +1398,59 @@
           </div>
           <dl class="p-qa">
             <div class="qa"><dt>What's this?</dt><dd class="lead">Toyota holds thousands of patents that almost nobody outside R&amp;D ever sees. This turns them into a wall you can browse, at Toyota HQ.</dd></div>
+            <div class="qa"><dt>What did I do?</dt><dd>Programmed it, from the touchscreen to the server that tells the lights what to do.</dd></div>
             <div class="qa"><dt>How does it work?</dt><dd>One touchscreen drives four displays, and the room lighting shifts as you swipe.</dd></div>
             <div class="qa"><dt>Why the particles?</dt><dd>Each story sits on a generated particle network, so when the colors change the room stays calm.</dd></div>
             <div class="qa"><dt>Made with</dt><dd>BrightSign XC2055, a Node.js WebSocket server, lighting cues. Installed 2025.</dd></div>
           </dl>
+          <a class="p-go" href="/work/toyota">More from the Toyota centers</a>
         </div>
       </li>
 
-      <li class="project" id="projection" data-gallery>
+      <li class="project" data-can="design build" id="recycling" data-gallery>
+        <h3 class="p-head">
+          <button class="p-toggle" type="button" aria-expanded="false" aria-controls="recycling-body">
+            <span class="p-where">Detroit, MI</span>
+            <span class="p-title">Recycling Game</span>
+            <span class="p-pic" aria-hidden="true"><img src="images/web/rows/recycling.jpg" alt="" width="240" height="180" loading="lazy" decoding="async" /></span>
+            <span class="p-line">Which bin? A game for three kids at once, in five languages</span>
+            <span class="p-x" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="p-body" id="recycling-body">
+          <div class="p-media">
+            <div class="p-frame">
+            <img class="slide zoomable on tall" src="images/web/oac-recycling-game-1.jpg" alt="Recycling game with campaign" width="1536" height="2048" loading="lazy" decoding="async" />
+            <img class="slide zoomable" src="images/web/oac-recycling-game-2.jpg" alt="Recycling game interface" width="1800" height="1350" loading="lazy" decoding="async" />
+            <img class="slide zoomable" src="images/web/oac-recycling-game-3.jpg" alt="Recycling game installation on the museum floor" width="1800" height="1349" loading="lazy" decoding="async" />
+            <video class="slide zoomable" muted loop playsinline preload="none" poster="images/web/recyclingweb-poster.jpg" src="images/recyclingweb.mp4" aria-label="Recycling game screen recording" width="1280" height="718"></video>
+            <button class="p-zoom" type="button" aria-label="Enlarge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg></button>
+            <button class="p-arrow p-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 48 16" aria-hidden="true"><path d="M47 8H2M9 1 2 8l7 7"/></svg></button>
+            <button class="p-arrow p-next" type="button" aria-label="Next photo"><svg viewBox="0 0 48 16" aria-hidden="true"><path d="M1 8h45M39 1l7 7-7 7"/></svg></button>
+            </div>
+            <div class="p-thumbs">
+              <button class="p-thumb on" type="button" aria-label="Photo 1 of 4" aria-current="true"><img src="images/web/thumbs/oac-recycling-game-1.jpg" alt="" loading="lazy" decoding="async" /></button>
+              <button class="p-thumb" type="button" aria-label="Photo 2 of 4"><img src="images/web/thumbs/oac-recycling-game-2.jpg" alt="" loading="lazy" decoding="async" /></button>
+              <button class="p-thumb" type="button" aria-label="Photo 3 of 4"><img src="images/web/thumbs/oac-recycling-game-3.jpg" alt="" loading="lazy" decoding="async" /></button>
+              <button class="p-thumb is-video" type="button" aria-label="Video 4 of 4"><img src="images/web/thumbs/recyclingweb-poster.jpg" alt="" loading="lazy" decoding="async" /></button>
+            </div>
+          </div>
+          <dl class="p-qa">
+            <div class="qa"><dt>What's this?</dt><dd class="lead">Banana peel, pizza box, bottle: which bin? A sorting game for kids.</dd></div>
+            <div class="qa"><dt>What did I do?</dt><dd>The game design, the illustration and the code. Up to three kids can play at once, in English, Spanish, Chinese, Arabic or French.</dd></div>
+            <div class="qa"><dt>Why Detroit's rules?</dt><dd>The game uses Detroit's actual recycling rules, so what a kid learns at the museum is still true at home.</dd></div>
+            <div class="qa"><dt>Made with</dt><dd>Game design, illustration, touchscreen.</dd></div>
+          </dl>
+        </div>
+      </li>
+
+      <li class="project more" data-can="design" id="projection" data-gallery>
         <h3 class="p-head">
           <button class="p-toggle" type="button" aria-expanded="false" aria-controls="projection-body">
             <span class="p-where">San Antonio, TX</span>
             <span class="p-title">San Antonio Projection Table</span>
+            <span class="p-pic" aria-hidden="true"><img src="images/web/rows/projection.jpg" alt="" width="240" height="180" loading="lazy" decoding="async" /></span>
+            <span class="p-line">A factory and its land, mapped onto a table</span>
             <span class="p-x" aria-hidden="true"></span>
           </button>
         </h3>
@@ -1311,44 +1474,17 @@
             <div class="qa"><dt>The tricky part?</dt><dd>Calibration. The map has to land exactly where the geography does, or the whole table looks off.</dd></div>
             <div class="qa"><dt>Made with</dt><dd>Projection mapping, satellite imagery, animation.</dd></div>
           </dl>
+          <a class="p-go" href="/work/toyota">More from the Toyota centers</a>
         </div>
       </li>
 
-      <li class="project" id="leed" data-gallery>
-        <h3 class="p-head">
-          <button class="p-toggle" type="button" aria-expanded="false" aria-controls="leed-body">
-            <span class="p-where">Blue Springs, MS</span>
-            <span class="p-title">LEED Platinum Kiosk</span>
-            <span class="p-x" aria-hidden="true"></span>
-          </button>
-        </h3>
-        <div class="p-body" id="leed-body">
-          <div class="p-media">
-            <div class="p-frame">
-            <img class="slide zoomable on tall" src="images/web/leed-kiosk.png" alt="LEED Platinum sustainability kiosk interface" width="1350" height="1800" loading="lazy" decoding="async" />
-            <video class="slide zoomable" muted loop playsinline preload="none" poster="images/web/LEEDweb-poster.jpg" src="images/LEEDweb.mp4" aria-label="LEED kiosk screen recording" width="1280" height="718"></video>
-            <button class="p-zoom" type="button" aria-label="Enlarge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg></button>
-            <button class="p-arrow p-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 48 16" aria-hidden="true"><path d="M47 8H2M9 1 2 8l7 7"/></svg></button>
-            <button class="p-arrow p-next" type="button" aria-label="Next photo"><svg viewBox="0 0 48 16" aria-hidden="true"><path d="M1 8h45M39 1l7 7-7 7"/></svg></button>
-            </div>
-            <div class="p-thumbs">
-              <button class="p-thumb on" type="button" aria-label="Photo 1 of 2" aria-current="true"><img src="images/web/thumbs/leed-kiosk.jpg" alt="" loading="lazy" decoding="async" /></button>
-              <button class="p-thumb is-video" type="button" aria-label="Video 2 of 2"><img src="images/web/thumbs/LEEDweb-poster.jpg" alt="" loading="lazy" decoding="async" /></button>
-            </div>
-          </div>
-          <dl class="p-qa">
-            <div class="qa"><dt>What's this?</dt><dd class="lead">Toyota Mississippi earned LEED Platinum, the highest green-building rating. It deserved more than a plaque, so it became a touchscreen story in plain language.</dd></div>
-            <div class="qa"><dt>Who's it for?</dt><dd>Everyone. It's built to ADA reach ranges, and an attract loop resets it for the next guest.</dd></div>
-            <div class="qa"><dt>Made with</dt><dd>Touchscreen, accessible design, attract loop.</dd></div>
-          </dl>
-        </div>
-      </li>
-
-      <li class="project" id="kentucky" data-gallery>
+      <li class="project more" data-can="design" id="kentucky" data-gallery>
         <h3 class="p-head">
           <button class="p-toggle" type="button" aria-expanded="false" aria-controls="kentucky-body">
             <span class="p-where">Georgetown, KY</span>
             <span class="p-title">Kentucky Marquee</span>
+            <span class="p-pic" aria-hidden="true"><img src="images/web/rows/kentucky.jpg" alt="" width="240" height="180" loading="lazy" decoding="async" /></span>
+            <span class="p-line">One film across six screens, with gaps</span>
             <span class="p-x" aria-hidden="true"></span>
           </button>
         </h3>
@@ -1374,141 +1510,17 @@
             <div class="qa"><dt>The tricky part?</dt><dd>The screens have real gaps between them, called mullions. I rebuilt the panel layout in After Effects and edited to it, because anything that ignores the gaps looks broken once it's up.</dd></div>
             <div class="qa"><dt>Made with</dt><dd>After Effects, motion design, video production.</dd></div>
           </dl>
+          <a class="p-go" href="/work/toyota">More from the Toyota centers</a>
         </div>
       </li>
 
-      <li class="project" id="solar" data-gallery>
-        <h3 class="p-head">
-          <button class="p-toggle" type="button" aria-expanded="false" aria-controls="solar-body">
-            <span class="p-where">Detroit, MI</span>
-            <span class="p-title">Solar Game</span>
-            <span class="p-x" aria-hidden="true"></span>
-          </button>
-        </h3>
-        <div class="p-body" id="solar-body">
-          <div class="p-media">
-            <div class="p-frame">
-            <img class="slide zoomable on" src="images/web/oac-solar-game.jpg" alt="Solar game installation" width="1800" height="1350" loading="lazy" decoding="async" />
-            <video class="slide zoomable" muted loop playsinline preload="none" poster="images/web/Solarweb-poster.jpg" src="images/Solarweb.mp4" aria-label="Solar game screen recording" width="1280" height="718"></video>
-            <button class="p-zoom" type="button" aria-label="Enlarge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg></button>
-            <button class="p-arrow p-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 48 16" aria-hidden="true"><path d="M47 8H2M9 1 2 8l7 7"/></svg></button>
-            <button class="p-arrow p-next" type="button" aria-label="Next photo"><svg viewBox="0 0 48 16" aria-hidden="true"><path d="M1 8h45M39 1l7 7-7 7"/></svg></button>
-            </div>
-            <div class="p-thumbs">
-              <button class="p-thumb on" type="button" aria-label="Photo 1 of 2" aria-current="true"><img src="images/web/thumbs/oac-solar-game.jpg" alt="" loading="lazy" decoding="async" /></button>
-              <button class="p-thumb is-video" type="button" aria-label="Video 2 of 2"><img src="images/web/thumbs/Solarweb-poster.jpg" alt="" loading="lazy" decoding="async" /></button>
-            </div>
-          </div>
-          <dl class="p-qa">
-            <div class="qa"><dt>What's this?</dt><dd class="lead">A solar power game for kids. Drag panels across a cartoon Detroit skyline, chase the sun, dodge the clouds.</dd></div>
-            <div class="qa"><dt>What did I do?</dt><dd>The game design and the illustration.</dd></div>
-            <div class="qa"><dt>Why so short?</dt><dd>A station that takes three minutes per kid holds up a whole school group, so the rounds are short on purpose.</dd></div>
-            <div class="qa"><dt>Made with</dt><dd>Game design, illustration, touchscreen.</dd></div>
-          </dl>
-        </div>
-      </li>
-
-      <li class="project" id="hydrogen" data-gallery>
-        <h3 class="p-head">
-          <button class="p-toggle" type="button" aria-expanded="false" aria-controls="hydrogen-body">
-            <span class="p-where">Plano, TX</span>
-            <span class="p-title">Hydrogen Society Screen</span>
-            <span class="p-x" aria-hidden="true"></span>
-          </button>
-        </h3>
-        <div class="p-body" id="hydrogen-body">
-          <div class="p-media">
-            <div class="p-frame">
-            <img class="slide zoomable on" src="images/web/hydrogen-society-kiosk-1.jpg" alt="Hydrogen Society interactive touchscreen kiosk" width="1800" height="1350" loading="lazy" decoding="async" />
-            <img class="slide zoomable" src="images/web/hydrogen-society-kiosk-2.jpg" alt="Hydrogen Society interactive touchscreen kiosk detail" width="1800" height="1350" loading="lazy" decoding="async" />
-            <button class="p-zoom" type="button" aria-label="Enlarge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg></button>
-            <button class="p-arrow p-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 48 16" aria-hidden="true"><path d="M47 8H2M9 1 2 8l7 7"/></svg></button>
-            <button class="p-arrow p-next" type="button" aria-label="Next photo"><svg viewBox="0 0 48 16" aria-hidden="true"><path d="M1 8h45M39 1l7 7-7 7"/></svg></button>
-            </div>
-            <div class="p-thumbs">
-              <button class="p-thumb on" type="button" aria-label="Photo 1 of 2" aria-current="true"><img src="images/web/thumbs/hydrogen-society-kiosk-1.jpg" alt="" loading="lazy" decoding="async" /></button>
-              <button class="p-thumb" type="button" aria-label="Photo 2 of 2"><img src="images/web/thumbs/hydrogen-society-kiosk-2.jpg" alt="" loading="lazy" decoding="async" /></button>
-            </div>
-          </div>
-          <dl class="p-qa">
-            <div class="qa"><dt>What's this?</dt><dd class="lead">An 80-inch touchscreen telling Toyota's hydrogen story, at Toyota HQ.</dd></div>
-            <div class="qa"><dt>What did I do?</dt><dd>It started as a designer's Photoshop file. I made it live: animated, touchable, with video behind it.</dd></div>
-            <div class="qa"><dt>How close?</dt><dd>About 95% true to the original design, in 1080p and 4K versions.</dd></div>
-            <div class="qa"><dt>Made with</dt><dd>Web application, 80&Prime; touchscreen, video.</dd></div>
-          </dl>
-        </div>
-      </li>
-
-      <li class="project" id="sienna" data-gallery>
-        <h3 class="p-head">
-          <button class="p-toggle" type="button" aria-expanded="false" aria-controls="sienna-body">
-            <span class="p-where">Plano, TX</span>
-            <span class="p-title">Sienna Mobility Kiosk</span>
-            <span class="p-x" aria-hidden="true"></span>
-          </button>
-        </h3>
-        <div class="p-body" id="sienna-body">
-          <div class="p-media">
-            <div class="p-frame">
-            <img class="slide zoomable on" src="images/web/kiosk-ada-sienna-1.jpg" alt="Toyota Sienna Mobility Kiosk" width="1800" height="1350" loading="lazy" decoding="async" />
-            <img class="slide zoomable" src="images/web/kiosk-ada-sienna-2.jpg" alt="Toyota Sienna Mobility Kiosk detail" width="1800" height="1350" loading="lazy" decoding="async" />
-            <button class="p-zoom" type="button" aria-label="Enlarge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg></button>
-            <button class="p-arrow p-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 48 16" aria-hidden="true"><path d="M47 8H2M9 1 2 8l7 7"/></svg></button>
-            <button class="p-arrow p-next" type="button" aria-label="Next photo"><svg viewBox="0 0 48 16" aria-hidden="true"><path d="M1 8h45M39 1l7 7-7 7"/></svg></button>
-            </div>
-            <div class="p-thumbs">
-              <button class="p-thumb on" type="button" aria-label="Photo 1 of 2" aria-current="true"><img src="images/web/thumbs/kiosk-ada-sienna-1.jpg" alt="" loading="lazy" decoding="async" /></button>
-              <button class="p-thumb" type="button" aria-label="Photo 2 of 2"><img src="images/web/thumbs/kiosk-ada-sienna-2.jpg" alt="" loading="lazy" decoding="async" /></button>
-            </div>
-          </div>
-          <dl class="p-qa">
-            <div class="qa"><dt>What's this?</dt><dd class="lead">A kiosk about the Sienna's role in accessible mobility, at Toyota HQ.</dd></div>
-            <div class="qa"><dt>What did I do?</dt><dd>The client sent raw content. The concept, the flow and the screen design came from me. I worked it out in Photoshop and programmed it on BrightSign.</dd></div>
-            <div class="qa"><dt>Why BrightSign?</dt><dd>Those players boot straight to content and keep running. Everything on screen can be reached and read from a wheelchair.</dd></div>
-            <div class="qa"><dt>Made with</dt><dd>BrightSign, Photoshop, ADA guidelines.</dd></div>
-          </dl>
-        </div>
-      </li>
-
-      <li class="project" id="recycling" data-gallery>
-        <h3 class="p-head">
-          <button class="p-toggle" type="button" aria-expanded="false" aria-controls="recycling-body">
-            <span class="p-where">Detroit, MI</span>
-            <span class="p-title">Recycling Game</span>
-            <span class="p-x" aria-hidden="true"></span>
-          </button>
-        </h3>
-        <div class="p-body" id="recycling-body">
-          <div class="p-media">
-            <div class="p-frame">
-            <img class="slide zoomable on tall" src="images/web/oac-recycling-game-1.jpg" alt="Recycling game with campaign" width="1536" height="2048" loading="lazy" decoding="async" />
-            <img class="slide zoomable" src="images/web/oac-recycling-game-2.jpg" alt="Recycling game interface" width="1800" height="1350" loading="lazy" decoding="async" />
-            <img class="slide zoomable" src="images/web/oac-recycling-game-3.jpg" alt="Recycling game installation on the museum floor" width="1800" height="1349" loading="lazy" decoding="async" />
-            <video class="slide zoomable" muted loop playsinline preload="none" poster="images/web/recyclingweb-poster.jpg" src="images/recyclingweb.mp4" aria-label="Recycling game screen recording" width="1280" height="718"></video>
-            <button class="p-zoom" type="button" aria-label="Enlarge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg></button>
-            <button class="p-arrow p-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 48 16" aria-hidden="true"><path d="M47 8H2M9 1 2 8l7 7"/></svg></button>
-            <button class="p-arrow p-next" type="button" aria-label="Next photo"><svg viewBox="0 0 48 16" aria-hidden="true"><path d="M1 8h45M39 1l7 7-7 7"/></svg></button>
-            </div>
-            <div class="p-thumbs">
-              <button class="p-thumb on" type="button" aria-label="Photo 1 of 4" aria-current="true"><img src="images/web/thumbs/oac-recycling-game-1.jpg" alt="" loading="lazy" decoding="async" /></button>
-              <button class="p-thumb" type="button" aria-label="Photo 2 of 4"><img src="images/web/thumbs/oac-recycling-game-2.jpg" alt="" loading="lazy" decoding="async" /></button>
-              <button class="p-thumb" type="button" aria-label="Photo 3 of 4"><img src="images/web/thumbs/oac-recycling-game-3.jpg" alt="" loading="lazy" decoding="async" /></button>
-              <button class="p-thumb is-video" type="button" aria-label="Video 4 of 4"><img src="images/web/thumbs/recyclingweb-poster.jpg" alt="" loading="lazy" decoding="async" /></button>
-            </div>
-          </div>
-          <dl class="p-qa">
-            <div class="qa"><dt>What's this?</dt><dd class="lead">Banana peel, pizza box, bottle: which bin? A sorting game for kids.</dd></div>
-            <div class="qa"><dt>Why Detroit's rules?</dt><dd>The game uses Detroit's actual recycling rules, so what a kid learns at the museum is still true at home.</dd></div>
-            <div class="qa"><dt>Made with</dt><dd>Game design, illustration, touchscreen.</dd></div>
-          </dl>
-        </div>
-      </li>
-
-      <li class="project" id="registry" data-gallery>
+      <li class="project more" data-can="build" id="registry" data-gallery>
         <h3 class="p-head">
           <button class="p-toggle" type="button" aria-expanded="false" aria-controls="registry-body">
             <span class="p-where">Detroit, MI</span>
             <span class="p-title">Visitor Registry</span>
+            <span class="p-pic" aria-hidden="true"><img src="images/web/rows/registry.jpg" alt="" width="240" height="180" loading="lazy" decoding="async" /></span>
+            <span class="p-line">A guestbook kids can draw in</span>
             <span class="p-x" aria-hidden="true"></span>
           </button>
         </h3>
@@ -1536,49 +1548,21 @@
           </div>
           <dl class="p-qa">
             <div class="qa"><dt>What's this?</dt><dd class="lead">A guestbook for the museum. Visitors pin where they're from, and kids draw and send in their stories.</dd></div>
+            <div class="qa"><dt>What did I do?</dt><dd>Designed and built it.</dd></div>
             <div class="qa"><dt>Where do they go?</dt><dd>An admin panel passes every submission to the museum team.</dd></div>
             <div class="qa"><dt>Wifi drops?</dt><dd>It works offline, so a dropped venue network doesn't stop it.</dd></div>
             <div class="qa"><dt>Made with</dt><dd>Pin map, drawing canvas, admin panel.</dd></div>
           </dl>
         </div>
       </li>
-      <li class="project" id="registration" data-gallery>
-        <h3 class="p-head">
-          <button class="p-toggle" type="button" aria-expanded="false" aria-controls="registration-body">
-            <span class="p-where">Detroit, MI</span>
-            <span class="p-title">Visitor Registration Form</span>
-            <span class="p-x" aria-hidden="true"></span>
-          </button>
-        </h3>
-        <div class="p-body" id="registration-body">
-          <div class="p-media">
-            <div class="p-frame">
-            <img class="slide zoomable on tall" src="images/web/oac-registration-kiosk-1.jpg" alt="The registration kiosk by the entrance: a pine stand with a touchscreen reading Welcome and a keyboard set into the desk" width="1014" height="1800" loading="lazy" decoding="async" />
-            <img class="slide zoomable tall" src="images/web/oac-registration-kiosk-2.jpg" alt="The welcome screen up close, with a steel keyboard and trackpad built into the wood below it" width="1014" height="1800" loading="lazy" decoding="async" />
-            <button class="p-zoom" type="button" aria-label="Enlarge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg></button>
-            <button class="p-arrow p-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 48 16" aria-hidden="true"><path d="M47 8H2M9 1 2 8l7 7"/></svg></button>
-            <button class="p-arrow p-next" type="button" aria-label="Next photo"><svg viewBox="0 0 48 16" aria-hidden="true"><path d="M1 8h45M39 1l7 7-7 7"/></svg></button>
-            </div>
-            <div class="p-thumbs">
-              <button class="p-thumb on" type="button" aria-label="Photo 1 of 2" aria-current="true"><img src="images/web/thumbs/oac-registration-kiosk-1.jpg" alt="" loading="lazy" decoding="async" /></button>
-              <button class="p-thumb" type="button" aria-label="Photo 2 of 2"><img src="images/web/thumbs/oac-registration-kiosk-2.jpg" alt="" loading="lazy" decoding="async" /></button>
-            </div>
-          </div>
-          <dl class="p-qa">
-            <div class="qa"><dt>What's this?</dt><dd class="lead">A sign-up station for the front desk at the Outdoor Adventure Center in Detroit, for visitors who arrive without an account.</dd></div>
-            <div class="qa"><dt>Why build it?</dt><dd>Registration was a bottleneck at the front desk. Now anyone who didn't make an account before visiting can do it here on their own.</dd></div>
-            <div class="qa"><dt>What did I do?</dt><dd>I built it on the online form the center already uses, so every sign-up lands in the same system. Then I made it work on a touchscreen and added a real keyboard, so it's easy to type.</dd></div>
-            <div class="qa"><dt>Is it private?</dt><dd>Each visitor gets a fresh session, and it's wiped when they finish.</dd></div>
-            <div class="qa"><dt>Made with</dt><dd>Electron on Windows, a touchscreen, a steel keyboard.</dd></div>
-          </dl>
-        </div>
-      </li>
 
-      <li class="project" id="night-sky" data-gallery>
+      <li class="project more" data-can="dream design" id="night-sky" data-gallery>
         <h3 class="p-head">
           <button class="p-toggle" type="button" aria-expanded="false" aria-controls="night-sky-body">
             <span class="p-where">Detroit, MI</span>
             <span class="p-title">Night Sky</span>
+            <span class="p-pic" aria-hidden="true"><img src="images/web/rows/night-sky.jpg" alt="" width="240" height="180" loading="lazy" decoding="async" /></span>
+            <span class="p-line">One sky, and the stories different cultures saw in it</span>
             <span class="p-x" aria-hidden="true"></span>
           </button>
         </h3>
@@ -1605,11 +1589,148 @@
         </div>
       </li>
 
-      <li class="project" id="commercials" data-gallery>
+      <li class="project more" data-can="build" id="hydrogen" data-gallery>
+        <h3 class="p-head">
+          <button class="p-toggle" type="button" aria-expanded="false" aria-controls="hydrogen-body">
+            <span class="p-where">Plano, TX</span>
+            <span class="p-title">Hydrogen Society Screen</span>
+            <span class="p-pic" aria-hidden="true"><img src="images/web/rows/hydrogen.jpg" alt="" width="240" height="180" loading="lazy" decoding="async" /></span>
+            <span class="p-line">A Photoshop file, brought to life at 80 inches</span>
+            <span class="p-x" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="p-body" id="hydrogen-body">
+          <div class="p-media">
+            <div class="p-frame">
+            <img class="slide zoomable on" src="images/web/hydrogen-society-kiosk-1.jpg" alt="Hydrogen Society interactive touchscreen kiosk" width="1800" height="1350" loading="lazy" decoding="async" />
+            <img class="slide zoomable" src="images/web/hydrogen-society-kiosk-2.jpg" alt="Hydrogen Society interactive touchscreen kiosk detail" width="1800" height="1350" loading="lazy" decoding="async" />
+            <button class="p-zoom" type="button" aria-label="Enlarge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg></button>
+            <button class="p-arrow p-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 48 16" aria-hidden="true"><path d="M47 8H2M9 1 2 8l7 7"/></svg></button>
+            <button class="p-arrow p-next" type="button" aria-label="Next photo"><svg viewBox="0 0 48 16" aria-hidden="true"><path d="M1 8h45M39 1l7 7-7 7"/></svg></button>
+            </div>
+            <div class="p-thumbs">
+              <button class="p-thumb on" type="button" aria-label="Photo 1 of 2" aria-current="true"><img src="images/web/thumbs/hydrogen-society-kiosk-1.jpg" alt="" loading="lazy" decoding="async" /></button>
+              <button class="p-thumb" type="button" aria-label="Photo 2 of 2"><img src="images/web/thumbs/hydrogen-society-kiosk-2.jpg" alt="" loading="lazy" decoding="async" /></button>
+            </div>
+          </div>
+          <dl class="p-qa">
+            <div class="qa"><dt>What's this?</dt><dd class="lead">An 80-inch touchscreen telling Toyota's hydrogen story, at Toyota HQ.</dd></div>
+            <div class="qa"><dt>What did I do?</dt><dd>It started as a designer's Photoshop file. I made it live: animated, touchable, with video behind it.</dd></div>
+            <div class="qa"><dt>How close?</dt><dd>About 95% true to the original design, in 1080p and 4K versions.</dd></div>
+            <div class="qa"><dt>Made with</dt><dd>Web application, 80&Prime; touchscreen, video.</dd></div>
+          </dl>
+          <a class="p-go" href="/work/toyota">More from the Toyota centers</a>
+        </div>
+      </li>
+
+      <li class="project more" data-can="design" id="leed" data-gallery>
+        <h3 class="p-head">
+          <button class="p-toggle" type="button" aria-expanded="false" aria-controls="leed-body">
+            <span class="p-where">Blue Springs, MS</span>
+            <span class="p-title">LEED Platinum Kiosk</span>
+            <span class="p-pic" aria-hidden="true"><img src="images/web/rows/leed.jpg" alt="" width="240" height="180" loading="lazy" decoding="async" /></span>
+            <span class="p-line">A green building award anyone can read</span>
+            <span class="p-x" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="p-body" id="leed-body">
+          <div class="p-media">
+            <div class="p-frame">
+            <img class="slide zoomable on tall" src="images/web/leed-kiosk.png" alt="LEED Platinum sustainability kiosk interface" width="1350" height="1800" loading="lazy" decoding="async" />
+            <video class="slide zoomable" muted loop playsinline preload="none" poster="images/web/LEEDweb-poster.jpg" src="images/LEEDweb.mp4" aria-label="LEED kiosk screen recording" width="1280" height="718"></video>
+            <button class="p-zoom" type="button" aria-label="Enlarge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg></button>
+            <button class="p-arrow p-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 48 16" aria-hidden="true"><path d="M47 8H2M9 1 2 8l7 7"/></svg></button>
+            <button class="p-arrow p-next" type="button" aria-label="Next photo"><svg viewBox="0 0 48 16" aria-hidden="true"><path d="M1 8h45M39 1l7 7-7 7"/></svg></button>
+            </div>
+            <div class="p-thumbs">
+              <button class="p-thumb on" type="button" aria-label="Photo 1 of 2" aria-current="true"><img src="images/web/thumbs/leed-kiosk.jpg" alt="" loading="lazy" decoding="async" /></button>
+              <button class="p-thumb is-video" type="button" aria-label="Video 2 of 2"><img src="images/web/thumbs/LEEDweb-poster.jpg" alt="" loading="lazy" decoding="async" /></button>
+            </div>
+          </div>
+          <dl class="p-qa">
+            <div class="qa"><dt>What's this?</dt><dd class="lead">Toyota Mississippi earned LEED Platinum, the highest green-building rating. It deserved more than a plaque, so it became a touchscreen story in plain language.</dd></div>
+            <div class="qa"><dt>What did I do?</dt><dd>Turned the plant's sustainability story into something you can explore, and designed the screens.</dd></div>
+            <div class="qa"><dt>Who's it for?</dt><dd>Everyone. It's built to ADA reach ranges, and an attract loop resets it for the next guest.</dd></div>
+            <div class="qa"><dt>Made with</dt><dd>Touchscreen, accessible design, attract loop.</dd></div>
+          </dl>
+          <a class="p-go" href="/work/toyota">More from the Toyota centers</a>
+        </div>
+      </li>
+
+      <li class="project more" data-can="dream design build" id="sienna" data-gallery>
+        <h3 class="p-head">
+          <button class="p-toggle" type="button" aria-expanded="false" aria-controls="sienna-body">
+            <span class="p-where">Plano, TX</span>
+            <span class="p-title">Sienna Mobility Kiosk</span>
+            <span class="p-pic" aria-hidden="true"><img src="images/web/rows/sienna.jpg" alt="" width="240" height="180" loading="lazy" decoding="async" /></span>
+            <span class="p-line">A kiosk you can reach from a wheelchair</span>
+            <span class="p-x" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="p-body" id="sienna-body">
+          <div class="p-media">
+            <div class="p-frame">
+            <img class="slide zoomable on" src="images/web/kiosk-ada-sienna-1.jpg" alt="Toyota Sienna Mobility Kiosk" width="1800" height="1350" loading="lazy" decoding="async" />
+            <img class="slide zoomable" src="images/web/kiosk-ada-sienna-2.jpg" alt="Toyota Sienna Mobility Kiosk detail" width="1800" height="1350" loading="lazy" decoding="async" />
+            <button class="p-zoom" type="button" aria-label="Enlarge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg></button>
+            <button class="p-arrow p-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 48 16" aria-hidden="true"><path d="M47 8H2M9 1 2 8l7 7"/></svg></button>
+            <button class="p-arrow p-next" type="button" aria-label="Next photo"><svg viewBox="0 0 48 16" aria-hidden="true"><path d="M1 8h45M39 1l7 7-7 7"/></svg></button>
+            </div>
+            <div class="p-thumbs">
+              <button class="p-thumb on" type="button" aria-label="Photo 1 of 2" aria-current="true"><img src="images/web/thumbs/kiosk-ada-sienna-1.jpg" alt="" loading="lazy" decoding="async" /></button>
+              <button class="p-thumb" type="button" aria-label="Photo 2 of 2"><img src="images/web/thumbs/kiosk-ada-sienna-2.jpg" alt="" loading="lazy" decoding="async" /></button>
+            </div>
+          </div>
+          <dl class="p-qa">
+            <div class="qa"><dt>What's this?</dt><dd class="lead">A kiosk about the Sienna's role in accessible mobility, at Toyota HQ.</dd></div>
+            <div class="qa"><dt>What did I do?</dt><dd>The client sent raw content. The concept, the flow and the screen design came from me. I worked it out in Photoshop and programmed it on BrightSign.</dd></div>
+            <div class="qa"><dt>Why BrightSign?</dt><dd>Those players boot straight to content and keep running. Everything on screen can be reached and read from a wheelchair.</dd></div>
+            <div class="qa"><dt>Made with</dt><dd>BrightSign, Photoshop, ADA guidelines.</dd></div>
+          </dl>
+          <a class="p-go" href="/work/toyota">More from the Toyota centers</a>
+        </div>
+      </li>
+
+      <li class="project more" data-can="dream design" id="solar" data-gallery>
+        <h3 class="p-head">
+          <button class="p-toggle" type="button" aria-expanded="false" aria-controls="solar-body">
+            <span class="p-where">Detroit, MI</span>
+            <span class="p-title">Solar Game</span>
+            <span class="p-pic" aria-hidden="true"><img src="images/web/rows/solar.jpg" alt="" width="240" height="180" loading="lazy" decoding="async" /></span>
+            <span class="p-line">Drag the panels, chase the sun, dodge the clouds</span>
+            <span class="p-x" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="p-body" id="solar-body">
+          <div class="p-media">
+            <div class="p-frame">
+            <img class="slide zoomable on" src="images/web/oac-solar-game.jpg" alt="Solar game installation" width="1800" height="1350" loading="lazy" decoding="async" />
+            <video class="slide zoomable" muted loop playsinline preload="none" poster="images/web/Solarweb-poster.jpg" src="images/Solarweb.mp4" aria-label="Solar game screen recording" width="1280" height="718"></video>
+            <button class="p-zoom" type="button" aria-label="Enlarge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg></button>
+            <button class="p-arrow p-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 48 16" aria-hidden="true"><path d="M47 8H2M9 1 2 8l7 7"/></svg></button>
+            <button class="p-arrow p-next" type="button" aria-label="Next photo"><svg viewBox="0 0 48 16" aria-hidden="true"><path d="M1 8h45M39 1l7 7-7 7"/></svg></button>
+            </div>
+            <div class="p-thumbs">
+              <button class="p-thumb on" type="button" aria-label="Photo 1 of 2" aria-current="true"><img src="images/web/thumbs/oac-solar-game.jpg" alt="" loading="lazy" decoding="async" /></button>
+              <button class="p-thumb is-video" type="button" aria-label="Video 2 of 2"><img src="images/web/thumbs/Solarweb-poster.jpg" alt="" loading="lazy" decoding="async" /></button>
+            </div>
+          </div>
+          <dl class="p-qa">
+            <div class="qa"><dt>What's this?</dt><dd class="lead">A solar power game for kids. Drag panels across a cartoon Detroit skyline, chase the sun, dodge the clouds.</dd></div>
+            <div class="qa"><dt>What did I do?</dt><dd>The game design and the illustration.</dd></div>
+            <div class="qa"><dt>Why so short?</dt><dd>A station that takes three minutes per kid holds up a whole school group, so the rounds are short on purpose.</dd></div>
+            <div class="qa"><dt>Made with</dt><dd>Game design, illustration, touchscreen.</dd></div>
+          </dl>
+        </div>
+      </li>
+
+      <li class="project more" data-can="open" id="commercials" data-gallery>
         <h3 class="p-head">
           <button class="p-toggle" type="button" aria-expanded="false" aria-controls="commercials-body">
             <span class="p-where">Blue Springs, MS</span>
             <span class="p-title">Commercials Tower</span>
+            <span class="p-pic" aria-hidden="true"><img src="images/web/rows/commercials.jpg" alt="" width="240" height="180" loading="lazy" decoding="async" /></span>
+            <span class="p-line">Decades of ads, sorted by when you grew up</span>
             <span class="p-x" aria-hidden="true"></span>
           </button>
         </h3>
@@ -1625,14 +1746,17 @@
             <div class="qa"><dt>What did I do?</dt><dd>Cleared and sequenced them with the brand and archive teams into a single timeline.</dd></div>
             <div class="qa"><dt>Why by era?</dt><dd>So people can find the ones they grew up with.</dd></div>
           </dl>
+          <a class="p-go" href="/work/toyota">More from the Toyota centers</a>
         </div>
       </li>
 
-      <li class="project" id="map" data-gallery>
+      <li class="project more" data-can="build" id="map" data-gallery>
         <h3 class="p-head">
           <button class="p-toggle" type="button" aria-expanded="false" aria-controls="map-body">
             <span class="p-where">Detroit, MI</span>
             <span class="p-title">Interactive Map</span>
+            <span class="p-pic" aria-hidden="true"><img src="images/web/rows/map.jpg" alt="" width="240" height="180" loading="lazy" decoding="async" /></span>
+            <span class="p-line">A map the museum can update without me</span>
             <span class="p-x" aria-hidden="true"></span>
           </button>
         </h3>
@@ -1645,16 +1769,19 @@
           </div>
           <dl class="p-qa">
             <div class="qa"><dt>What's this?</dt><dd class="lead">Families tap through Michigan's outdoor destinations and see what they can do at each one.</dd></div>
+            <div class="qa"><dt>What did I do?</dt><dd>Built it, and set it up so the museum wouldn't need me.</dd></div>
             <div class="qa"><dt>Why ArcGIS?</dt><dd>The museum's staff can update it themselves, so it stays current without calling a developer.</dd></div>
           </dl>
         </div>
       </li>
 
-      <li class="project" id="vestaboard" data-gallery>
+      <li class="project more" data-can="build" id="vestaboard" data-gallery>
         <h3 class="p-head">
           <button class="p-toggle" type="button" aria-expanded="false" aria-controls="vestaboard-body">
             <span class="p-where">Plano, TX</span>
             <span class="p-title">Environmental Dashboards</span>
+            <span class="p-pic" aria-hidden="true"><img src="images/web/rows/vestaboard.jpg" alt="" width="240" height="180" loading="lazy" decoding="async" /></span>
+            <span class="p-line">Live data you can hear changing</span>
             <span class="p-x" aria-hidden="true"></span>
           </button>
         </h3>
@@ -1669,14 +1796,17 @@
             <div class="qa"><dt>What's this?</dt><dd class="lead">Live environmental data on Vestaboards, the split-flap displays that click like an old train station board.</dd></div>
             <div class="qa"><dt>Why not a screen?</dt><dd>Quiet information, instead of one more screen asking for attention.</dd></div>
           </dl>
+          <a class="p-go" href="/work/toyota">More from the Toyota centers</a>
         </div>
       </li>
 
-      <li class="project" id="calty" data-gallery>
+      <li class="project more" data-can="build" id="calty" data-gallery>
         <h3 class="p-head">
           <button class="p-toggle" type="button" aria-expanded="false" aria-controls="calty-body">
             <span class="p-where">Plano, TX</span>
             <span class="p-title">CALTY eReader</span>
+            <span class="p-pic" aria-hidden="true"><img src="images/web/rows/calty.jpg" alt="" width="240" height="180" loading="lazy" decoding="async" /></span>
+            <span class="p-line">A digital book that needs no internet</span>
             <span class="p-x" aria-hidden="true"></span>
           </button>
         </h3>
@@ -1692,14 +1822,17 @@
             <div class="qa"><dt>Why that screen?</dt><dd>It was picked to look like the printed CALTY book lying open.</dd></div>
             <div class="qa"><dt>Internet?</dt><dd>None needed. It's hosted locally.</dd></div>
           </dl>
+          <a class="p-go" href="/work/toyota">More from the Toyota centers</a>
         </div>
       </li>
 
-      <li class="project" id="kiosks" data-gallery>
+      <li class="project more" data-can="build open" id="kiosks" data-gallery>
         <h3 class="p-head">
           <button class="p-toggle" type="button" aria-expanded="false" aria-controls="kiosks-body">
             <span class="p-where">All over</span>
             <span class="p-title">Kiosks &amp; Wayfinding</span>
+            <span class="p-pic" aria-hidden="true"><img src="images/web/rows/kiosks.jpg" alt="" width="240" height="180" loading="lazy" decoding="async" /></span>
+            <span class="p-line">Touchscreens that run all day with nobody watching</span>
             <span class="p-x" aria-hidden="true"></span>
           </button>
         </h3>
@@ -1728,11 +1861,13 @@
         </div>
       </li>
 
-      <li class="project" id="editorial" data-gallery>
+      <li class="project more" data-can="design" id="editorial" data-gallery>
         <h3 class="p-head">
           <button class="p-toggle" type="button" aria-expanded="false" aria-controls="editorial-body">
             <span class="p-where">On paper</span>
             <span class="p-title">Editorial &amp; Print</span>
+            <span class="p-pic" aria-hidden="true"><img src="images/web/rows/editorial.jpg" alt="" width="240" height="180" loading="lazy" decoding="async" /></span>
+            <span class="p-line">Publications, maps and identity, on paper</span>
             <span class="p-x" aria-hidden="true"></span>
           </button>
         </h3>
@@ -1764,7 +1899,85 @@
           </dl>
         </div>
       </li>
+
         </ul>
+        <button class="p-more" id="pMore" type="button">Show 14 more</button>
+      </div>
+    </section>
+
+    <section id="hi" class="section" aria-label="About">
+      <div class="container about">
+        <div class="portrait">
+          <img src="images/web/Christian_Lozano.jpg" alt="Christian Lozano leaning on a stone ledge in a temple courtyard, smiling" width="1600" height="1066" loading="lazy" decoding="async" />
+        </div>
+        <div class="about-copy">
+          <h2 class="about-title">Hi, I'm Christian</h2>
+          <dl>
+            <div class="qa"><dt>Who's this?</dt><dd class="lead">A creative technologist in Los Angeles. I come up with it, design it, build it, and I'm there when the doors open.</dd></div>
+            <div class="qa"><dt>What do I make?</dt><dd>The software side of exhibits: web applications, games, interactive maps, illustration and video. And now apps of my own, like Bea and Siren.</dd></div>
+            <div class="qa"><dt>Since when?</dt><dd>Creative technologist at TechFulcrum since 2022. Before that I studied finance in Bogotá and worked on trade at the Colombian embassy in Jakarta. I work in English and Spanish.</dd></div>
+            <div class="qa"><dt>Where is it?</dt><dd>Five Toyota experience centers in four states, the U.S. Space &amp; Rocket Center in Huntsville, and Detroit's Outdoor Adventure Center. More than 80 screens published so far.</dd></div>
+            <div class="qa"><dt>How do I decide?</dt><dd>An interactive has to earn its floor space. If a printed panel would do the job better, I'll say so.</dd></div>
+            <div class="qa"><dt>Tools</dt><dd>React, TypeScript, Node.js, Unreal Engine, BrightSign, ArcGIS, AWS, Figma, After Effects, Premiere, Illustrator.</dd></div>
+          </dl>
+          <p class="links"><a class="btn" href="/resume">See my résumé</a><a href="https://www.linkedin.com/in/christianlozano24" rel="noopener">LinkedIn</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="build" aria-labelledby="build-title">
+      <div class="container">
+        <h2 class="section-title" id="build-title">How I build experiences</h2>
+        <ol class="build-steps">
+          <li class="build-step">
+            <svg class="build-glyph" viewBox="0 0 80 80" aria-hidden="true">
+              <path class="lnf" d="M14 12 40 60 M32 8 40 60 M52 14 40 60 M68 10 40 60 M22 26 40 60 M60 30 40 60" />
+              <circle class="dot" cx="14" cy="12" r="2" />
+              <circle class="dot" cx="32" cy="8" r="2" />
+              <circle class="dot" cx="52" cy="14" r="2" />
+              <circle class="dot" cx="68" cy="10" r="2" />
+              <circle class="dot" cx="22" cy="26" r="2" />
+              <circle class="dot" cx="60" cy="30" r="2" />
+              <circle class="acc" cx="40" cy="60" r="5" />
+            </svg>
+            <h3>Find the one true thing</h3>
+            <p>What should someone understand, remember, or care about?</p>
+          </li>
+          <li class="build-step">
+            <svg class="build-glyph" viewBox="0 0 80 80" aria-hidden="true">
+              <rect class="ln" x="16" y="18" width="48" height="44" />
+              <path class="accln" d="M8 44h12l6-16 8 28 8-36 8 30 6-12h16" />
+            </svg>
+            <h3>Make it a feeling</h3>
+            <p>Give people something to see, hear, touch, change, or discover.</p>
+          </li>
+          <li class="build-step">
+            <svg class="build-glyph" viewBox="0 0 80 80" aria-hidden="true">
+              <rect class="ln" x="12" y="16" width="34" height="34" />
+              <rect class="ln" x="34" y="30" width="34" height="34" />
+              <rect class="acc" x="34" y="30" width="12" height="20" />
+            </svg>
+            <h3>Make it personal</h3>
+            <p>Connect it to something people already understand, feel, or recognize.</p>
+          </li>
+          <li class="build-step">
+            <svg class="build-glyph" viewBox="0 0 80 80" aria-hidden="true">
+              <path class="lnf" d="M66 30 66 74 22 74" />
+              <polygon class="ln" points="14,22 58,22 14,66" />
+              <path class="accln" d="M64 16 8 72" />
+            </svg>
+            <h3>Cut until it's sharp</h3>
+            <p>One hero moment. One ending you keep.</p>
+          </li>
+          <li class="build-step">
+            <svg class="build-glyph" viewBox="0 0 80 80" aria-hidden="true">
+              <circle class="acc" cx="40" cy="26" r="7" />
+              <path class="ln" d="M30 42h20 M26 52h28 M22 62h36" />
+            </svg>
+            <h3>Then, technology</h3>
+            <p>Choose the tools that make the idea work.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -1776,6 +1989,7 @@
             <p class="else-lead">A browser extension that turns the sites you open on autopilot into a doorway to something better.</p>
             <div class="else-cta">
               <a class="else-btn" href="https://chromewebstore.google.com/detail/elsewhere/cjlgdmhhkhpnnajhiooiejedokcnelke" rel="noopener">Add to Chrome</a>
+              <a class="else-more" href="/work/elsewhere">See how I designed it</a>
               <a class="else-more" href="/elsewhere/go/">Browse Bea's 110 places</a>
             </div>
           </div>
@@ -1860,7 +2074,7 @@
       </div>
     </section>
 
-    <section id="about" class="yard" aria-labelledby="yard-title">
+    <section id="courtyard" class="yard" aria-labelledby="yard-title">
       <div class="container">
         <div class="yard-plan">
           <svg viewBox="0 0 900 520" role="img" aria-label="A sketched floor plan of a house built around three courtyards. As you scroll, people walk out of the rooms and gather in the courtyards, which light up yellow.">
@@ -1876,93 +2090,15 @@
       </div>
     </section>
 
-    <section id="hi" class="section" aria-label="About">
-      <div class="container about">
-        <div class="portrait">
-          <img src="images/web/Christian_Lozano.jpg" alt="Christian Lozano leaning on a stone ledge in a temple courtyard, smiling" width="1600" height="1066" loading="lazy" decoding="async" />
-        </div>
-        <div class="about-copy">
-          <h2 class="about-title">Hi, I'm Christian.</h2>
-          <dl>
-            <div class="qa"><dt>Who's this?</dt><dd class="lead">A creative technologist in Los Angeles. I design it, build it, and I'm there when the doors open.</dd></div>
-            <div class="qa"><dt>What do I make?</dt><dd>The software side of exhibits: web applications, games, interactive maps, illustration and video.</dd></div>
-            <div class="qa"><dt>Where is it?</dt><dd>Five Toyota experience centers in four states, the U.S. Space &amp; Rocket Center in Huntsville, and Detroit's Outdoor Adventure Center. More than 50 installs so far.</dd></div>
-            <div class="qa"><dt>How do I decide?</dt><dd>An interactive has to earn its floor space. If a printed panel would do the job better, I'll say so.</dd></div>
-            <div class="qa"><dt>Tools</dt><dd>React, Node.js, Unreal Engine, BrightSign, ArcGIS, AWS, After Effects, Premiere, Illustrator.</dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-    <section class="build" aria-labelledby="build-title">
-      <div class="container">
-        <h2 class="section-title" id="build-title">How I build <em>experiences</em></h2>
-        <ol class="build-steps">
-          <li class="build-step">
-            <span class="build-num">01</span>
-            <svg class="build-glyph" viewBox="0 0 80 80" aria-hidden="true">
-              <path class="lnf" d="M14 12 40 60 M32 8 40 60 M52 14 40 60 M68 10 40 60 M22 26 40 60 M60 30 40 60" />
-              <circle class="dot" cx="14" cy="12" r="2" />
-              <circle class="dot" cx="32" cy="8" r="2" />
-              <circle class="dot" cx="52" cy="14" r="2" />
-              <circle class="dot" cx="68" cy="10" r="2" />
-              <circle class="dot" cx="22" cy="26" r="2" />
-              <circle class="dot" cx="60" cy="30" r="2" />
-              <circle class="acc" cx="40" cy="60" r="5" />
-            </svg>
-            <h3>Find the one true thing</h3>
-            <p>What should someone understand, remember, or care about?</p>
-          </li>
-          <li class="build-step">
-            <span class="build-num">02</span>
-            <svg class="build-glyph" viewBox="0 0 80 80" aria-hidden="true">
-              <rect class="ln" x="16" y="18" width="48" height="44" />
-              <path class="accln" d="M8 44h12l6-16 8 28 8-36 8 30 6-12h16" />
-            </svg>
-            <h3>Make it a feeling</h3>
-            <p>Give people something to see, hear, touch, change, or discover.</p>
-          </li>
-          <li class="build-step">
-            <span class="build-num">03</span>
-            <svg class="build-glyph" viewBox="0 0 80 80" aria-hidden="true">
-              <rect class="ln" x="12" y="16" width="34" height="34" />
-              <rect class="ln" x="34" y="30" width="34" height="34" />
-              <rect class="acc" x="34" y="30" width="12" height="20" />
-            </svg>
-            <h3>Make it personal</h3>
-            <p>Connect it to something people already understand, feel, or recognize.</p>
-          </li>
-          <li class="build-step">
-            <span class="build-num">04</span>
-            <svg class="build-glyph" viewBox="0 0 80 80" aria-hidden="true">
-              <path class="lnf" d="M66 30 66 74 22 74" />
-              <polygon class="ln" points="14,22 58,22 14,66" />
-              <path class="accln" d="M64 16 8 72" />
-            </svg>
-            <h3>Cut until it's sharp</h3>
-            <p>One hero moment. One ending you keep.</p>
-          </li>
-          <li class="build-step">
-            <span class="build-num">05</span>
-            <svg class="build-glyph" viewBox="0 0 80 80" aria-hidden="true">
-              <circle class="acc" cx="40" cy="26" r="7" />
-              <path class="ln" d="M30 42h20 M26 52h28 M22 62h36" />
-            </svg>
-            <h3>Then, technology</h3>
-            <p>Choose the tools that make the idea work.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
     <section id="contact" class="contact" aria-label="Contact">
       <div class="burst" aria-hidden="true"><i style="--d:150ms;--t:560ms"></i><i style="--d:90ms;--t:640ms"></i><i style="--d:40ms;--t:520ms"></i><i style="--d:15ms;--t:600ms"></i><i style="--d:0ms;--t:500ms"></i><i style="--d:25ms;--t:580ms"></i><i style="--d:60ms;--t:620ms"></i><i style="--d:110ms;--t:540ms"></i><i style="--d:170ms;--t:660ms"></i></div>
       <div class="container">
-        <h2 class="contact-title"><span class="contact-lead">Let's build something that</span> <span class="holds" id="holds">holds up.</span></h2>
+        <h2 class="contact-title"><span class="contact-lead">Let's build something that</span> <span class="holds" id="holds">holds up</span></h2>
         <a class="email-btn" href="mailto:christian@chexperiences.com">christian@chexperiences.com</a>
         <div class="save">
           <p>Don't have time for this right now? I gotcha.</p>
           <a class="save-btn" href="/christian-lozano.vcf" type="text/vcard"><img src="images/web/thumbs/christian-face.jpg" alt="" width="30" height="30" loading="lazy" />Save my contact <b aria-hidden="true">+</b></a>
+          <p class="save-more"><a href="/resume">Résumé</a> <a href="https://www.linkedin.com/in/christianlozano24" rel="noopener">LinkedIn</a></p>
         </div>
       </div>
     </section>
@@ -1970,7 +2106,7 @@
 
   <footer>
     <div class="container">
-      <span>&copy; 2026 CH Experiences LLC</span>
+      <span>&copy; 2026 Christian Lozano, CH Experiences LLC</span>
       <span>Los Angeles</span>
       <a href="/privacy.html">Privacy</a>
     </div>
@@ -2307,6 +2443,7 @@
     function openProject(id, slide) {
       var li = document.getElementById(id);
       if (!li) return;
+      if (li.offsetParent === null) { pick(null); showAll(); }
       if (!li.classList.contains('open')) li.querySelector('.p-toggle').click();
       if (slide && li._show) li._show(slide);
       li.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
@@ -2331,6 +2468,44 @@
       if (document.hidden || progress > 0.03 || noteShips.matches(':hover, :focus-visible')) return;
       ships.forEach(function (im) { im.classList.toggle('on'); });
     }, 4500);
+
+    /* ---- "I need someone who can": the list answers whichever you pick ---- */
+    var list = document.getElementById('projects'), more = document.getElementById('pMore');
+    var needBtns = Array.prototype.slice.call(document.querySelectorAll('#need button')), needSay = document.getElementById('needSay');
+    var SAY = {
+      all: needSay.textContent,
+      dream: "I look for the one idea the whole room can be built around, then prototype it, so people react to something real. Some teams call this a creative strategist or a concept designer.",
+      design: "Flows, screens, illustration, 3D and motion, made to work for a six-year-old and her grandmother. Some teams call this an experience designer.",
+      build: "JavaScript, React, Unreal Engine, BrightSign, and whatever is wired to them. It has to run all day with nobody watching. Some teams call this a creative technologist or a design engineer.",
+      open: "Scope, budget, freelancers, vendors, and every client review. One exhibit took seventeen rounds. Some teams call this a technical producer."
+    };
+    var picked = null;
+    function showAll() { list.classList.add('all'); more.hidden = true; }
+    function pick(can) {
+      picked = can;
+      list.classList.toggle('picking', !!can);
+      more.hidden = !!can || list.classList.contains('all');
+      list.querySelectorAll('.project').forEach(function (p) {
+        p.classList.toggle('off', !!can && p.dataset.can.split(' ').indexOf(can) < 0);
+      });
+      needBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.can === can); });
+      needSay.textContent = SAY[can || 'all'];
+      if (!RM) list.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+    }
+    needBtns.forEach(function (b) { b.addEventListener('click', function () { pick(b.dataset.can === picked ? null : b.dataset.can); }); });
+    more.addEventListener('click', function () {
+      showAll();
+      var first = list.querySelector('.project.more .p-toggle');
+      if (first) first.focus({ preventScroll: true });
+    });
+
+    /* a link to one project (from a build note, say) has to find it, even in the folded part of the list */
+    function reveal() {
+      var t = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+      if (t && t.classList.contains('project') && t.offsetParent === null) { pick(null); showAll(); t.scrollIntoView(); }
+    }
+    reveal();
+    window.addEventListener('hashchange', reveal);
 
     /* ---- projects: open / close, and flip through photos ---- */
     document.querySelectorAll('.project').forEach(function (p) {
@@ -2367,7 +2542,7 @@
       card.className = 'p-card';
       card.setAttribute('aria-hidden', 'true');
       p.insertBefore(card, p.firstChild);
-      var parts = [media, p.querySelector('.p-head'), p.querySelector('.p-qa')];
+      var parts = [media, p.querySelector('.p-head'), p.querySelector('.p-qa'), p.querySelector('.p-go')].filter(Boolean);
       var animating = false;
 
       /* a yellow block that travels from one rect to another (page coordinates) */
@@ -2438,7 +2613,7 @@
       });
       p.addEventListener('click', function (e) {
         if (animating || !p.classList.contains('open')) return;
-        if (e.target.closest('.p-media')) return;
+        if (e.target.closest('.p-media, a')) return;
         var sel = window.getSelection && window.getSelection();
         if (sel && sel.toString()) return;          /* someone selecting text, not closing */
         closeDown();
@@ -2492,13 +2667,18 @@
         var toggle = p.querySelector('.p-toggle');
         var first = p.querySelector('.slide');
         var src = first.tagName === 'VIDEO' ? first.poster : first.src;
-        function hide() { visible = false; ghost.classList.remove('on'); }
+        var pic = p.querySelector('.p-pic');
+        function hide() { visible = false; ghost.classList.remove('on'); toggle.classList.remove('lifted'); }
         toggle.addEventListener('pointerenter', function (e) {
           if (p.classList.contains('open')) return;
           gimg.src = src;
           tilt = (Math.random() * 8 - 4).toFixed(2);
           visible = true;
-          tx = gx = e.clientX; ty = gy = e.clientY;
+          /* the little print leaves its row and grows on the way to the cursor */
+          var from = pic.getBoundingClientRect();
+          gx = from.left - 26; gy = from.top + 100 - 30;
+          tx = e.clientX; ty = e.clientY;
+          toggle.classList.add('lifted');
           ghost.classList.add('on');
           if (!raf) raf = requestAnimationFrame(loop);
         });
@@ -2631,7 +2811,7 @@
 
   /* ---- courtyards: a sketched house plan draws itself, then people gather ---- */
   (function () {
-    var yard = document.getElementById('about');
+    var yard = document.getElementById('courtyard');
     if (!yard || !yard.classList.contains('yard')) return;
     var NS = 'http://www.w3.org/2000/svg';
     var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
