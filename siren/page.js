@@ -19,13 +19,13 @@ const draw = (t, i, sulk) => creature(t, i, sulk).replace(/viewBox="[^"]*"/, `vi
 const arts = [...document.querySelectorAll('.art')];
 
 // The one in the corner: drag it, throw it out of the window, and it comes back.
-const pet = $('pet'), head = $('sit'); let who = 5, x = 0, y = 0, grab = null, gone = false, trail = [];
+const pet = $('pet'), head = $('busy'); let who = 5, x = 0, y = 0, grab = null, gone = false, trail = [];
 pet.innerHTML = '<div></div>'; const body = pet.firstChild;
 const say = (s) => { pet.querySelector('.say')?.remove(); if (s) { const e = document.createElement('p'); e.className = 'say'; e.textContent = s; pet.append(e); } };
 const put = () => { pet.style.transform = `translate(${x}px,${y}px)`; };
 function arrive() {
-  const [, , w, h] = box(MONSTERS[who]), small = innerWidth < 760, H = small ? 230 : Math.min(380, innerWidth * .27), W = H * w / h; Object.assign(pet.style, { width: W + 'px', height: H + 'px', left: 0, top: 0 });
-  x = innerWidth < 760 ? (innerWidth - W) / 2 : innerWidth * .78 - W / 2; y = small ? head.querySelector('h2').offsetTop + head.querySelector('h2').offsetHeight - H - 40 : head.querySelector('h2').offsetTop - 30; gone = false; put(); say('Throw me.');
+  const [, , w, h] = box(MONSTERS[who]), small = innerWidth < 760, H = small ? 230 : Math.min(500, innerWidth * .34), W = H * w / h; Object.assign(pet.style, { width: W + 'px', height: H + 'px', left: 0, top: 0 });
+  x = small ? (innerWidth - W) / 2 : innerWidth * .76 - W / 2; y = small ? head.clientHeight - H - 70 : (head.clientHeight - H) / 2 - 20; gone = false; put(); say('Throw me.');
   if (!still) pet.animate([{ translate: '0 120%' }, { translate: '0 0' }], { duration: 600, easing: 'cubic-bezier(.3,1.5,.6,1)' });
 }
 pet.addEventListener('pointerdown', (e) => { if (gone) return; pet.setPointerCapture(e.pointerId); grab = [e.clientX - x, e.clientY - y]; trail = [[performance.now(), e.clientX, e.clientY]]; pet.classList.add('held'); say(''); });
@@ -42,14 +42,16 @@ pet.addEventListener('pointerup', drop); pet.addEventListener('pointercancel', d
 
 const FACTS = ['Your heart beat about 380 times. You didn’t ask it to.', 'Earth carried you 5,600 miles around the sun.', 'Your body built about 1.1 billion new cells.', 'Lightning struck about 13,000 times. It missed you.', '8 billion people had those same minutes. Nobody else had yours.', 'The iron in your blood was made inside a star. It just went for a walk.'];
 const SPEND = ['All of that is in you. Spend it on something.', 'Whatever you touch next, mean it.', 'Do the next thing like you chose it.', 'Pick one thing. Give it all of that.']; let f = 0;
-if (!still) setInterval(() => { f++; $('fact').textContent = FACTS[f % FACTS.length]; $('spend').textContent = SPEND[f % SPEND.length]; }, 5000);
+if (!still) setInterval(() => { if (document.hidden) return; f++; $('fact').textContent = FACTS[f % FACTS.length]; $('spend').textContent = SPEND[f % SPEND.length]; }, 5000);
 
-const seen = new Set(), eye = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))); for (const a of [...arts, head]) eye.observe(a);
+// Everything below only moves while it's on screen, a few times a second, like the app's drawings.
+const seen = new Set(), eye = new IntersectionObserver((es) => es.forEach((e) => { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); })); for (const a of [...arts, head]) eye.observe(a);
 function paint(all) { const t = time(); if (all || seen.has(head)) body.innerHTML = draw(t, who, gone); for (const a of arts) if (all || seen.has(a)) a.innerHTML = draw(t + 3, +a.dataset.m); }
-// The screensaver. Plays only while you can see it.
-const set = tv($('tv'), { osd: 'Wait for the corner' }); let on = false, begun = null; set.draw(3);
-const top = $('top'); if (still) { document.documentElement.classList.add('flat'); top.after($('tv')); set.size(); set.draw(3); } else top.classList.add('deep');
-way(top, { still, onIn: (now) => { if (still || now === on) return; on = now; if (on) requestAnimationFrame(run); } });
-function run(n) { begun ??= n; set.draw((n - begun) / 1000 + 2); if (on) requestAnimationFrame(run); }
-addEventListener('resize', () => set.size());
-arrive(); paint(true); if (!still) setInterval(() => { if (!document.hidden) paint(); }, 125);
+const top = $('top'); if (!still) { top.querySelector('.stage').append(top.querySelector('.inside')); top.classList.add('deep'); way(top); }
+arrive(); paint(true); if (!still) setInterval(() => { if (!document.hidden && seen.size) paint(); }, 200);
+
+// The screensaver at the very bottom, made when you get near it and running only while you can see it.
+let set = null, on = false, begun = null, was = 0;
+new IntersectionObserver(([e], me) => { set = tv($('tv'), { osd: 'That’s the whole page', bright: true, says: [['Perfect corner.', 'Now get up.'], ['Still here?', 'Go for a walk.']] }); set.draw(3); me.disconnect(); addEventListener('resize', () => set.size());
+  if (!still) new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) requestAnimationFrame(run); }).observe($('tv')); }, { rootMargin: '600px' }).observe($('tv'));
+function run(n) { if (!on) return; requestAnimationFrame(run); if (n - was < 30) return; was = n; begun ??= n; set.draw((n - begun) / 1000 + 2); }
