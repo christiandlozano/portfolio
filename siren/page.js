@@ -21,6 +21,9 @@ const arts = [...document.querySelectorAll('.art')];
 // The one in the corner: drag it, throw it out of the window, and it comes back.
 const pet = $('pet'), head = $('busy'); let who = 5, x = 0, y = 0, grab = null, gone = false, trail = [];
 pet.innerHTML = '<div></div>'; const body = pet.firstChild;
+// What each one says when you put it down, and when you throw it. The same as in the app.
+const PUT = ['Fine. I’ll scream from here.', 'Fine. We can see you from here too.', 'Ooh. New view.', 'Fine. I’ll chew on this corner.', 'We don’t like it here.', 'Fine. I can point from here.'];
+const OW = ['Aaaaah! I’ll be back!', 'We’ll remember this! And we’ll be back!', 'Wheeeee! I’ll be back!', 'You taste rude! I’ll be back!', 'Rude! To all of us! We’ll be back!', 'Detention! I’ll be back!'];
 const say = (s) => { pet.querySelector('.say')?.remove(); if (s) { const e = document.createElement('p'); e.className = 'say'; e.textContent = s; pet.append(e); } };
 const put = () => { pet.style.transform = `translate(${x}px,${y}px)`; };
 function arrive() {
@@ -33,9 +36,9 @@ pet.addEventListener('pointermove', (e) => { if (!grab) return; x = e.clientX - 
 const drop = () => {
   if (!grab) return; grab = null; pet.classList.remove('held'); const n = performance.now(), end = trail.at(-1); trail = [...trail.filter((p) => n - p[0] < 120), [n, end[1], end[2]]]; const a = trail[0], b = trail.at(-1), dt = Math.max(.016, (b[0] - a[0]) / 1000); let vx = (b[1] - a[1]) / dt, vy = (b[2] - a[2]) / dt;
   const w = pet.offsetWidth, h = pet.offsetHeight, cx = x + w / 2 + vx * .3, cy = y + h / 2 + vy * .3;
-  if (Math.hypot(vx, vy) < 500 || (cx > 0 && cx < innerWidth && cy > 0 && cy < head.clientHeight)) { if (x + w / 2 < 0 || x + w / 2 > innerWidth) { vx = x < 0 ? -1500 : 1500; vy = 0; } else { say('Fine. I’ll scream from here.'); return; } }
+  if (Math.hypot(vx, vy) < 500 || (cx > 0 && cx < innerWidth && cy > 0 && cy < head.clientHeight)) { if (x + w / 2 < 0 || x + w / 2 > innerWidth) { vx = x < 0 ? -1500 : 1500; vy = 0; } else { say(PUT[who]); return; } }
   gone = true; const fly = pet.animate([{ transform: `translate(${x}px,${y}px)` }, { transform: `translate(${x + vx}px,${y + vy}px) rotate(${vx > 0 ? 540 : -540}deg)` }], { duration: still ? 1 : 650, easing: 'linear', fill: 'forwards' });
-  fly.finished.then(() => { pet.style.visibility = 'hidden'; const note = document.createElement('p'); note.className = 'say'; note.textContent = 'Aaaaah! I’ll be back!'; Object.assign(note.style, { position: 'absolute', left: Math.min(Math.max(cx, 130), innerWidth - 130) + 'px', top: Math.min(Math.max(cy, 90), head.clientHeight - 90) + 'px', zIndex: 4 }); head.append(note);
+  fly.finished.then(() => { pet.style.visibility = 'hidden'; const note = document.createElement('p'); note.className = 'say'; note.textContent = OW[who]; Object.assign(note.style, { position: 'absolute', left: Math.min(Math.max(cx, 130), innerWidth - 130) + 'px', top: Math.min(Math.max(cy, 90), head.clientHeight - 90) + 'px', zIndex: 4 }); head.append(note);
     setTimeout(() => { note.remove(); fly.cancel(); pet.style.visibility = ''; who = who % 5 + 1; arrive(); paint(); }, 2600); });
 };
 pet.addEventListener('pointerup', drop); pet.addEventListener('pointercancel', drop); let wide = innerWidth; addEventListener('resize', () => { if (innerWidth !== wide) { wide = innerWidth; arrive(); } });

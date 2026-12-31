@@ -13,7 +13,7 @@ export function tv(el, { bright = false, osd = 'CH 2027', says = [['Perfect corn
   el.classList.add('tv'); el.innerHTML = '<div class="crowd"></div><div class="who"></div><div class="big" hidden><b></b><p></p></div><div class="osd"></div><div class="lines"></div>';
   const q = (c) => el.querySelector(c), who = q('.who'), big = q('.big'), crowd = q('.crowd'); q('.osd').textContent = osd; if (bright) q('.lines').style.opacity = .3;
   // The real edges of each drawing, so it touches the glass and not an invisible box.
-  const box = MONSTERS.map((m, i) => { let a = [1e9, 1e9, -1e9, -1e9]; for (let k = 0; k < 8; k++) { who.innerHTML = creature(k * .37, i); const s = who.firstChild; s.innerHTML = `<g>${s.innerHTML}</g>`; const b = s.firstChild.getBBox(); a = [Math.min(a[0], b.x), Math.min(a[1], b.y), Math.max(a[2], b.x + b.width), Math.max(a[3], b.y + b.height)]; } return [a[0] - 6, a[1] - 6, a[2] - a[0] + 12, a[3] - a[1] + 12]; });
+  const box = MONSTERS.map((m, i) => { let a = [1e9, 1e9, -1e9, -1e9]; for (let k = 0; k < 8; k++) { who.innerHTML = creature(k * .7, i); const s = who.firstChild; s.innerHTML = `<g>${s.innerHTML}</g>`; const b = s.firstChild.getBBox(); a = [Math.min(a[0], b.x), Math.min(a[1], b.y), Math.max(a[2], b.x + b.width), Math.max(a[3], b.y + b.height)]; } return [a[0] - 6, a[1] - 6, a[2] - a[0] + 12, a[3] - a[1] + 12]; });
   const pic = (t, i) => creature(t, i).replace(/viewBox="[^"]*"/, `viewBox="${box[i].join(' ')}"`);
   let W, H, a, b, drawn = '', paper = ''; // a and b: trips across and down per loop. No common factor, so it meets a corner only twice.
   const size = () => { W = el.clientWidth; H = el.clientHeight; [a, b] = W < H * .8 ? [5, 2] : [3, 4]; el.style.setProperty('--l', Math.max(2, Math.round(H / 270)) + 'px'); };
