@@ -4,7 +4,7 @@ import { eye as way } from './eye.js';
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches, $ = (i) => document.getElementById(i), t0 = performance.now(), time = () => (performance.now() - t0) / 1000;
 // The link someone came by (…/siren/?from=tiktok) goes along with the download, as a tally. Nothing is stored here.
 const from = new URLSearchParams(location.search).get('from')?.toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 24);
-if (from) for (const a of document.querySelectorAll('a.get')) if (a.href.includes('/get')) a.href = a.href.split('?')[0] + '?from=' + from;
+for (const a of document.querySelectorAll('a.get')) if (a.href.endsWith('/Siren.dmg') && !a.href.startsWith(location.origin)) a.addEventListener('click', () => { if (a.href.endsWith('/Siren.dmg')) navigator.sendBeacon?.(new URL('got?from=' + (from || 'page'), a.href)); });
 
 // Most people see this on a phone, and Siren only runs on a Mac.
 if (matchMedia('(pointer: coarse)').matches && innerWidth < 760) for (const a of document.querySelectorAll('a.get')) {
